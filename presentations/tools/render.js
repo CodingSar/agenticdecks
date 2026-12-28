@@ -127,6 +127,15 @@ async function build(specPath, outPath) {
     for (const n of Object.keys(z.files).filter((q) => /^ppt\/charts\/chart\d+\.xml$/.test(q))) {
       let c2 = await z.file(n).async("string");
       if (!/<c:barDir val="bar"\/>/.test(c2)) c2 = c2.replace(/<c:tickLblPos val="nextTo"\/>/g, '<c:tickLblPos val="low"/>');
+      // Labels that sit on a bar or a doughnut slice: dark ink on light fills, white on dark ones.
+      const light = (h) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return r * 0.299 + g * 0.587 + b * 0.114 > 140; };
+      const recolour = (labels, fill) => labels.replace(/(<c:txPr>[\s\S]*?<a:srgbClr val=")FFFFFF"/g, (m, q) => (light(fill) ? `${q}${t.ink}"` : m));
+      c2 = c2.replace(/<c:ser>[\s\S]*?<\/c:ser>/g, (ser) => {
+        const pts = Object.fromEntries([...ser.matchAll(/<c:dPt>\s*<c:idx val="(\d+)"\/>[\s\S]*?<a:srgbClr val="([0-9A-F]{6})"/g)].map((m) => [m[1], m[2]]));
+        if (Object.keys(pts).length) return ser.replace(/<c:dLbl>\s*<c:idx val="(\d+)"\/>[\s\S]*?<\/c:dLbl>/g, (d, i) => (pts[i] ? recolour(d, pts[i]) : d));
+        const fill = /<c:spPr>\s*<a:solidFill>\s*<a:srgbClr val="([0-9A-F]{6})"/.exec(ser);
+        return fill ? ser.replace(/<c:dLbls>[\s\S]*?<\/c:dLbls>/, (d) => recolour(d, fill[1])) : ser;
+      });
       if (/<c:scatterChart>/.test(c2)) c2 = c2.replace(/<c:numFmt formatCode="[^"]*" sourceLinked="1"\/>/g, '<c:numFmt formatCode="General" sourceLinked="0"/>');
       z.file(n, c2);
     }
