@@ -3,7 +3,7 @@
 set -e
 d=$(mktemp -d); mkdir -p "$2"; rm -f "$2"/*.jpg
 HOME=$d soffice --headless -env:UserInstallation=file://$d/lo --convert-to pdf --outdir $d "$1" >/dev/null 2>&1
-pdftoppm -jpeg -r 72 $d/*.pdf $d/s
+pdftoppm -jpeg -r 72 $d/*.pdf $d/s 2>/dev/null
 python3 - "$d" "$2" <<'PY'
 import sys,glob
 from PIL import Image
