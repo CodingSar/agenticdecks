@@ -43,7 +43,7 @@ function lineCount(text, pt, w, face, bold, italic) {
     const space = width(" ", pt, face, bold, italic);
     for (const word of words) {
       const ww = width(word, pt, face, bold, italic);
-      if (ww > w) return Infinity; // a single word would break mid-word
+      if (ww * 1.04 > w) return Infinity; // a single word would break mid-word (4% margin for renderer differences)
       if (cur === 0) cur = ww;
       else if (cur + space + ww <= w) cur += space + ww;
       else { lines++; cur = ww; }

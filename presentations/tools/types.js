@@ -437,7 +437,7 @@ function draw(k, sl, s, r) {
   });
   labels.forEach(([d, i]) => { // text last, so it stays on top; x,y is the anchor given by align
     inside(d.x, d.y, i);
-    const pt = d.size || 14, w = d.w ? d.w * q : M.width(k.plain(d.text), pt, "body", true) + 0.15, n = M.lineCount(k.plain(d.text), pt, w - 0.09, "body", true), h = (Number.isFinite(n) ? n : 1) * pt * 1.2 / 72 + 0.12;
+    const pt = d.size || 14, w = d.w ? d.w * q : M.width(k.plain(d.text), pt, "body", true) * 1.05 + 0.15, n = M.lineCount(k.plain(d.text), pt, w - 0.09, "body", true), h = (Number.isFinite(n) ? n : 1) * pt * 1.2 / 72 + 0.12;
     if (pt < 11) k.issue(`draw text "${d.text}" below 11 pt`);
     if (!Number.isFinite(n)) k.issue(`draw text "${d.text}" is wider than its w`);
     const al = d.align || "center", x = X(d.x) - (al === "center" ? w / 2 : al === "right" ? w : 0), y = Y(d.y) - h / 2;
