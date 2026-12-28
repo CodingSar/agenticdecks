@@ -1,0 +1,313 @@
+{
+"taxonomy": "cs", "layer": "00-engineering-foundations",
+"tagline": "What the physical world must provide for computing to be possible, and the limits it sets on everything above",
+"position": {
+ "text": "Every computation is a physical event. This layer is the physical root of the stack: it delivers one thing, a **digital switch** that turns valid inputs into clean outputs at a known delay and energy.",
+ "needs": ["No lower layer: this is the bottom", "Mathematics as a language: calculus for fields and delays, linear algebra for circuits, probability for noise"],
+ "gives": ["A switch with known delay and energy", "Two reliable voltage levels", "Ways to hold a bit", "The scaling trends behind chip economics"]
+},
+"overview": [
+ {"type":"flow","title":"From physics to a dependable bit","steps":[
+  {"label":"Physics","text":"Charge, fields and bands: what matter allows"},
+  {"label":"Circuits","text":"Fields become networks with delay and noise"},
+  {"label":"Devices","text":"Controllable conductivity becomes a switch"},
+  {"label":"Digital levels","text":"Two voltage ranges stop noise from piling up"},
+  {"label":"Logic above","text":"Layer 03 sees only 0 and 1","tone":"accent"}],
+  "takeaway":"Each step hides the one below it behind a simpler contract",
+  "notes":"This is the single thread through the layer. Physics supplies charge, fields and semiconductors whose conductivity can be controlled. Circuit theory replaces fields with networks. Devices turn controllable conductivity into a transistor. Signals and systems explain why we choose to see only two voltage levels. Engineering method runs alongside all four, because tradeoffs, redundancy and measurement apply at every step."},
+ {"type":"draw","title":"The contract this layer hands upwards","w":100,"h":38,"items":[
+  {"k":"rect","x":2,"y":4,"w":18,"h":10,"label":"Valid 1","tone":"primary"},{"k":"rect","x":2,"y":14,"w":18,"h":10,"label":"Forbidden zone","tone":"muted","dash":true},{"k":"rect","x":2,"y":24,"w":18,"h":10,"label":"Valid 0","tone":"dark"},
+  {"k":"line","x1":21,"y1":19,"x2":37,"y2":19,"arrow":true,"width":3},
+  {"k":"rect","x":38,"y":8,"w":24,"h":22,"label":"Digital switch","tone":"accent","round":true,"size":22},
+  {"k":"line","x1":63,"y1":19,"x2":79,"y2":19,"arrow":true,"width":3},
+  {"k":"rect","x":80,"y":4,"w":18,"h":6,"label":"Clean 1","tone":"primary"},{"k":"rect","x":80,"y":10,"w":18,"h":18,"label":"Wider gap","tone":"muted","dash":true},{"k":"rect","x":80,"y":28,"w":18,"h":6,"label":"Clean 0","tone":"dark"},
+  {"k":"text","x":50,"y":34,"text":"known delay, known energy","italic":true,"size":16},
+  {"k":"text","x":29,"y":15,"text":"input"},{"k":"text","x":71,"y":15,"text":"output"}],
+  "takeaway":"Valid levels in, cleaner levels out: the static discipline",
+  "notes":"Everything above layer 00 treats the physical world through this contract. Given valid logic levels at its inputs, the switch produces valid, restored levels at its outputs, after a predictable delay and at a predictable energy cost. The output gap is wider than the input gap, so a little noise picked up on the way to the next switch does no harm."}
+],
+"areas": {
+"01-physics-of-computation": {
+ "essence":"What matter allows and what it costs: charge and fields carry signals, quantum mechanics makes silicon switchable, and thermodynamics sends the bill.",
+ "leaves": {
+ "electromagnetism-and-charge": [
+  {"type":"draw","title":"A field can control a current without touching it","w":60,"h":44,"items":[
+   {"k":"rect","x":18,"y":6,"w":24,"h":6,"label":"Gate at +V","tone":"accent"},
+   {"k":"rect","x":18,"y":12,"w":24,"h":4,"label":"Insulator","tone":"muted","size":12},
+   {"k":"rect","x":4,"y":16,"w":52,"h":22,"tone":"light"},
+   {"k":"line","x1":22,"y1":16.5,"x2":22,"y2":23,"arrow":true,"tone":"warn"},{"k":"line","x1":30,"y1":16.5,"x2":30,"y2":23,"arrow":true,"tone":"warn"},{"k":"line","x1":38,"y1":16.5,"x2":38,"y2":23,"arrow":true,"tone":"warn"},
+   {"k":"circle","cx":20,"cy":26,"r":1.6,"label":"","tone":"primary"},{"k":"circle","cx":25,"cy":26,"r":1.6,"label":"","tone":"primary"},{"k":"circle","cx":30,"cy":26,"r":1.6,"label":"","tone":"primary"},{"k":"circle","cx":35,"cy":26,"r":1.6,"label":"","tone":"primary"},{"k":"circle","cx":40,"cy":26,"r":1.6,"label":"","tone":"primary"},
+   {"k":"text","x":30,"y":31,"text":"electrons gather: now it conducts","bold":true},
+   {"k":"text","x":45,"y":20,"text":"electric field","tone":"warn","align":"left"}],
+   "side":{"title":"Why this matters","points":["**Voltage** is energy per unit charge, and it is what a transistor senses","The gate draws **no steady current**, so one gate can drive many","A level can be **held** at almost no cost","**Changing** a level always means moving charge"]},
+   "notes":"Charge is conserved: it can only be moved. Voltage is energy per unit charge, and moving charge q through V costs qV. When a voltage is applied across a thin insulator, the field attracts mobile charge in the material beneath and makes it conduct. No current flows into the controlling terminal. This field effect is the principle behind the Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET). A MOSFET gate is a capacitor: it draws current only while its voltage changes, plus tiny leakage."},
+  {"type":"stats","title":"Signals race, electrons crawl","items":[
+   {"value":"30 cm/ns","label":"Light in vacuum","text":"The ceiling on every link, from chip to data centre"},
+   {"value":"15 cm/ns","label":"Signal on a circuit board","text":"The insulator around the wire slows the wave by about half"},
+   {"value":"mm/s","label":"Electron drift in copper","text":"The charges barely move; the field between them carries the news"}],
+   "takeaway":"At 3 GHz, light covers only 10 cm in one clock cycle",
+   "notes":"A signal is a wave in the field around the conductor, travelling at c divided by the square root of the relative permittivity. On a common circuit board with relative permittivity near 4, that is about 15 cm per nanosecond. Individual electrons drift at millimetres per second. At 3 GHz a cycle lasts 0.33 ns, so physical size bounds latency in chips, boards and data centres alike."},
+  {"type":"cards","title":"Four physical effects that every wire has","items":[
+   {"title":"Capacitance","glyph":"C","text":"Q = CV. Every wire and gate stores charge, so every transition takes time and energy."},
+   {"title":"Resistance","glyph":"R","text":"R = ρL/A. Thinner wires resist more, so on-chip wires now dominate many delays."},
+   {"title":"Inductance","glyph":"L","text":"V = L di/dt. Sudden current makes the local ground bounce and couples into neighbours."},
+   {"title":"Magnetisation","glyph":"M","text":"Magnetic domains stay put behind an energy barrier: storage that survives power loss."}],
+   "notes":"No wire is an ideal connection. Capacitance means each logic transition must fill or drain charge, the origin of both delay and dynamic power. Resistance comes from carriers scattering off lattice vibrations and impurities, and grows as cross-section shrinks. Changing currents induce voltages, giving crosstalk and ground bounce. Magnetisation is the odd one out: it is used on purpose, in hard disks, tape and Magnetoresistive Random-Access Memory (MRAM)."}
+ ],
+ "quantum-mechanics-and-band-theory": [
+  {"type":"draw","title":"The band gap decides who conducts","w":100,"h":48,"items":[
+   {"k":"rect","x":8,"y":14,"w":22,"h":14,"label":"Partly full band","tone":"primary","see":0},{"k":"rect","x":8,"y":4,"w":22,"h":10,"label":"Empty states","tone":"light"},
+   {"k":"rect","x":40,"y":4,"w":22,"h":12,"label":"Conduction band","tone":"light"},{"k":"rect","x":40,"y":22,"w":22,"h":12,"label":"Valence band (full)","tone":"primary"},
+   {"k":"rect","x":72,"y":2,"w":22,"h":6,"label":"Conduction band","tone":"light"},{"k":"rect","x":72,"y":32,"w":22,"h":6,"label":"Valence band (full)","tone":"primary"},
+   {"k":"line","x1":65,"y1":16,"x2":65,"y2":22,"both":true,"arrow":true,"tone":"warn"},{"k":"text","x":51,"y":19,"text":"gap 1.12 eV","tone":"warn","bold":true},
+   {"k":"line","x1":83,"y1":9,"x2":83,"y2":31,"both":true,"arrow":true,"tone":"warn"},{"k":"text","x":85,"y":20,"text":"about 9 eV","tone":"warn","bold":true,"align":"left"},
+   {"k":"text","x":19,"y":42,"text":"Metal","bold":true,"size":18},{"k":"text","x":51,"y":42,"text":"Semiconductor (silicon)","bold":true,"size":18},{"k":"text","x":83,"y":42,"text":"Insulator (oxide)","bold":true,"size":18},
+   {"k":"line","x1":3,"y1":38,"x2":3,"y2":3,"arrow":true},{"k":"text","x":4,"y":1,"text":"energy","italic":true,"align":"left"}],
+   "takeaway":"Conduction needs empty states just above occupied ones",
+   "notes":"In an isolated atom electrons have discrete energy levels, and the Pauli exclusion principle lets only one electron sit in each quantum state. In a crystal those levels merge into bands separated by gaps. To carry current, an electron must move into a nearby empty state. A metal has them. An insulator does not. A semiconductor looks like an insulator with a small gap, so heat, light, impurities or a field can change its conductivity over many orders of magnitude. That controllability is its value."},
+  {"type":"chart","chart":"function","title":"Heat frees carriers exponentially","xTitle":"Temperature (°C)","yTitle":"Free carriers, relative to 27 °C","x":{"from":0,"to":127},"xStep":25,"yMin":0,"series":[{"name":"Carriers in pure silicon","expr":"exp(-1.12/2/8.617e-5*(1/(x+273)-1/300))"}],
+   "side":{"title":"Read the curve","points":["The fraction freed scales roughly as **exp(-Eg / 2kT)**","kT is only **0.026 eV** at room temperature, far below the 1.12 eV gap","Pure silicon frees about **10¹⁰ electrons per cm³** out of 5 × 10²² atoms","So a few impurities dominate, and hot chips leak"]},
+   "notes":"The curve plots the exponential factor exp(-Eg/2kT) relative to 300 K for silicon's 1.12 eV gap; it ignores slower temperature terms. Two consequences follow. First, pure silicon has so few free carriers that a small number of impurity atoms takes over, which is the basis of doping. Second, leakage in transistors climbs steeply with temperature, by the same exponential."},
+  {"type":"compare","title":"Two quantum facts that engineers use daily","columns":[
+   {"title":"Holes: a missing electron","points":["Neighbours shift into the vacancy, so the **vacancy moves**","Behaves as a positive carrier with its own mass and mobility","**2 to 3 times less mobile** than electrons in silicon","This is why p-type transistors are drawn wider"]},
+   {"title":"Tunnelling: through the wall","tone":"warn","points":["The wavefunction decays inside a barrier rather than stopping","Leakage falls **exponentially with thickness**","Gate oxide reached about **1.2 nm** before leaking too much","Flash memory tunnels on purpose, to trap charge"]}],
+   "notes":"Holes are not just bookkeeping: they have measurable effective mass and a positive Hall voltage, and device behaviour comes out wrong if you ignore them. Tunnelling set a hard limit on insulator thickness in the mid-2000s and pushed the industry to high-permittivity gate dielectrics from 2007. Ordinary computers use classical logic, but every transistor depends on quantum mechanics."}
+ ],
+ "thermodynamics-and-energy": [
+  {"type":"formula","title":"Where a chip's power goes","formula":"P = α · C · V² · f","parts":[
+   {"sym":"α","meaning":"Activity: the fraction of nodes that switch each cycle"},{"sym":"C","meaning":"Capacitance: charge needed per volt, from gates and wires"},{"sym":"V²","meaning":"Supply voltage, squared: the strongest lever on energy"},{"sym":"f","meaning":"Clock frequency: how often you pay"}],
+   "takeaway":"Switching costs CV² per cycle, however fast or slowly you do it",
+   "notes":"Charging a capacitance C to V through a resistor draws CV² from the supply. Half ends up on the capacitor and half is lost as heat in the resistor, whatever its value. Discharging dumps the other half. So a lower-resistance transistor changes power, meaning energy per second, not energy per operation. Because voltage enters squared, lowering it helps most."},
+  {"type":"flow","title":"Why clock speeds stopped rising around 2005","steps":[
+   {"label":"kT/q ≈ 26 mV","text":"Room-temperature heat sets a fixed scale"},{"label":"60 mV per decade","text":"The best possible turn-off of a transistor"},{"label":"Threshold is stuck","text":"Go lower and it leaks when off"},{"label":"Voltage stalls near 1 V","text":"CV²f no longer falls with size","tone":"warn"},{"label":"Heat limit","text":"Around 100 W/cm² can be cooled in practice","tone":"warn"}],
+   "takeaway":"The binding limit is removing heat, not making faster transistors",
+   "notes":"Below threshold, carriers follow a Boltzmann distribution, so current drops at most tenfold per 60 mV of gate voltage at room temperature. A good on/off ratio therefore needs a threshold of a few hundred millivolts, and supply voltage stalled near 1 V. Power density then rose with each shrink. Designers now leave parts of a chip idle, called dark silicon, or slow them down. Heat also raises leakage and speeds up wear-out."},
+  {"type":"chart","chart":"bar","logY":true,"title":"How far we are from the physical floor","labels":["Landauer limit: erase one bit","Typical CMOS logic operation"],"series":[{"name":"Energy","values":[1,300000]}],"yTitle":"Energy, multiples of the limit (log scale)","format":"#,##0",
+   "side":{"title":"Only forgetting must cost","points":["Erasing a bit releases at least **kT ln 2**, about 3 × 10⁻²¹ J","Real logic uses roughly **10⁵ to 10⁶ times** more","Steps that never erase have **no minimum** cost in principle","The link: Shannon and thermodynamic entropy share a formula"]},
+   "notes":"Landauer showed in 1961 that merging two possible states into one must send entropy into the environment as heat of at least kT ln 2, about 2.9 × 10⁻²¹ J at 300 K. Experiments in 2012 confirmed the bound. Bennett showed in 1973 that any computation can be done reversibly, so computation itself has no thermodynamic minimum. Doing so cheaply means running slowly and keeping garbage bits, so it remains largely research. The chart is logarithmic: 300,000 stands for a femtojoule-scale operation, within the range of 10⁵ to 10⁶."}
+ ]}},
+"02-electrical-circuits": {
+ "essence":"The first abstraction that makes design tractable: replace continuous fields with a network of simple elements, then account for delay and noise.",
+ "leaves": {
+ "circuit-laws": [
+  {"type":"hub","title":"Two conservation laws and one law per part","center":"Solve any circuit","spokes":[
+   {"label":"Kirchhoff's current law","text":"currents into a node sum to zero (charge is conserved)","dir":"in"},{"label":"Kirchhoff's voltage law","text":"voltages round a loop sum to zero (energy is conserved)","dir":"in"},
+   {"label":"Resistor","text":"V = IR","dir":"in"},{"label":"Capacitor","text":"I = C dV/dt","dir":"in"},{"label":"Inductor","text":"V = L dI/dt","dir":"in"}],
+   "takeaway":"One linear equation per node: this is what circuit simulators solve",
+   "notes":"Kirchhoff's current law (KCL) says a node cannot store charge. Kirchhoff's voltage law (KVL) says a charge taken round a loop gains no net energy. Add one law per element and a circuit with n nodes gives a system of equations. For resistive circuits the system is linear, so the tools of linear algebra apply directly. All of this rests on the lumped approximation: the circuit must be small compared with the signal's wavelength."},
+  {"type":"draw","title":"A logic level is a voltage divider","w":60,"h":46,"items":[
+   {"k":"text","x":30,"y":3,"text":"Vdd (supply)","bold":true},{"k":"line","x1":30,"y1":5,"x2":30,"y2":10},{"k":"rect","x":22,"y":10,"w":16,"h":9,"label":"Pull-up R1","tone":"primary"},
+   {"k":"line","x1":30,"y1":19,"x2":30,"y2":27},{"k":"circle","cx":30,"cy":23,"r":1,"tone":"accent"},{"k":"line","x1":31,"y1":23,"x2":44,"y2":23,"arrow":true},{"k":"text","x":45,"y":23,"text":"Vout","bold":true,"align":"left","size":18},
+   {"k":"rect","x":22,"y":27,"w":16,"h":9,"label":"Pull-down R2","tone":"dark"},{"k":"line","x1":30,"y1":36,"x2":30,"y2":41},{"k":"text","x":30,"y":43,"text":"Ground","bold":true}],
+   "side":{"title":"Vout = Vdd · R2 / (R1 + R2)","points":["An **on** transistor is a small resistor, an **off** one a huge resistor","Pull-up on, pull-down off: output near **Vdd**","The reverse: output near **ground**","**Both on:** an invalid middle level, plus wasted power P = V²/R"]},"sideWidth":4.6,
+   "notes":"Two resistors in series share a voltage in proportion to their resistance. A logic gate is exactly this, with transistors as the resistors. If both paths conduct, the output lands in the middle, which is not a valid level, and current flows straight from supply to ground as heat. Logic families that avoid such a path in steady state, such as Complementary Metal-Oxide-Semiconductor (CMOS), won for this reason."},
+  {"type":"myths","title":"Circuit intuitions to unlearn","items":[
+   {"myth":"Kirchhoff's laws are always exactly true","truth":"They hold only while the circuit is small next to the signal wavelength. Fast edges on long wires need transmission lines."},
+   {"myth":"A resistor uses up current","truth":"Current in equals current out. Energy is what is dissipated, not charge."},
+   {"myth":"Ground is the same voltage everywhere","truth":"Ground wires have resistance and inductance, so their voltage shifts with the current through them."}],
+   "notes":"Each misconception treats a model as reality. Two more ideas help. Linear circuits obey superposition, and Thévenin's theorem says any linear two-terminal network behaves like one voltage source in series with one resistance: an early, exact case of hiding implementation behind an interface. Diodes and transistors are nonlinear, so analog designers linearise them around an operating point, while digital designers treat them as switches."}
+ ],
+ "capacitance-and-timing": [
+  {"type":"chart","chart":"function","title":"Every node charges on the same curve","xTitle":"Time in units of RC","yTitle":"Fraction of final voltage","x":{"from":0,"to":5},"xStep":1,"yMin":0,"yMax":1,"yStep":0.25,"series":[{"name":"V(t) / V final","expr":"1-exp(-x)"},{"name":"50% threshold","expr":"0.5"}],
+   "side":{"title":"τ = R · C","points":["**R** is the driver's resistance: wider transistor, smaller R","**C** is the load: every gate driven, plus the wire","**50%** is reached at 0.69 RC, about where the next gate switches","**90%** takes 2.3 RC"]},
+   "takeaway":"Gate delay is not a property of the gate; it depends on what it drives",
+   "notes":"To move a node by ΔV you must deliver charge C·ΔV through whatever drives it, and current is limited by resistance. The result is an exponential with time constant RC. Driving more gates, called fan-out, adds load and delay. Making the driver wider helps, but it raises the load on whatever drives it. The method of logical effort turns this into a rule for sizing chains of gates."},
+  {"type":"chart","chart":"function","title":"Long wires get slow quadratically","xTitle":"Wire length (relative)","yTitle":"Delay (relative)","x":{"from":0,"to":10},"xStep":2,"yMin":0,"series":[{"name":"Plain wire: grows with length squared","expr":"0.5*x*x"},{"name":"With repeaters: grows with length","expr":"2.5*x"}],
+   "side":{"title":"Smaller is not always faster","points":["Resistance **and** capacitance grow with length, so delay is about **0.5 rc L²**","Repeaters cut the wire into segments and restore **linear** growth","Smaller transistors speed up; **smaller wires slow down**","A cross-chip wire can take several clock cycles"]},
+   "notes":"A wire is a distributed RC line. Elmore's approximation gives about half of r times c times length squared, with r and c per unit length. Repeaters make delay linear at the cost of area and power; the linear slope here is illustrative. Shrinking a wire's cross-section raises its resistance while its capacitance per length stays about the same, so communication distance is a first-class cost in modern designs."},
+  {"type":"flow","title":"The slowest path sets the clock","steps":[
+   {"label":"Register","text":"Clock edge launches the data","tone":"dark"},{"label":"Gate","text":"RC delay 1"},{"label":"Wire","text":"RC delay 2"},{"label":"Gate","text":"RC delay 3"},{"label":"Register","text":"Must be settled before the next edge","tone":"dark"}],
+   "takeaway":"To go faster, shorten the critical path or cut it with registers: pipelining",
+   "notes":"A synchronous circuit must let signals settle through the longest chain of gates and wires, the critical path, before the next clock edge. The clock period is at least the sum of the RC delays along that path. You can use fewer or faster gates, or insert registers to split the path. The second option is pipelining, which layer 04 builds on. Each transition also costs CV², so capacitance is a power budget as well as a delay budget."}
+ ],
+ "noise-and-signal-integrity": [
+  {"type":"draw","title":"Noise margins are a contract between two gates","w":80,"h":46,"items":[
+   {"k":"text","x":15,"y":3,"text":"Driver promises","bold":true,"size":17},{"k":"text","x":65,"y":3,"text":"Receiver accepts","bold":true,"size":17},
+   {"k":"rect","x":4,"y":7,"w":22,"h":6,"label":"Output 1","tone":"primary"},{"k":"rect","x":4,"y":38,"w":22,"h":6,"label":"Output 0","tone":"dark"},
+   {"k":"rect","x":54,"y":7,"w":22,"h":13,"label":"Reads as 1","tone":"primary"},{"k":"rect","x":54,"y":20,"w":22,"h":11,"label":"Forbidden","tone":"muted","dash":true},{"k":"rect","x":54,"y":31,"w":22,"h":13,"label":"Reads as 0","tone":"dark"},
+   {"k":"line","x1":26,"y1":13,"x2":54,"y2":13,"dash":true},{"k":"line","x1":26,"y1":20,"x2":54,"y2":20,"dash":true},{"k":"line","x1":26,"y1":31,"x2":54,"y2":31,"dash":true},{"k":"line","x1":26,"y1":38,"x2":54,"y2":38,"dash":true},
+   {"k":"line","x1":40,"y1":13,"x2":40,"y2":20,"both":true,"arrow":true,"tone":"warn"},{"k":"line","x1":40,"y1":31,"x2":40,"y2":38,"both":true,"arrow":true,"tone":"warn"},
+   {"k":"text","x":42,"y":16.5,"text":"margin","tone":"warn","bold":true,"align":"left"},{"k":"text","x":42,"y":34.5,"text":"margin","tone":"warn","bold":true,"align":"left"},
+   {"k":"text","x":30,"y":11.4,"text":"VOH","size":12},{"k":"text","x":30,"y":21.8,"text":"VIH","size":12},{"k":"text","x":30,"y":29.4,"text":"VIL","size":12},{"k":"text","x":30,"y":39.8,"text":"VOL","size":12}],
+   "side":{"title":"How to read it","points":["The driver promises **more** than the receiver demands","The difference is how much noise a signal may pick up","Beyond the margin, digital fails **abruptly**, not gracefully"]},
+   "notes":"The driver guarantees a 1 of at least VOH and a 0 of at most VOL. The receiver reads anything above VIH as 1 and below VIL as 0. The high margin is VOH minus VIH and the low margin is VIL minus VOL. Voltages between VIL and VIH are forbidden when a signal is sampled. Each gate also restores the level, so noise is thrown away at each stage rather than passed on."},
+  {"type":"table","title":"Where noise comes from and what stops it","header":["Source","What happens","Usual remedy"],"widths":[1.1,2,2],"rows":[
+   ["Thermal and shot noise","Random carrier motion sets a floor no design removes","Enough signal swing; limit bandwidth"],
+   ["Crosstalk","A switching wire injects a pulse into its neighbour","Spacing, shielding, differential pairs"],
+   ["Supply noise","Many gates switch at once: the supply sags, ground bounces","Many power pins, decoupling capacitors"],
+   ["Reflections","A fast edge bounces off a mismatched wire end","Terminate at the wire's impedance, often 50 Ω"],
+   ["Particle strikes","Cosmic rays flip a stored bit, with no lasting damage","Error-correcting memory"]],
+   "takeaway":"Most practical noise is self-inflicted: it comes from the circuit's own switching",
+   "notes":"Thermal noise in a resistor has mean-square voltage 4kTRB, purely from random motion. The rest is mostly caused by the circuit itself. When a signal's rise time is comparable to its travel time, the wire is a transmission line and must be terminated. Differential signalling sends the signal as a difference between two wires, so noise that hits both cancels; Peripheral Component Interconnect Express (PCIe), Universal Serial Bus (USB) and Ethernet all use it. A bit flip rarely means broken hardware."}
+ ]}},
+"03-semiconductor-devices": {
+ "essence":"How to build a switch out of matter, combine switches into logic, and print billions of them on a fingernail.",
+ "leaves": {
+ "doping-and-the-pn-junction": [
+  {"type":"draw","title":"A junction builds its own barrier","w":100,"h":40,"items":[
+   {"k":"rect","x":4,"y":8,"w":34,"h":18,"label":"p-type: mobile holes","tone":"warn","size":18},{"k":"rect","x":38,"y":8,"w":12,"h":18,"label":"−  −\n−  −","tone":"light","size":18},{"k":"rect","x":50,"y":8,"w":12,"h":18,"label":"+  +\n+  +","tone":"light","size":18},{"k":"rect","x":62,"y":8,"w":34,"h":18,"label":"n-type: mobile electrons","tone":"primary","size":18},
+   {"k":"line","x1":62,"y1":4,"x2":38,"y2":4,"arrow":true},{"k":"text","x":50,"y":2,"text":"built-in field"},
+   {"k":"text","x":50,"y":29,"text":"depletion region: no free carriers","bold":true},
+   {"k":"line","x1":4,"y1":35,"x2":34,"y2":35,"arrow":true,"tone":"primary","width":4},{"k":"text","x":36,"y":35,"text":"forward voltage lowers the barrier; reverse raises it","align":"left"}],
+   "takeaway":"One-way conduction, from nothing more than two kinds of doping",
+   "notes":"Where p and n regions meet, electrons diffuse one way and holes the other and recombine. They leave fixed ions behind: negative on the p side, positive on the n side. The resulting field opposes further diffusion and gives a built-in potential of roughly 0.6 to 0.9 V in silicon. Forward voltage lowers the barrier and lets diffusion resume. Reverse voltage raises it, leaving only a small leakage. Doped silicon itself is neutral; only the depletion region holds net charge."},
+  {"type":"compare","title":"A few impurity atoms take control","columns":[
+   {"title":"n-type: add donors","points":["Phosphorus or arsenic: **five** outer electrons","The fifth is freed at room temperature","Electrons are the **majority** carrier"]},
+   {"title":"p-type: add acceptors","tone":"warn","points":["Boron: **three** outer electrons","Leaves a hole that neighbours can fill","Holes are the **majority** carrier"]},
+   {"title":"What links them","tone":"dark","points":["Mass-action law: **n · p = ni²**","Raise one carrier and the other falls by the same factor","Carriers move by **drift** (field) and **diffusion** (concentration)"]}],
+   "takeaway":"One dopant per 10⁸ silicon atoms is already enough to matter",
+   "notes":"Silicon has four outer electrons. Swap in an atom with five and you gain a weakly bound electron; swap in one with three and you gain a hole. Typical doping lifts the carrier count from about 10¹⁰ to between 10¹⁴ and 10¹⁹ per cubic centimetre. At equilibrium, drift and diffusion balance. Devices work by upsetting that balance."},
+  {"type":"chart","chart":"function","title":"Diode current is exponential, not a 0.7 V step","xTitle":"Forward voltage (V)","yTitle":"Current (mA)","x":{"from":-0.2,"to":0.75},"yMin":0,"yMax":20,"series":[{"name":"I = Is (exp(V / 26 mV) − 1)","expr":"1e-11*(exp(x/0.026)-1)"}],
+   "side":{"title":"Shockley's equation at work","points":["**Tenfold** more current for every 60 mV","0.7 V is just where the current becomes noticeable","Reverse bias leaves a tiny leakage that grows with heat","Light in: solar cell, camera. Light out: Light-Emitting Diode (LED)"]},
+   "notes":"The curve uses a saturation current of 10⁻¹⁴ A, an illustrative value. The diode has no fixed drop: its current is exponential in voltage with a scale of 26 mV at room temperature. Reverse-biased junctions also isolate neighbouring devices on a chip and act as capacitors that every gate must drive. A photon with more energy than the band gap creates an electron-hole pair that the junction field sweeps apart as current."}
+ ],
+ "the-mosfet": [
+  {"type":"draw","title":"The most manufactured device in history","w":64,"h":44,"items":[
+   {"k":"rect","x":4,"y":18,"w":56,"h":22,"tone":"light"},{"k":"text","x":32,"y":35,"text":"p-type silicon body"},
+   {"k":"rect","x":6,"y":18,"w":15,"h":10,"label":"Source (n)","tone":"primary","size":15},{"k":"rect","x":43,"y":18,"w":15,"h":10,"label":"Drain (n)","tone":"primary","size":15},
+   {"k":"rect","x":21,"y":18,"w":22,"h":2.5,"tone":"accent"},{"k":"text","x":32,"y":23.5,"text":"channel appears here","bold":true},
+   {"k":"rect","x":19,"y":15,"w":26,"h":3,"tone":"muted"},{"k":"rect","x":19,"y":7,"w":26,"h":8,"label":"Gate","tone":"dark","size":18},
+   {"k":"text","x":47,"y":13.5,"text":"thin insulator","align":"left"},{"k":"line","x1":32,"y1":2,"x2":32,"y2":7},{"k":"text","x":34,"y":3,"text":"control voltage","align":"left","italic":true}],
+   "side":{"title":"A voltage-controlled switch","points":["Gate above **threshold (Vt)**: electrons form a channel, and it conducts","Gate low: no channel, and it is off","The gate is insulated, so it draws **no steady current**","A p-channel device is the mirror image: on when the gate is **low**"]},
+   "notes":"The Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET) has a gate on a thin insulator above silicon, between a doped source and drain. A positive gate voltage repels holes and attracts electrons beneath the oxide. Above threshold a thin inversion layer connects source to drain. This drawing shows an n-channel device (nMOS). nMOS passes a strong 0 but a weak 1; the p-channel version (pMOS) does the opposite. The first working device was shown at Bell Labs in 1959."},
+  {"type":"chart","chart":"scatter","join":true,"title":"A transistor is never fully off","xTitle":"Gate voltage (V)","yTitle":"Drain current, log scale (relative)","logY":true,"x":{"from":0,"to":1},"xStep":0.2,"series":[{"name":"Drain current","points":[[0,0.00001],[0.06,0.0001],[0.12,0.001],[0.18,0.01],[0.24,0.1],[0.3,1],[0.36,5],[0.42,12],[0.5,25],[0.6,45],[0.8,95],[1,150]]}],
+   "side":{"title":"Three regimes","points":["**Below threshold:** at best tenfold less per 60 mV","**Above threshold:** the classic square law, (Vgs − Vt)²","**Short channels:** carriers hit a top speed, so growth is nearer linear","Billions of slightly leaky devices add up to **watts**"]},
+   "notes":"The curve is an illustration of an ideal device with a threshold around 0.3 V, on a logarithmic axis. Below threshold, carriers follow Boltzmann statistics, so current falls by at most a factor of ten per 60 mV at room temperature. This limit is why threshold voltage, and hence supply voltage, stopped scaling down. In short channels the drain's field also reaches in and lowers the barrier, so the device is harder to turn off."},
+  {"type":"timeline","title":"Better gate control, one side at a time","events":[
+   {"when":"Before 2007","label":"planar","text":"Gate on one side, oxide thinned to its limit"},{"when":"From 2007","label":"high-k","text":"Thicker insulator, same control, less tunnelling"},{"when":"About 2011","label":"FinFET","text":"Channel is a fin, gate on three sides"},{"when":"About 2022","label":"nanosheets","text":"Gate on all four sides"}],
+   "takeaway":"The gate must win against the drain for control of the channel",
+   "notes":"As channels shrink, the drain's field competes with the gate's. Each step gives the gate a better grip. High-permittivity metal gates allowed effectively thinner insulators without tunnelling leakage. A FinFET stands the channel up as a vertical fin wrapped on three sides. Gate-all-around nanosheets surround it. Node names such as 5 nm are marketing labels: physical gate lengths and pitches are larger."}
+ ],
+ "cmos": [
+  {"type":"draw","title":"CMOS: exactly one side conducts","w":72,"h":50,"items":[
+   {"k":"text","x":36,"y":2,"text":"Vdd","bold":true,"size":16},{"k":"line","x1":22,"y1":5,"x2":50,"y2":5},{"k":"line","x1":36,"y1":3.5,"x2":36,"y2":5},{"k":"line","x1":22,"y1":5,"x2":22,"y2":8},{"k":"line","x1":50,"y1":5,"x2":50,"y2":8},
+   {"k":"rect","x":14,"y":8,"w":16,"h":7,"label":"pMOS A","tone":"warn","round":true},{"k":"rect","x":42,"y":8,"w":16,"h":7,"label":"pMOS B","tone":"warn","round":true},
+   {"k":"line","x1":22,"y1":15,"x2":22,"y2":19},{"k":"line","x1":50,"y1":15,"x2":50,"y2":19},{"k":"line","x1":22,"y1":19,"x2":50,"y2":19},{"k":"line","x1":36,"y1":19,"x2":36,"y2":26},
+   {"k":"line","x1":36,"y1":22.5,"x2":54,"y2":22.5,"arrow":true},{"k":"text","x":55,"y":22.5,"text":"Y = NOT (A AND B)","bold":true,"align":"left","size":16},
+   {"k":"rect","x":28,"y":26,"w":16,"h":7,"label":"nMOS A","tone":"primary","round":true},{"k":"line","x1":36,"y1":33,"x2":36,"y2":36},{"k":"rect","x":28,"y":36,"w":16,"h":7,"label":"nMOS B","tone":"primary","round":true},{"k":"line","x1":36,"y1":43,"x2":36,"y2":46},{"k":"text","x":36,"y":48,"text":"Ground","bold":true,"size":16},
+   {"k":"text","x":5,"y":11.5,"text":"pull-up","italic":true,"size":16},{"k":"text","x":19,"y":34.5,"text":"pull-down","italic":true,"size":16}],
+   "side":{"title":"A two-input NAND gate","points":["**Pull-down in series:** output is 0 only if A **and** B are 1","**Pull-up in parallel:** output is 1 if either input is 0","The two networks are duals: **De Morgan's law** in silicon","No path from supply to ground at rest"]},
+   "notes":"Complementary Metal-Oxide-Semiconductor (CMOS) logic pairs a pull-up network of p-channel transistors with a pull-down network of n-channel transistors. nMOS conducts on a 1 input and pMOS on a 0. Because the networks are duals, one is always on and the other off in steady state. The output swings the full supply range, giving large noise margins. If the networks were not exact duals, some input would leave the output floating or fighting."},
+  {"type":"table","title":"Trace the NAND gate for every input","header":["A","B","Pull-up (pMOS)","Pull-down (nMOS)","Output Y"],"widths":[0.6,0.6,2,2,1],"rows":[
+   ["0","0","Both on: connected to Vdd","Both off: open","**1**"],["0","1","A on: connected to Vdd","A off: open","**1**"],["1","0","B on: connected to Vdd","B off: open","**1**"],["1","1","Both off: open","Both on: connected to ground","**0**"]],
+   "takeaway":"In every row exactly one network conducts, so no steady current flows",
+   "notes":"Walk through the four rows with the circuit from the previous slide. A pMOS transistor is on when its input is 0; an nMOS is on when its input is 1. The pull-down path needs both nMOS in series, so it conducts only in the last row. The pull-up path needs just one of the two pMOS. There is no row in which both networks conduct, and none in which neither does."},
+  {"type":"cards","title":"What follows from the structure","items":[
+   {"title":"Gates invert","glyph":"¬","text":"One stage gives NOT, NAND or NOR. AND needs an extra inverter, so NAND is the real primitive."},
+   {"title":"NAND beats NOR","text":"Series transistors are slow. NOR stacks the weaker pMOS; NAND stacks the faster nMOS."},
+   {"title":"Levels are restored","text":"The inverter has high gain, so a tired input comes out as a clean 0 or 1."},
+   {"title":"Two inverters remember","text":"In a ring they hold one of two states: the core of static memory and flip-flops."}],
+   "takeaway":"CMOS uses little power at rest, but switching and leakage still set the limits",
+   "notes":"A rising input turns on nMOS and turns off pMOS, so a single stage always computes a negated function. Gates rarely have more than about four inputs because long series stacks get slow. Two cross-coupled inverters plus access transistors make the six-transistor Static Random-Access Memory (SRAM) cell. CMOS has its own failure mode too: latch-up, a parasitic short between supply and ground that layout rules prevent."}
+ ],
+ "fabrication-and-scaling": [
+  {"type":"cycle","title":"Chips are printed, layer by layer","center":"Repeat for every layer","nodes":[
+   {"label":"Deposit","text":"lay down a thin film on the whole wafer"},{"label":"Coat","text":"cover it with light-sensitive resist"},{"label":"Expose","text":"project the mask pattern with light","tone":"accent"},{"label":"Etch or implant","text":"remove material or add dopants where the pattern is open"},{"label":"Strip and polish","text":"clean and flatten, ready for the next layer"}],
+   "takeaway":"The whole wafer is processed at once, so transistors cost area, not labour",
+   "notes":"Photolithography projects a mask pattern onto resist, and the exposed pattern guides etching, implantation or deposition. Transistors are formed first; then ten or more metal layers wire them together. The smallest feature is about k1 times wavelength over numerical aperture. The industry stretched 193 nm light through multiple patterning, then moved to Extreme Ultraviolet (EUV) light at 13.5 nm in volume around 2019. A leading-edge factory costs on the order of 10 to 20 billion US dollars."},
+  {"type":"chart","chart":"function","title":"Big dies are disproportionately expensive","xTitle":"Die area (cm²)","yTitle":"Fraction of good dies","x":{"from":0,"to":8},"xStep":1,"yMin":0,"yMax":1,"yStep":0.25,"series":[{"name":"0.1 defects per cm²","expr":"exp(-0.1*x)"},{"name":"0.5 defects per cm²","expr":"exp(-0.5*x)"}],
+   "side":{"title":"Yield ≈ exp(−A · D)","points":["Defects land at random, so a bigger die is more likely to catch one","This favours **smaller dies** and spare parts, such as extra cache rows","**Chiplets:** several small dies in one package","Packaging is now part of scaling"]},
+   "notes":"This simple Poisson model gives the fraction of good dies for die area A and defect density D. The two densities shown are illustrative. Doubling the area squares the yield fraction, so cost per working chip rises much faster than area. That is the economic case for chiplets and for redundancy. Communication between dies is cheaper than leaving the package but still costlier than wires on one die."},
+  {"type":"compare","title":"Two scaling trends that people mix up","columns":[
+   {"title":"Moore's law: density","points":["Components per chip at **minimum cost** double about every two years","An **economic** observation, not physics","Continues, but slower and at higher cost"]},
+   {"title":"Dennard scaling: power","tone":"warn","points":["Shrink dimensions **and** voltage together","Faster transistors at **constant power per area**","**Ended around 2005**, when voltage stalled near 1 V"]}],
+   "takeaway":"Moore gave more transistors; Dennard gave speed. Only the second has ended",
+   "notes":"Gordon Moore observed in 1965 that components per chip at minimum cost doubled every year, and revised it in 1975 to about every two years. Dennard and colleagues showed in 1974 that scaling dimensions and voltage together makes transistors faster while power density stays constant. Once voltage could not fall, clock rates plateaued and the extra transistors went into more cores and specialised units. Node names stopped matching any physical feature in the late 1990s: compare measured density instead."}
+ ]}},
+"04-signals-and-systems": {
+ "essence":"Why we choose to see only two levels, how the analog world gets into the machine, and how feedback both steadies and stores.",
+ "leaves": {
+ "analog-vs-digital": [
+  {"type":"chart","chart":"line","title":"Restoration is what defeats noise","labels":["0","1","2","3","4","5","6","7","8","9","10"],"xTitle":"Number of stages","yTitle":"Accumulated error (relative)","series":[{"name":"Analog chain: error grows","values":[0,1,1.41,1.73,2,2.24,2.45,2.65,2.83,3,3.16]},{"name":"Digital chain: cleaned at each stage","values":[0,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3]}],
+   "side":{"title":"Same noise, two outcomes","points":["Each analog stage passes on the signal **plus** its noise","A digital gate outputs a **fresh** full-strength level","Errors do not build up: a bit is read right, or wrong outright","A billion gates in a row can work"]},
+   "notes":"The chart is a sketch. In the analog chain, independent noise of equal size is added at each stage, so its typical size grows with the square root of the number of stages. In the digital chain each gate discards the noise it receives, as long as that noise stays inside the margin. The price is abrupt failure: digital systems do not degrade gracefully once noise crosses the margin."},
+  {"type":"compare","title":"When each one wins","columns":[
+   {"title":"Digital","points":["One more bit of precision costs about **one more device**","Copies are **exact**, so software and storage are possible","Reproducible, and errors can be corrected","Wins for high precision and long computations"]},
+   {"title":"Analog","tone":"accent","points":["One more bit costs about **four times the power**","Every copy loses quality","Cheap per operation at **low precision**","Always present at the edges: sensors, radios, displays"]}],
+   "takeaway":"Digital is not more accurate. It is reproducible, at the precision you pay for",
+   "notes":"A good analog circuit can beat a low-bit digital one. What digital offers is reproducibility and cheap extra precision, because noise power in analog falls only in proportion to the energy spent. Exact copying is what lets a program be data and a disk image be identical on a million machines. Analog in-memory computing is an active research area for neural networks, which tolerate low precision."},
+  {"type":"draw","title":"The boundary is never clean: metastability","w":60,"h":42,"items":[
+   {"k":"curve","pts":[[4,34],[10,33],[16,24],[22,10],[26,7],[30,10],[36,24],[42,33],[48,34]],"tone":"primary","width":4},
+   {"k":"circle","cx":26,"cy":4.6,"r":2.2,"tone":"accent"},{"k":"text","x":30,"y":3,"text":"sampled mid-change: balanced","align":"left","bold":true},
+   {"k":"circle","cx":7,"cy":31,"r":2.2,"tone":"dark"},{"k":"circle","cx":45,"cy":31,"r":2.2,"tone":"dark"},
+   {"k":"text","x":7,"y":38,"text":"settles to 0","bold":true},{"k":"text","x":45,"y":38,"text":"settles to 1","bold":true}],
+   "side":{"title":"A ball on a hilltop","points":["A signal sampled **while it changes** can land between the two states","It will fall to one side, but there is **no upper bound** on when","Synchronisers wait long enough to make failure **rare**","They cannot make it impossible"]},
+   "notes":"Every wire and sensor is analog, so systems need converters at their edges. Even inside, a storage element that samples a changing signal can balance at an undefined level for an unbounded time. This is metastability. Clocking rules keep signals steady around the sampling moment, and synchronisers handle signals that cross between clocks. The zeros and ones are an abstraction that the design actively protects."}
+ ],
+ "sampling-and-quantization": [
+  {"type":"chart","chart":"function","title":"Sample too slowly and a false signal appears","xTitle":"Time (s)","yTitle":"Amplitude","x":{"from":0,"to":1,"n":200},"xStep":0.1,"yMin":-1.5,"yMax":1.5,"yStep":0.5,"series":[{"name":"Real signal: 9 cycles per second","expr":"sin(2*pi*9*x)"},{"name":"What 10 samples per second show: 1 cycle","expr":"-sin(2*pi*1*x)"}],
+   "side":{"title":"Aliasing","points":["At the 10 sampling moments the two waves have **identical** values","To capture frequencies up to B, sample **faster than 2B**","Filter out higher frequencies **before** sampling","Afterwards it is too late to tell them apart"]},
+   "notes":"Both curves cross at every tenth of a second, which is where the sampler looks. A 9 Hz wave sampled at 10 Hz is indistinguishable from an inverted 1 Hz wave. The sampling theorem of Nyquist and Shannon says that a signal with no energy above B is fully determined by samples at more than 2B, including between the samples. Compact disc audio samples at 44.1 kHz to cover hearing up to about 20 kHz. Wagon wheels that spin backwards on film are the visual version."},
+  {"type":"flow","title":"From sound wave to numbers and back","steps":[
+   {"label":"Filter","text":"Remove what is above half the sampling rate","tone":"accent"},{"label":"Sample","text":"Measure at regular moments"},{"label":"Quantise","text":"Round to the nearest level"},{"label":"Process","text":"Now it is a list of numbers","tone":"dark"},{"label":"Reconstruct","text":"Smooth back into a wave"}],
+   "takeaway":"Sampling can be lossless; quantising never is",
+   "notes":"An Analog-to-Digital Converter (ADC) samples and quantises; a Digital-to-Analog Converter (DAC) reconstructs. Once sampled, a signal is a vector. Filters become convolutions, and the Fast Fourier Transform (FFT) changes to the frequency view in O(n log n) steps. Imperfections in the converter, such as jitter in the sampling time, add error that no later processing can remove."},
+  {"type":"chart","chart":"bar","title":"Each extra bit buys about 6 dB","labels":["4 bits","8 bits","12 bits","16 bits","24 bits"],"yTitle":"Best signal-to-noise ratio (dB)","series":[{"name":"6.02 N + 1.76","values":[25.8,49.9,74.0,98.1,146.2]}],"format":"0",
+   "side":{"title":"Quantisation error","points":["Rounding error is at most **half a step**","For busy signals it acts like noise of power **Δ²/12**","**Oversampling** trades rate for resolution","**Dither** breaks up patterns in the error"]},
+   "notes":"The values follow the standard formula for a full-scale sine wave, 6.02N plus 1.76 decibels, so 16-bit audio gives about 98 dB. Real converters fall short of the ideal, especially at 24 bits. Oversampling spreads quantisation noise over a wider band, most of which is filtered away. Sigma-delta converters push this to the extreme with a 1-bit quantiser at very high rate."}
+ ],
+ "feedback-and-control": [
+  {"type":"draw","title":"One loop, used everywhere","w":100,"h":40,"items":[
+   {"k":"text","x":4,"y":9,"text":"target","bold":true,"size":17},{"k":"line","x1":8,"y1":12,"x2":20,"y2":12,"arrow":true},{"k":"circle","cx":24,"cy":12,"r":4,"label":"−","tone":"accent","size":26},
+   {"k":"line","x1":28,"y1":12,"x2":38,"y2":12,"arrow":true},{"k":"text","x":33,"y":9,"text":"error"},{"k":"rect","x":38,"y":6,"w":16,"h":12,"label":"Controller","tone":"primary","round":true,"size":18},{"k":"line","x1":54,"y1":12,"x2":64,"y2":12,"arrow":true},
+   {"k":"rect","x":64,"y":6,"w":16,"h":12,"label":"System","tone":"dark","round":true,"size":18},{"k":"line","x1":80,"y1":12,"x2":98,"y2":12,"arrow":true},{"k":"text","x":93,"y":9,"text":"output","bold":true,"size":17},
+   {"k":"line","x1":88,"y1":12,"x2":88,"y2":32},{"k":"line","x1":88,"y1":32,"x2":60,"y2":32,"arrow":true},{"k":"rect","x":44,"y":27,"w":16,"h":10,"label":"Sensor","tone":"light","round":true,"size":18},{"k":"line","x1":44,"y1":32,"x2":24,"y2":32},{"k":"line","x1":24,"y1":32,"x2":24,"y2":16,"arrow":true}],
+   "takeaway":"A loop can be as accurate as its sensor, even if the rest is sloppy",
+   "notes":"Measure the output, compare it with the target, and act on the difference. For an amplifier with gain A and feedback β the closed-loop gain is A / (1 + Aβ), which is almost exactly 1/β when Aβ is large. The unreliable A drops out. The same loop appears in voltage regulators, thermal throttling, TCP congestion control, autoscalers and gradient descent."},
+  {"type":"chart","chart":"line","title":"Delay turns correction into oscillation","labels":["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18"],"xTitle":"Time steps","yTitle":"Output (target = 1)","series":[{"name":"No delay","values":[0,0.5,0.75,0.875,0.938,0.969,0.984,0.992,0.996,0.998,0.999,1,1,1,1,1,1,1,1]},{"name":"Same gain, delay of 3 steps","values":[0,0.5,1,1.5,2,2.25,2.25,2,1.5,0.875,0.25,-0.25,-0.5,-0.438,-0.062,0.562,1.312,2.031,2.562]}],
+   "side":{"title":"Too late is worse than too little","points":["Both loops correct **half** the error they see each step","The slow one reacts to **old news** and overshoots","Oscillation starts when gain is at least 1 at **half a cycle** of delay","Rule: the more delay, the **gentler** the correction"]},
+   "notes":"Both lines come from the same rule: new output equals old output plus half of the measured error. In the second case the measurement is three steps old. The correction then pushes in the right direction at the wrong time, and the swings grow. Nyquist's 1932 criterion and Bode's gain and phase margins quantify how much delay a loop tolerates. More gain does not always mean tighter control."},
+  {"type":"compare","title":"Three things a loop can do","columns":[
+   {"title":"Negative: steady","points":["Pushes back against change","Trades gain for **precision**","Regulators, amplifiers, autoscalers"]},
+   {"title":"Positive: decide","tone":"warn","points":["Amplifies any deviation","Two stable states: this is **memory**","Latches, flip-flops, static memory cells"]},
+   {"title":"Unstable: repeat","tone":"accent","points":["Never settles, by design","Produces a **clock**","Ring oscillators; a phase-locked loop tames them"]}],
+   "takeaway":"Positive feedback is not bad: it holds every bit of static memory",
+   "notes":"Feedback is a structure, not a technology. Two inverters in a ring push each other to opposite rails, giving two stable states and one unstable balance point, which is also why metastability exists. An odd number of inverters in a ring can never settle and oscillates. A Phase-Locked Loop (PLL) uses negative feedback to align a fast oscillator with a slow, precise crystal. A Proportional-Integral-Derivative (PID) controller combines corrections for present, accumulated and changing error."}
+ ]}},
+"05-engineering-method": {
+ "essence":"The habits of thought that every later layer reuses: weigh tradeoffs, expect failure, and measure before you believe.",
+ "leaves": {
+ "tradeoffs-and-constraints": [
+  {"type":"chart","chart":"scatter","title":"Good designs lie on the frontier","xTitle":"Cost","yTitle":"Performance","x":{"from":0,"to":10},"yMin":0,"yMax":10,"series":[{"name":"On the frontier: nothing beats them","points":[[1,2],[2,4.5],[3.5,6.5],[5.5,8],[8.5,9]]},{"name":"Dominated: pay more or get less","points":[[3,3],[4.5,5],[6,4.5],[7,6.8],[8.5,6]]}],
+   "side":{"title":"Pareto thinking","points":["**Frontier:** you cannot improve one goal without hurting another","**Below it:** something is wasted, so discard the design","The frontier does not choose for you; your **weighting** does","Stop at the **knee**, where extra cost stops paying"]},
+   "notes":"The points are illustrative designs. A design is Pareto-optimal if no other is better in one objective without being worse in another. Choosing among frontier designs is a decision about purpose, not technique. Returns diminish along the curve: doubling a cache cuts its miss rate by much less than half. There is no best design in general, only a best design for a given weighting and set of constraints."},
+  {"type":"table","title":"Cost moves, it rarely disappears","header":["Technique","What you gain","Where the cost went"],"widths":[1,1.5,2],"rows":[
+   ["Cache","Lower average latency","Area, power, complexity, and the misses"],["Pipelining","Higher throughput","Latency per item, register overhead"],["Error correction","Reliability","Redundant bits and checking logic"],["Specialised hardware","Orders of magnitude more efficiency","Flexibility: it does one thing"],["Optimise the common case","Fast in normal use","The rare case, which must stay bounded"]],
+   "takeaway":"When something seems free, look for where the cost went",
+   "notes":"Many tradeoffs come from conservation. The last row fails when the rare case is adversarial, because an attacker can trigger it on purpose, or when its cost is catastrophic. Combined metrics such as performance per watt hide a weighting: make it explicit. Constraints come first. Hard ones, such as a power ceiling, cannot be violated; soft ones, such as cost, can be traded. Find which one actually binds."}
+ ],
+ "reliability-and-redundancy": [
+  {"type":"flow","title":"Redundancy works by breaking this chain","steps":[
+   {"label":"Fault","text":"A cause: a cosmic ray, a broken part, a bug","tone":"warn"},{"label":"Error","text":"Wrong internal state: a flipped bit","tone":"warn"},{"label":"Failure","text":"The service deviates from its specification","tone":"dark"}],
+   "takeaway":"Stop faults becoming errors, or errors becoming failures",
+   "notes":"The three words are often used loosely, but the distinction guides design. Error-correcting memory stops a fault from becoming a lasting error. A replica that takes over stops an error from becoming a failure. The standard taxonomy comes from Avizienis and colleagues in 2004."},
+  {"type":"chart","chart":"function","title":"Series hurts, parallel helps","xTitle":"Number of components (each 99% reliable)","yTitle":"System reliability","x":{"from":1,"to":100,"n":99},"yMin":0,"yMax":1,"yFormat":"0%","series":[{"name":"All must work (series)","expr":"pow(0.99,x)"},{"name":"Any one is enough (parallel)","expr":"1-pow(0.01,x)"}],
+   "side":{"title":"The arithmetic","points":["**Series:** reliabilities multiply, so large systems see failures daily","**Parallel:** failure probabilities multiply, so two 1% risks become 0.01%","The catch: this needs **independent** failures","A shared power supply or shared bug defeats every copy"]},
+   "notes":"With 100 components that must all work, each 99% reliable, the system works only about 37% of the time. A thousand parts at 99.99% give about 90%. In parallel, two copies fail together with probability 0.01%. The independence assumption is what breaks in practice: common power, common firmware, one building, one load spike. Designing for reliability is largely the work of finding hidden correlations."},
+  {"type":"table","title":"How many copies do you need?","header":["Scheme","Copies","What it achieves"],"widths":[1.4,0.8,2.4],"rows":[
+   ["Compare two","2","Detects a difference, cannot say which is right"],["Majority vote","3","Masks one failure (Triple Modular Redundancy)"],["Vote with a trusted voter","2f + 1","Masks f failures of any kind"],["Agree without a trusted voter","3f + 1","Tolerates f malicious replicas"],["Check bits","about log₂ n bits","Corrects one flipped bit in n, far cheaper than copying"]],
+   "takeaway":"Availability = MTTF / (MTTF + MTTR): faster repair counts as much as fewer failures",
+   "notes":"Two copies can only reveal a disagreement. A majority can mask a fault. When the replicas must agree among themselves over a network and some may lie, the requirement rises to 3f + 1. Information redundancy is the most efficient kind: a Hamming code corrects single-bit errors with about log₂ n extra bits. MTTF is Mean Time To Failure and MTTR is Mean Time To Repair. Halving repair time improves availability about as much as doubling component life. Extra parts also add failure modes, including in the voter itself."}
+ ],
+ "measurement-and-modeling": [
+  {"type":"chart","chart":"function","title":"Queues explode near full utilisation","xTitle":"Utilisation","yTitle":"Time in system (multiples of service time)","x":{"from":0,"to":0.96,"n":96},"xStep":0.2,"yMin":0,"yMax":25,"series":[{"name":"1 / (1 − utilisation)","expr":"1/(1-x)"}],
+   "side":{"title":"Simple laws go far","points":["At **50%** busy, time doubles; at **90%** it is tenfold","**Little's law:** L = λW, items in a system = arrival rate × time inside","Little's law holds for **any** stable system","So leave headroom: 100% busy means endless queues"]},
+   "notes":"The curve is the textbook single-server queue with random arrivals and service times, known as M/M/1. Other systems differ in detail but share the sharp rise. Little's law needs no assumption about distributions. Such analytic laws let you rule out designs in minutes; simulation fills in where analysis is too hard, but it is only as good as its inputs."},
+  {"type":"chart","chart":"bar","title":"Numbers worth knowing for quick estimates","labels":["L1 cache hit","Main memory","Data-centre round trip","Cross-continent round trip"],"logY":true,"yTitle":"Nanoseconds (log scale)","series":[{"name":"Typical latency, 2020s hardware","values":[1,100,250000,50000000]}],"format":"#,##0",
+   "side":{"title":"Estimate first","points":["Each step is a **hundred times** slower or more","An estimate tells you what a measurement **should** show","Check **units**: ohms × farads = seconds","Then **measure**: intuition about bottlenecks is poor"]},
+   "notes":"These are orders of magnitude for 2020s hardware: about 1 ns for a level-1 cache hit, about 100 ns for main memory, 0.1 to 0.5 ms for a round trip within a data centre (0.25 ms shown), and tens of milliseconds across a continent (50 ms shown). Back-of-the-envelope numbers rule out impossible designs early. Profiles still routinely surprise, so measure the whole system under realistic load before optimising."},
+  {"type":"cards","title":"Four ways measurement misleads","items":[
+   {"title":"Model outside its range","text":"Every model has a domain. Outside it you get confident, wrong answers."},
+   {"title":"The average hides the tail","text":"Report spread as well. The 99th percentile often decides the user's experience."},
+   {"title":"The probe disturbs","text":"Instrumentation costs time and changes caching. Heavy tracing can hide a race condition."},
+   {"title":"The benchmark is the target","text":"Once people optimise for it, scores rise faster than real performance: Goodhart's law."}],
+   "takeaway":"The right model is the simplest one that answers the question in its valid range",
+   "notes":"George Box put it this way: all models are wrong, but some are useful. The circuit model holds while wires are short compared with the wavelength; the usual model of algorithm cost holds while data fits in fast memory. More detail is not always better, because detail costs understanding and computation. A benchmark win means faster on that benchmark; whether it transfers depends on how representative the benchmark is."}
+ ]}}
+},
+"closing": [
+ {"type":"table","title":"The layer on one page","header":["Idea","In one line","Where it returns"],"widths":[1.1,2.4,1.7],"rows":[
+  ["Field effect","A voltage controls a current without spending one","Every logic gate"],["Energy CV²","Switching costs charge times voltage, whatever the speed","Low-power design, accelerators"],["Delay RC","Drivers and wires set the clock","Pipelining, chip layout"],["Restoration","Each gate cleans its input, so noise never piles up","All digital abstraction"],["Feedback","Steadies, stores or oscillates","Memory cells, TCP, autoscaling"],["Redundancy","Independent copies multiply unreliabilities","Replication, error correction"],["Measure and model","Estimate, then verify","Performance engineering"]],
+  "notes":"Use this slide as the summary or as a self-test: cover the middle column and explain each idea in your own words. The three that shape computing most are the switch itself, the energy cost of switching, and restoration. The first makes logic possible, the second limits how much of it can run, and the third is why software can ignore physics almost all of the time."}
+]
+}

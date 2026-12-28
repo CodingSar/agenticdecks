@@ -1,0 +1,37 @@
+# Presentations: plan
+
+Goal: PowerPoint presentations for (1) the three first-principles knowledge bases and (2) the Anki decks. Visual slides, with the full explanation in the speaker notes.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Unit for the knowledge bases | One presentation per numbered layer (00 to 15) with its areas and all its topics: 3 × 16 = 48 files |
+| Unit for the Anki decks | One presentation per deck, organised by subdeck; synthesis, not card by card |
+| Decks left out (user's choice) | Spanish, TOGAF, ArchiMate, Music History |
+| Language | British English; Dutch for the two Dutch decks (Novius, NORA & GEMMA) |
+| Length | At most 100 slides per file |
+| Diagrams | Native, editable PowerPoint shapes and charts, not pictures |
+
+## How it works
+
+`specs/<group>/<name>.json` (content, written by hand) → `tools/render.js` → `out/<group>/<name>.pptx`. The renderer adds the title, position, map, area divider and connections slides from the knowledge base itself, measures all text, and reports whatever does not fit.
+
+```
+cd presentations/tools && npm install
+node render.js ../specs/cs/00-engineering-foundations.json          # build one
+node render.js ../specs/cs/00-engineering-foundations.json --check  # check only
+./shots.sh ../out/cs/00-engineering-foundations.pptx /tmp/shots     # contact sheets for review
+node build_all.js                                                   # build everything
+```
+
+Writers follow `BRIEF.md`. Reference example: `specs/cs/00-engineering-foundations.json`.
+
+## Status
+
+| Group | Done | Total |
+|---|---|---|
+| Computer Science | 1 | 16 |
+| Mathematics | 0 | 16 |
+| Medicine | 0 | 16 |
+| Anki decks | 0 | 41 (waiting for the user's list) |
