@@ -110,8 +110,8 @@ function table(k, sl, s, r) {
 function myths(k, sl, s, r) {
   const it = need(k, s, "items", 2, 4), n = it.length; if (!n) return;
   const g = 0.25, hh = 0.45, h = (r.h - hh - g * (n - 1)) / n, w1 = r.w * 0.38, gap = 0.7, w2 = r.w - w1 - gap;
-  k.text(sl, "What people often think", { x: r.x, y: r.y - 0.05, w: w1, h: hh }, { pt: 16, bold: true, color: k.t.a3 });
-  k.text(sl, "What is true", { x: r.x + w1 + gap, y: r.y - 0.05, w: w2, h: hh }, { pt: 16, bold: true, color: k.t.a1 });
+  k.text(sl, k.nl ? "Wat je vaak hoort" : "What people often think", { x: r.x, y: r.y - 0.05, w: w1, h: hh }, { pt: 16, bold: true, color: k.t.a3 });
+  k.text(sl, k.nl ? "Wat klopt" : "What is true", { x: r.x + w1 + gap, y: r.y - 0.05, w: w2, h: hh }, { pt: 16, bold: true, color: k.t.a1 });
   const p1 = k.fitAll(it.map((q) => q.myth), w1 - 0.3, h - 0.1, { max: 20, min: 14, italic: true }), p2 = k.fitAll(it.map((q) => q.truth), w2 - 0.3, h - 0.1, { max: 18, min: 13 });
   it.forEach((q, i) => {
     const y = r.y + hh + i * (h + g);
@@ -233,7 +233,7 @@ function graph(k, sl, s, r) {
   const TB = s.dir === "TB", { cols, paths, R } = layered(nodes, edges);
   const major = TB ? r.h : r.w, minor = TB ? r.w : r.h, step = major / R, most = Math.max(...cols.map((c) => c.length));
   const byId = new Map(nodes.map((n) => [n.id, n]));
-  const nw = TB ? Math.min(2.7, (r.w / most) * 0.86) : Math.min(2.7, R === 1 ? r.w : step * (edges.some((e) => e.label) ? 0.58 : 0.7));
+  const nw = TB ? Math.min(s.onDark ? 3.6 : 2.7, (r.w / most) * 0.86) : Math.min(2.7, R === 1 ? r.w : step * (edges.some((e) => e.label) ? 0.58 : 0.7));
   const nh = TB ? Math.min(0.95, step * 0.58) : Math.min(1.0, (r.h / most) * 0.72);
   const box = new Map();
   cols.forEach((c, i) => c.forEach((q, j) => {
@@ -253,7 +253,7 @@ function graph(k, sl, s, r) {
     for (let i = 0; i + 1 < pts.length; i++) k.line(sl, ...pts[i], ...pts[i + 1], { arrow: i === pts.length - 2 && e.arrow !== false, dash: e.dash, both: e.both && pts.length === 2, width: 1.75, color: s.onDark ? k.t.pale : k.t.muted });
     if (e.label) { const i = Math.floor((pts.length - 1) / 2); labels.push([e.label, (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]); }
   });
-  const lp = k.fitAll(nodes.map((n) => n.label), nw, nh, { max: 17, min: 11, bold: true });
+  const lp = k.fitAll(nodes.map((n) => n.label), nw, nh - (s.onDark ? 0.12 : 0), { max: 17, min: 11, bold: true });
   nodes.forEach((n) => k.box(sl, box.get(n.id), { tone: n.tone || (s.onDark ? "white" : "light"), label: n.label, pt: lp }));
   labels.forEach(([t, x, y]) => {
     const w = Math.min(TB ? 2.4 : Math.max(1.1, step - nw - 0.1), M.width(t, 12, "body") + 0.2), n = M.lineCount(t, 12, w - 0.1), h = Math.min(0.75, (Number.isFinite(n) ? n : 1) * 0.2 + 0.06);

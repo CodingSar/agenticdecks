@@ -8,6 +8,8 @@ const { Kit, HEAD, BODY } = require("./kit");
 const { types, side } = require("./types");
 const THEMES = require("./themes");
 const tx = require("./taxonomy");
+const { loadDeck } = require("./decks");
+const deckFrame = require("./deck_frame");
 
 const X = 0.6, W = 12.133, Y0 = 1.6, Y1 = 6.75, MAX = 100;
 
@@ -29,9 +31,10 @@ function layouts(pres, t, footer) {
 
 async function build(specPath, outPath) {
   const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
-  const L = tx.loadLayer(spec.taxonomy, spec.layer), all = tx.listLayers(spec.taxonomy), tax = tx.TAXONOMIES[spec.taxonomy], t = THEMES[spec.taxonomy];
-  const pres = new PptxGenJS(); pres.layout = "LAYOUT_WIDE"; pres.title = `${L.num} ${L.title}`; pres.author = "Agentic Decks"; pres.theme = { headFontFace: HEAD, bodyFontFace: BODY };
-  const k = new Kit(pres, t); layouts(pres, t, `${tax.name}  |  ${L.num} ${L.title}`);
+  const D = spec.deck ? loadDeck(spec.deck) : null, L = D || tx.loadLayer(spec.taxonomy, spec.layer), all = D ? [] : tx.listLayers(spec.taxonomy), tax = tx.TAXONOMIES[spec.taxonomy], t = THEMES[D ? D.theme : spec.taxonomy], nl = !!D && D.lang === "nl";
+  const S = nl ? { over: "Overzicht", wrap: "Afronding" } : { over: D ? "Overview" : "Layer overview", wrap: "Wrap-up" };
+  const pres = new PptxGenJS(); pres.layout = "LAYOUT_WIDE"; pres.title = D ? L.title : `${L.num} ${L.title}`; pres.author = "Agentic Decks"; pres.theme = { headFontFace: HEAD, bodyFontFace: BODY };
+  const k = new Kit(pres, t); k.nl = nl; layouts(pres, t, (D ? L.title : `${tax.name}  |  ${L.num} ${L.title}`).replace(/&/g, "&amp;"));
   let count = 0, sec = null; const counts = {};
   const section = (title) => { sec = title; pres.addSection({ title }); };
   const add = (master) => { count++; return pres.addSlide({ masterName: master, sectionTitle: sec }); };
@@ -52,6 +55,8 @@ async function build(specPath, outPath) {
   }
 
   // --- opening -------------------------------------------------------------
+  if (D) deckFrame.opening({ spec, L, k, t, add, section, S });
+  else {
   section("Overview"); k.where = "title";
   { const sl = add("TITLE");
     sl.addText(L.title, { placeholder: "title", fontSize: k.fit(L.title, 7, 1.9, { max: 44, min: 30, face: "head", bold: true }) || 30 });
@@ -81,12 +86,18 @@ async function build(specPath, outPath) {
       }
       sl.addNotes("Areas and topics:\n" + cols.map((a) => `${a.title}: ${a.leaves.map((l) => l.title).join("; ")}`).join("\n"));
     }); }
-  for (const s of spec.overview || []) await content(s, "Layer overview", "overview");
+  }
+  for (const s of spec.overview || []) await content(s, S.over, "overview");
 
   // --- areas and leaves ----------------------------------------------------
   const areasSpec = spec.areas || {};
   Object.keys(areasSpec).forEach((a) => { const A = L.areas.find((q) => q.key === a); k.where = "spec"; if (!A) k.issue(`unknown area "${a}"`); else Object.keys(areasSpec[a].leaves || {}).forEach((l) => { if (!A.leaves.some((q) => q.key === l)) k.issue(`unknown leaf "${a}/${l}"`); }); });
-  for (const A of L.areas) {
+  for (const A of D ? L.areas : []) {
+    const as = areasSpec[A.key] || {}; deckFrame.divider({ as, A, L, k, t, add, section });
+    if ((as.slides || []).length < 2) k.issue("a subdeck needs at least 2 slides");
+    for (const s of as.slides || []) await content(s, `${A.num} ${A.title}`, `subdeck ${A.key}`);
+  }
+  for (const A of D ? [] : L.areas) {
     const as = areasSpec[A.key] || {}; k.where = `area ${A.key}`;
     if (!L.flat) {
       section(`${A.num} ${A.title}`); const sl = add("SECTION"); k.where = `area ${A.key}`; if (!as.essence) k.issue('area needs "essence" (one or two sentences)');
@@ -106,9 +117,9 @@ async function build(specPath, outPath) {
     }
   }
   // --- closing -------------------------------------------------------------
-  section("Wrap-up"); k.where = "closing"; if (!(spec.closing || []).length) k.issue('needs at least one "closing" slide');
-  for (const s of spec.closing || []) await content(s, "Wrap-up", "closing");
-  { const tally = (key) => all.map((q) => L.leaves.reduce((a, l) => a + l[key].filter((b) => b.startsWith(q.id + "/") || b === q.id).length, 0)), up = tally("enables"), down = tally("builds"), use = all.filter((q, i) => q.id !== L.id && (up[i] || down[i]));
+  section(S.wrap); k.where = "closing"; if (!(spec.closing || []).length) k.issue('needs at least one "closing" slide');
+  for (const s of spec.closing || []) await content(s, S.wrap, "closing");
+  if (!D) { const tally = (key) => all.map((q) => L.leaves.reduce((a, l) => a + l[key].filter((b) => b.startsWith(q.id + "/") || b === q.id).length, 0)), up = tally("enables"), down = tally("builds"), use = all.filter((q, i) => q.id !== L.id && (up[i] || down[i]));
     if (use.length) await content({ auto: true, type: "chart", chart: "barh", title: "How this layer connects to the others", format: "0;-0;;@", labels: use.map((q) => `${q.num} ${q.title}`), series: [{ name: "Topics here build on it", values: use.map((q) => down[all.indexOf(q)]) }, { name: "Topics here enable it", values: use.map((q) => up[all.indexOf(q)]) }].filter((q) => q.values.some(Boolean)), notes: "Number of prerequisite and follow-on links between the topics of this layer and the other layers, counted from the Builds on and Enables lines in the knowledge base." }, "Wrap-up", "links slide"); }
   k.where = "deck"; if (count > MAX) k.issue(`${count} slides, maximum is ${MAX}`);
 
@@ -123,6 +134,8 @@ async function build(specPath, outPath) {
       const src = await z.file(n).async("string");
       z.file(n, src.replace(/<a:p>[\s\S]*?<\/a:p>/g, (para) => { let seen = false; return para.replace(/<a:pPr\b[^>]*?(?:\/>|>[\s\S]*?<\/a:pPr>)/g, (q) => (seen ? "" : ((seen = true), q))); }));
     }
+    // Proofing language: British English, or Dutch for the Dutch decks.
+    for (const n of Object.keys(z.files).filter((q) => /^ppt\/(slides|notesSlides|slideLayouts)\/[^/]+\.xml$/.test(q))) z.file(n, (await z.file(n).async("string")).replace(/lang="en-US"/g, `lang="${nl ? "nl-NL" : "en-GB"}"`));
     // Axis labels stay at the edge of the plot when an axis crosses zero, and x values keep a plain format.
     for (const n of Object.keys(z.files).filter((q) => /^ppt\/charts\/chart\d+\.xml$/.test(q))) {
       let c2 = await z.file(n).async("string");

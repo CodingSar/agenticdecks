@@ -25,13 +25,15 @@ node render.js ../specs/cs/00-engineering-foundations.json --check  # check only
 node build_all.js                                                   # build everything
 ```
 
-Writers follow `BRIEF.md`. Reference example: `specs/cs/00-engineering-foundations.json`.
+Decks use the same renderer: a spec with `"deck": "<name>"` reads its subdecks from `work/out/<name>.json` (`tools/decks.js`, `tools/deck_frame.js`), with one colour theme per group of decks.
+
+Writers follow `BRIEF.md`, and `BRIEF-DECKS.md` for the decks. Reference example: `specs/cs/00-engineering-foundations.json`.
 
 ## Status
 
 | Group | Done | Total |
 |---|---|---|
 | Computer Science | 10 (00, 01, 02, 03, 04, 05, 06, 07, 08, 15) | 16 |
-| Mathematics | 0 | 16 |
+| Mathematics | 1 (00) | 16 |
 | Medicine | 0 | 16 |
-| Anki decks | 0 | 41 (waiting for the user's list) |
+| Anki decks | 0 | 41 |
