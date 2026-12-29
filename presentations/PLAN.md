@@ -31,7 +31,7 @@ Writers follow `BRIEF.md`. Reference example: `specs/cs/00-engineering-foundatio
 
 | Group | Done | Total |
 |---|---|---|
-| Computer Science | 9 (00, 01, 02, 03, 04, 05, 06, 07, 08) | 16 |
+| Computer Science | 10 (00, 01, 02, 03, 04, 05, 06, 07, 08, 15) | 16 |
 | Mathematics | 0 | 16 |
 | Medicine | 0 | 16 |
 | Anki decks | 0 | 41 (waiting for the user's list) |

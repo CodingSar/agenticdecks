@@ -12,3 +12,4 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `cs/07` `file-system-implementation.md` | A random 4 KiB disk read is "about a thousand times slower per byte" | Its own figures (5 to 10 ms, 100 to 250 MB/s) give about 120 to 610 times | "Hundreds of times" |
 | `cs/08` `layering-and-the-end-to-end-principle.md` | QUIC was "invented in 2021" | 2021 is the standard; `udp-and-tcp.md` cites a 2017 deployment paper | No date |
 | `cs/05` approximation algorithms | Guarantees are "floors, not predictions" | For minimisation a ratio is a ceiling on the cost | "Worst-case promise" |
+| `cs/15` `law-privacy-and-policy.md` | The General Data Protection Regulation applies to "anyone processing data of people in the EU" | Too broad: Article 3 sets conditions for organisations outside the EU | "Can also reach" organisations outside the EU (notes) |
