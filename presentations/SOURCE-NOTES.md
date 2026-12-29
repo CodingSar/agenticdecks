@@ -19,3 +19,4 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `cs/13` `generative-models.md` | A diffusion network predicts "the noise added at each step" | Its own formula predicts the total noise mixed into the clean data at step t | Follows the formula |
 | `cs/13` `evaluation-and-experimentation.md` | Recall is measured "of true positives" | Should be "of actual positives", as its own table says; "true positives" has another fixed meaning | "Of actual positives" |
 | `math/01` `the-axiom-of-choice.md` | The Banach–Tarski pieces "cannot be measured" | Some pieces can be measurable (in the five-piece version one can be a single point); not all of them can | "5 pieces, not all with a volume" |
+| `math/06` `the-derivative-and-the-mean-value-theorem.md` | exp is "the function equal to its own derivative" | True only up to a constant factor; the condition value 1 at 0 singles it out | Not repeated |
