@@ -49,7 +49,7 @@ Every slide: `type`, `title` (about 55 characters at most, no full stop), `notes
 | type | fields |
 |---|---|
 | `draw` | free drawing, see below |
-| `chart` | `chart`: `function` (`x:{from,to,n}`, `series:[{name,expr}]`, expr in x with + - * / ?: < > and sin cos exp log log2 log10 sqrt abs pow tanh pi e...), `scatter` (`series:[{name,points:[[x,y]]}]`, `join:true` for a line, `x:{from,to}`), `line` / `area` / `bar` / `barh` / `doughnut` (`labels`, `series:[{name,values}]`). Options `xTitle yTitle xStep yMin yMax yStep logY yFormat format smooth stacked`. Uneven x values need `scatter`, not `line`. Give `yStep` when y crosses zero. Use percent numbers 0-100 rather than fractions with a % format |
+| `chart` | `chart`: `function` (`x:{from,to,n}`, `series:[{name,expr}]`, expr in x with + - * / ?: < > and sin cos exp log log2 log10 sqrt abs pow tanh pi e...), `scatter` (`series:[{name,points:[[x,y]]}]`, `join:true` for a line, `x:{from,to}`), `line` / `area` / `bar` / `barh` / `doughnut` (`labels`, `series:[{name,values}]`). Options `xTitle yTitle xStep yMin yMax yStep logY yFormat format smooth stacked`. Any series may set a `tone` to choose its colour. Uneven x values need `scatter`, not `line`. Give `yStep` when y crosses zero. Use percent numbers 0-100 rather than fractions with a % format |
 | `graph` | `nodes:[{id,label,tone?,rank?}]` (max 16), `edges:[{from,to,label?,dash?,both?,arrow?}]`, `dir`: `LR` (default) or `TB`. Laid out automatically |
 | `tree` | `root:{label,tone?,children:[...]}` max 4 levels, 12 leaves, drawn left to right |
 | `flow` | `steps:[{label,text?,tone?}]` 2-7 |
