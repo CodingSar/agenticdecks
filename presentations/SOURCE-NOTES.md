@@ -1,0 +1,38 @@
+# Doubts about the source text
+
+Points in the knowledge bases that the slide writers questioned. The source files are unchanged; the slides use the wording in the last column.
+
+| File | What it says | Why it is in doubt | On the slides |
+|---|---|---|---|
+| `cs/01` `induction-and-recurrences.md` | "All horses are the same colour" illustrates a missing base case | Its base case holds; the step from 1 to 2 breaks, as the same sentence says | Example not used |
+| `cs/01` `relations-and-orders.md` | Comparison sorting "requires a total order" | The same file says a strict weak order is enough | Not mentioned |
+| `cs/01` `statistical-inference.md` | Many tests "guarantee" some false positives | Its own figure for 20 tests is a 64% chance | Likely, not certain |
+| `cs/02` `kolmogorov-complexity.md` | The count bounds strings compressed by "k or more" bits | Off by one: it bounds strings compressed by more than k bits | More than k bits |
+| `cs/03` `timing-and-power.md` | "Builds on" does not list hardware description languages or FPGA and ASIC | Both of those files say they enable it | Divider shows it unconnected |
+| `cs/07` `file-system-implementation.md` | A random 4 KiB disk read is "about a thousand times slower per byte" | Its own figures (5 to 10 ms, 100 to 250 MB/s) give about 120 to 610 times | "Hundreds of times" |
+| `cs/08` `layering-and-the-end-to-end-principle.md` | QUIC was "invented in 2021" | 2021 is the standard; `udp-and-tcp.md` cites a 2017 deployment paper | No date |
+| `cs/05` approximation algorithms | Guarantees are "floors, not predictions" | For minimisation a ratio is a ceiling on the cost | "Worst-case promise" |
+| `cs/15` `law-privacy-and-policy.md` | The General Data Protection Regulation applies to "anyone processing data of people in the EU" | Too broad: Article 3 sets conditions for organisations outside the EU | "Can also reach" organisations outside the EU (notes) |
+| `cs/09` `isolation-levels.md` | MySQL InnoDB Repeatable Read is "implemented with snapshots" | Incomplete: writes act on the latest committed row, so it does not prevent lost updates as Snapshot Isolation does | States the difference |
+| `cs/09` `02-storage-and-indexing/README.md` | Rates the space cost of a Log-Structured Merge-tree as "medium" | The topic file says levelled compaction wastes little space; it depends on the compaction strategy | Explains it per strategy |
+| `cs/13` `training-at-scale.md` | Credits the loss formula E + A/N^α + B/D^β to both Kaplan et al. and Hoffmann et al. | It is the form of Hoffmann et al. (2022); Kaplan et al. (2020) fitted a different one | Credited to Hoffmann et al. |
+| `cs/13` `generative-models.md` | A diffusion network predicts "the noise added at each step" | Its own formula predicts the total noise mixed into the clean data at step t | Follows the formula |
+| `cs/13` `evaluation-and-experimentation.md` | Recall is measured "of true positives" | Should be "of actual positives", as its own table says; "true positives" has another fixed meaning | "Of actual positives" |
+| `math/01` `the-axiom-of-choice.md` | The Banach–Tarski pieces "cannot be measured" | Some pieces can be measurable (in the five-piece version one can be a single point); not all of them can | "5 pieces, not all with a volume" |
+| `math/06` `the-derivative-and-the-mean-value-theorem.md` | exp is "the function equal to its own derivative" | True only up to a constant factor; the condition value 1 at 0 singles it out | Not repeated |
+| `math/04` `linear-systems-and-rank-nullity.md` | A solvable system with more unknowns than equations "has infinitely many solutions" | Only over an infinite field; over a finite field the number is finite, though more than one | Avoids the claim |
+| `math/04` `02-determinants-and-eigenvalues/README.md` | The dominant eigenvalue of non-negative matrices is "real, simple and comes with a positive eigenvector" | Needs an irreducible matrix, as the topic file says (the identity matrix is a counterexample) | Follows the topic file |
+| `math/04` `the-spectral-theorem.md` | For symmetric matrices there is "no numerical fragility" | The eigenvalues are stable, but eigenvectors of close eigenvalues are not | Claims stability for eigenvalues only |
+| `math/11` `martingales.md` | Doubling in roulette "has the same structure" as the walk stopped at 1, whose mean waiting time is infinite | For doubling the mean waiting time is finite (2 rounds in a fair game); the unbounded stakes are what fails. Roulette is also not a fair game | Names the unbounded stakes |
+| `math/10` `linear-systems` topic, Essence | "Near an equilibrium every smooth system looks linear" | Needs a hyperbolic equilibrium (no eigenvalue on the imaginary axis), as `stability-and-phase-portraits.md` says | States the condition |
+| `math/10` `nonlinear-pdes.md` | Fujita's result is given for p below and above 1 + 2/n | The critical case p = 1 + 2/n is missing; solutions blow up there too | Follows the source |
+| `math/13` `godels-incompleteness-theorems.md` | "No sentence is unprovable in every consistent effective theory" | False for contradictions; it needs "no true sentence" | Avoids the claim |
+| `math/13` `README.md` | "Any consistent theory strong enough for arithmetic leaves some true statements unproved" | Needs "effectively axiomatised"; the set of all true sentences of arithmetic is a counterexample | States the condition |
+| `math/12` `elliptic-curves.md` | Places the Sato–Tate remark beside y² = x³ − 2 | That curve has complex multiplication, so the law, which the text rightly limits to curves without it, does not cover it | Shows the law for y² + y = x³ − x² |
+| `medicine/00` `scale-and-allometry.md` | A mouse burns energy per kilogram "roughly ten times faster than a human" | The file's own formula, 70 · M^0.75, gives about 7 | Uses 7 |
+| `medicine/00` `acids-bases-and-buffers.md` | Aspirin is "uncharged in the stomach and absorbed there" | Most absorption is in the small intestine, because of its area | Says only that it can cross there |
+| `medicine/00` `mechanics-and-materials.md` | "A dilated heart is a muscle past its optimum" | Doubtful: the heart hardly works beyond its optimal length; weak contraction and higher wall stress explain failure better | Leaves it out |
+| `medicine/00` `waves-sound-light-and-radiation.md` | Ionising radiation breaks bonds and causes cancer; "everything else does not" | Ultraviolet light below the ionisation threshold damages DNA and causes skin cancer | Names ultraviolet in the speaker notes |
+| `medicine/01` `information-signals-and-noise.md` | A move from 1% to 2% may have a larger likelihood ratio than one from 50% to 95% | The ratios are about 2 and 19, so it cannot | Leaves it out |
+| `medicine/01` `information-signals-and-noise.md` | Averaging n repeats improves the signal-to-noise ratio by √n | √n holds for amplitude; the file defines the ratio as power, which improves by n | Says noise amplitude |
+| `medicine/01` `feedback-and-control.md` | With a gain of 2–4, a 50 mmHg drop becomes "~10–15 mmHg" | The file's own formula gives 10–17 | Uses 10–17 |

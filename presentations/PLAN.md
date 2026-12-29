@@ -1,0 +1,39 @@
+# Presentations: plan
+
+Goal: PowerPoint presentations for (1) the three first-principles knowledge bases and (2) the Anki decks. Visual slides, with the full explanation in the speaker notes.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Unit for the knowledge bases | One presentation per numbered layer (00 to 15) with its areas and all its topics: 3 × 16 = 48 files |
+| Unit for the Anki decks | One presentation per deck, organised by subdeck; synthesis, not card by card |
+| Decks left out (user's choice) | Spanish, TOGAF, ArchiMate, Music History |
+| Language | British English; Dutch for the two Dutch decks (Novius, NORA & GEMMA) |
+| Length | At most 100 slides per file |
+| Diagrams | Native, editable PowerPoint shapes and charts, not pictures |
+
+## How it works
+
+`specs/<group>/<name>.json` (content, written by hand) → `tools/render.js` → `out/<group>/<name>.pptx`. The renderer adds the title, position, map, area divider and connections slides from the knowledge base itself, measures all text, and reports whatever does not fit.
+
+```
+cd presentations/tools && npm install
+node render.js ../specs/cs/00-engineering-foundations.json          # build one
+node render.js ../specs/cs/00-engineering-foundations.json --check  # check only
+./shots.sh ../out/cs/00-engineering-foundations.pptx /tmp/shots     # contact sheets for review
+node build_all.js                                                   # build everything
+```
+
+Decks use the same renderer: a spec with `"deck": "<name>"` reads its subdecks from `work/out/<name>.json` (`tools/decks.js`, `tools/deck_frame.js`), with one colour theme per group of decks.
+
+Writers follow `BRIEF.md`, and `BRIEF-DECKS.md` for the decks. Reference example: `specs/cs/00-engineering-foundations.json`.
+
+## Status
+
+| Group | Done | Total |
+|---|---|---|
+| Computer Science | 16 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15) | 16 |
+| Mathematics | 15 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 15) | 16 |
+| Medicine | 2 (00, 01) | 16 |
+| Anki decks | 1 (Team_Topologies) | 41 |

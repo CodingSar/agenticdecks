@@ -6,7 +6,7 @@
 >
 > And **[Mathematics from First Principles](math-first-principles/README.md)**, the same method applied to Mathematics: from logic and sets, through the number systems, combinatorics, linear and abstract algebra, real analysis, topology, geometry, advanced analysis, differential equations and probability, to number theory and algebraic geometry, category theory and metamathematics, applied and computational mathematics, and mathematics in context (16 layers, 257 leaf topics, plus a cross-cutting principles index).
 
-Anki decks for a cloud / Kubernetes platform and enterprise architect, consolidated from 44 source decks into 32, plus new decks written from scratch (The Pragmatic Programmer, the general-education series, Identity & Zero Trust, SRE & Observability, Software Engineering Classics, Chemistry, From Source to Silicon, Clean Code & Design Patterns).
+Anki decks for a cloud / Kubernetes platform and enterprise architect, consolidated from 44 source decks into 32, plus 13 new decks written from scratch (The Pragmatic Programmer, the general-education series, Identity & Zero Trust, SRE & Observability, Software Engineering Classics, Chemistry, From Source to Silicon, Clean Code & Design Patterns).
 
 - **Import:** `decks/*.apkg`
 - **Editable source of truth:** `work/out/*.json` (one file per deck) + `media/`
@@ -16,13 +16,14 @@ Anki decks for a cloud / Kubernetes platform and enterprise architect, consolida
 
 | | Before | After |
 |---|---|---|
-| Decks | 44 | 44 |
-| Notes | 4,506 | 7,646 |
-| Cards | 4,684 | 9,610 |
-| Notes with an analogy | 126 | 1,625 |
-| Answers > 60 words | many (avg. note 300–950 chars) | 0 (validator-enforced) |
+| Decks | 44 | 45 |
+| Notes | 4,506 | 8,691 |
+| Cards | 4,684 | 10,552 |
+| Notes with an analogy | 126 | 1,664 |
+| Answers > 60 words | many (avg. note 300–950 chars) | 3 (`tools/check.py` warns above 60) |
 
 There are more cards because long, multi-part cards were split into atomic ones (minimum information principle). Each card now takes seconds to review instead of a paragraph.
+A later **simplification pass** (Oct 2026) edited 275 notes, added 889 (mostly by splitting multi-part cards), deleted 7 duplicates and corrected five technical errors with cited sources; per-deck numbers and every correction with its source are in `CHANGES.md`.
 Duplicates, book/author/edition trivia, "chapter N covers…" cards and deck-meta cards were removed. Every deletion is listed with its reason in `work/out/<deck>.changelog.md`. Cross-deck duplicates are in `work/out/INTEGRATION.changelog.md`.
 
 A **product-content review** (Oct 2026) removed or generalised cards that taught one vendor's product rather than a transferable concept (feature lists, SKUs, marketing claims, dated release news); open-source tools that are a deck's subject and cross-provider mapping cards stayed, and in the vendor-scoped exam decks (AZ-305, STACKIT) only marketing phrasing and dated news were removed. Each deck's changelog has a `## Product-content review` section.
@@ -72,48 +73,48 @@ Original note GUIDs are kept on every card that descends from an original note. 
 
 | File | Deck | Notes | Cards | Subdecks |
 |---|---|---|---|---|
-| `AZ-305_Solutions_Architect_Expert.apkg` | AZ-305 Solutions Architect Expert | 139 | 181 | 12 |
-| `Adaptive_Systems.apkg` | Adaptive Systems | 58 | 60 | 6 |
-| `Adoption_Epistemics_Governance.apkg` | Adoption, Epistemics & Governance | 91 | 103 | 7 |
-| `ArchiMate_3.apkg` | ArchiMate 3 | 145 | 244 | 8 |
-| `Architect_Craft.apkg` | Architect Craft | 161 | 185 | 11 |
-| `Architecture_Styles.apkg` | Architecture Styles | 217 | 257 | 11 |
-| `Art_History.apkg` | Art History | 202 | 210 | 12 |
-| `BPMN_and_Business_Architecture.apkg` | BPMN & Business Architecture | 64 | 69 | 8 |
-| `CISSP_Cloud_K8s.apkg` | CISSP (Cloud & Kubernetes Grounded) | 141 | 243 | 8 |
-| `Chemistry.apkg` | Chemistry | 304 | 346 | 12 |
-| `Clean_Code_and_Design_Patterns.apkg` | Clean Code & Design Patterns | 458 | 511 | 12 |
-| `Cloud_Architecture.apkg` | Cloud Architecture | 113 | 178 | 10 |
-| `Data_Engineering.apkg` | Data Engineering | 79 | 99 | 6 |
-| `Deep_C_Kernel_Drivers_Embedded.apkg` | Deep C: Kernel, Drivers, Embedded | 350 | 430 | 8 |
-| `Distributed_Systems_and_Data.apkg` | Distributed Systems & Data | 218 | 267 | 12 |
-| `Economics_for_Architects.apkg` | Economics for Architects | 64 | 69 | 5 |
-| `Foundations_Fitness_Sleep_Money.apkg` | Foundations: Fitness, Sleep & Money | 56 | 58 | 5 |
-| `From_Source_to_Silicon.apkg` | From Source to Silicon | 318 | 424 | 12 |
-| `Go_and_K8s_Operators.apkg` | Go & Kubernetes Operators | 176 | 181 | 10 |
-| `Identity_and_Zero_Trust.apkg` | Identity & Zero Trust | 205 | 249 | 12 |
-| `Kubernetes.apkg` | Kubernetes | 245 | 322 | 12 |
-| `LLMs_and_Agentic_Engineering.apkg` | LLMs & Agentic Engineering | 126 | 163 | 9 |
-| `Linux_Internals_for_K8s_Security.apkg` | Linux Internals for Kubernetes & Security | 179 | 200 | 12 |
-| `Music_History.apkg` | Music History | 219 | 260 | 12 |
-| `NORA_and_GEMMA.apkg` | NORA & GEMMA (Dutch Government Architecture) | 80 | 106 | 8 |
-| `Networking.apkg` | Networking | 164 | 203 | 11 |
-| `Novius_Bedrijfsarchitectuur.apkg` | Bedrijfsarchitectuur (Novius) | 88 | 137 | 11 |
-| `Open_Agile_Architecture.apkg` | Open Agile Architecture | 211 | 340 | 10 |
-| `Philosophy.apkg` | Philosophy | 219 | 265 | 12 |
-| `Physics.apkg` | Physics | 219 | 260 | 12 |
-| `Physics_for_Datacenters.apkg` | Physics for Datacenters | 58 | 63 | 6 |
-| `Pipeline_Security_and_SOC_Monitoring.apkg` | Pipeline Security & SOC Monitoring | 163 | 173 | 12 |
-| `Platform_Engineering.apkg` | Platform Engineering | 240 | 316 | 13 |
-| `Pragmatic_Programmer.apkg` | The Pragmatic Programmer | 149 | 183 | 9 |
-| `Quantitative_Foundations.apkg` | Quantitative Foundations | 349 | 402 | 11 |
-| `Robotics_Arduino_to_Physical_AI.apkg` | Robotics: Arduino to Physical AI | 290 | 316 | 12 |
-| `SAFe_for_Architects.apkg` | SAFe for Architects | 109 | 184 | 10 |
-| `SRE_and_Observability.apkg` | SRE & Observability | 206 | 274 | 12 |
-| `STACKIT_Hybrid_Cloud_Architect.apkg` | STACKIT Hybrid Cloud Architect | 157 | 215 | 6 |
-| `Software_Architecture_and_DDD.apkg` | Software Architecture & DDD | 123 | 167 | 10 |
-| `Software_Engineering_Classics.apkg` | Software Engineering Classics | 211 | 296 | 12 |
-| `Software_Testing.apkg` | Software Testing | 120 | 188 | 8 |
-| `Spanish_Intermediate_Advanced.apkg` | Spanish (Intermediate/Advanced) | 202 | 202 | 11 |
-| `TOGAF_10.apkg` | TOGAF 10 | 80 | 129 | 7 |
-| `Team_Topologies.apkg` | Team Topologies | 43 | 55 | 6 |
+| `AZ-305_Solutions_Architect_Expert.apkg` | AZ-305 Solutions Architect Expert | 156 | 183 | 12 |
+| `Adaptive_Systems.apkg` | Adaptive Systems | 70 | 70 | 6 |
+| `Adoption_Epistemics_Governance.apkg` | Adoption, Epistemics & Governance | 99 | 103 | 7 |
+| `ArchiMate_3.apkg` | ArchiMate 3 | 162 | 258 | 8 |
+| `Architect_Craft.apkg` | Architect Craft | 179 | 196 | 11 |
+| `Architecture_Styles.apkg` | Architecture Styles | 234 | 272 | 11 |
+| `Art_History.apkg` | Art History | 222 | 230 | 12 |
+| `BPMN_and_Business_Architecture.apkg` | BPMN & Business Architecture | 76 | 81 | 8 |
+| `CISSP_Cloud_K8s.apkg` | CISSP (Cloud & Kubernetes Grounded) | 171 | 269 | 8 |
+| `Chemistry.apkg` | Chemistry | 346 | 383 | 12 |
+| `Clean_Code_and_Design_Patterns.apkg` | Clean Code & Design Patterns | 483 | 536 | 12 |
+| `Cloud_Architecture.apkg` | Cloud Architecture | 132 | 196 | 10 |
+| `Data_Engineering.apkg` | Data Engineering | 89 | 109 | 6 |
+| `Deep_C_Kernel_Drivers_Embedded.apkg` | Deep C: Kernel, Drivers, Embedded | 384 | 464 | 8 |
+| `Distributed_Systems_and_Data.apkg` | Distributed Systems & Data | 239 | 291 | 12 |
+| `Economics_for_Architects.apkg` | Economics for Architects | 77 | 81 | 5 |
+| `Foundations_Fitness_Sleep_Money.apkg` | Foundations: Fitness, Sleep & Money | 65 | 67 | 5 |
+| `From_Source_to_Silicon.apkg` | From Source to Silicon | 349 | 456 | 12 |
+| `Go_and_K8s_Operators.apkg` | Go & Kubernetes Operators | 195 | 200 | 10 |
+| `Identity_and_Zero_Trust.apkg` | Identity & Zero Trust | 222 | 266 | 12 |
+| `Kubernetes.apkg` | Kubernetes | 262 | 334 | 12 |
+| `LLMs_and_Agentic_Engineering.apkg` | LLMs & Agentic Engineering | 141 | 178 | 9 |
+| `Linux_Internals_for_K8s_Security.apkg` | Linux Internals for Kubernetes & Security | 200 | 220 | 12 |
+| `Music_History.apkg` | Music History | 233 | 270 | 12 |
+| `NORA_and_GEMMA.apkg` | NORA & GEMMA (Dutch Government Architecture) | 88 | 110 | 8 |
+| `Networking.apkg` | Networking | 191 | 223 | 11 |
+| `Novius_Bedrijfsarchitectuur.apkg` | Bedrijfsarchitectuur (Novius) | 98 | 141 | 11 |
+| `Open_Agile_Architecture.apkg` | Open Agile Architecture | 239 | 361 | 10 |
+| `Philosophy.apkg` | Philosophy | 253 | 298 | 12 |
+| `Physics.apkg` | Physics | 241 | 277 | 12 |
+| `Physics_for_Datacenters.apkg` | Physics for Datacenters | 65 | 69 | 6 |
+| `Pipeline_Security_and_SOC_Monitoring.apkg` | Pipeline Security & SOC Monitoring | 178 | 188 | 12 |
+| `Platform_Engineering.apkg` | Platform Engineering | 276 | 346 | 13 |
+| `Pragmatic_Programmer.apkg` | The Pragmatic Programmer | 167 | 194 | 9 |
+| `Quantitative_Foundations.apkg` | Quantitative Foundations | 379 | 432 | 11 |
+| `Robotics_Arduino_to_Physical_AI.apkg` | Robotics: Arduino to Physical AI | 325 | 350 | 12 |
+| `SAFe_for_Architects.apkg` | SAFe for Architects | 123 | 200 | 10 |
+| `SRE_and_Observability.apkg` | SRE & Observability | 220 | 291 | 12 |
+| `STACKIT_Hybrid_Cloud_Architect.apkg` | STACKIT Hybrid Cloud Architect | 171 | 229 | 6 |
+| `Software_Architecture_and_DDD.apkg` | Software Architecture & DDD | 136 | 180 | 10 |
+| `Software_Engineering_Classics.apkg` | Software Engineering Classics | 236 | 321 | 12 |
+| `Software_Testing.apkg` | Software Testing | 134 | 196 | 8 |
+| `Spanish_Intermediate_Advanced.apkg` | Spanish (Intermediate/Advanced) | 242 | 242 | 11 |
+| `TOGAF_10.apkg` | TOGAF 10 | 92 | 139 | 7 |
+| `Team_Topologies.apkg` | Team Topologies | 51 | 52 | 6 |
