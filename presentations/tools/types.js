@@ -234,7 +234,7 @@ function graph(k, sl, s, r) {
   const major = TB ? r.h : r.w, minor = TB ? r.w : r.h, step = major / R, most = Math.max(...cols.map((c) => c.length));
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const nw = TB ? Math.min(s.onDark ? 3.6 : 2.7, (r.w / most) * 0.86) : Math.min(2.7, R === 1 ? r.w : step * (edges.some((e) => e.label) ? 0.58 : 0.7));
-  const nh = TB ? Math.min(0.95, step * 0.58) : Math.min(1.0, (r.h / most) * 0.72);
+  const nh = TB ? Math.min(0.95, step * (s.onDark && R > 5 ? 0.72 : 0.58)) : Math.min(1.0, (r.h / most) * 0.72);
   const box = new Map();
   cols.forEach((c, i) => c.forEach((q, j) => {
     const a = R === 1 ? major / 2 : (TB ? nh : nw) / 2 + i * ((major - (TB ? nh : nw)) / (R - 1));

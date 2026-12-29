@@ -34,6 +34,6 @@ Writers follow `BRIEF.md`, and `BRIEF-DECKS.md` for the decks. Reference example
 | Group | Done | Total |
 |---|---|---|
 | Computer Science | 16 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15) | 16 |
-| Mathematics | 8 (00, 01, 02, 03, 04, 05, 06, 07) | 16 |
+| Mathematics | 10 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09) | 16 |
 | Medicine | 0 | 16 |
 | Anki decks | 1 (Team_Topologies) | 41 |
