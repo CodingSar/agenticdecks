@@ -33,3 +33,6 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/00` `acids-bases-and-buffers.md` | Aspirin is "uncharged in the stomach and absorbed there" | Most absorption is in the small intestine, because of its area | Says only that it can cross there |
 | `medicine/00` `mechanics-and-materials.md` | "A dilated heart is a muscle past its optimum" | Doubtful: the heart hardly works beyond its optimal length; weak contraction and higher wall stress explain failure better | Leaves it out |
 | `medicine/00` `waves-sound-light-and-radiation.md` | Ionising radiation breaks bonds and causes cancer; "everything else does not" | Ultraviolet light below the ionisation threshold damages DNA and causes skin cancer | Names ultraviolet in the speaker notes |
+| `medicine/01` `information-signals-and-noise.md` | A move from 1% to 2% may have a larger likelihood ratio than one from 50% to 95% | The ratios are about 2 and 19, so it cannot | Leaves it out |
+| `medicine/01` `information-signals-and-noise.md` | Averaging n repeats improves the signal-to-noise ratio by √n | √n holds for amplitude; the file defines the ratio as power, which improves by n | Says noise amplitude |
+| `medicine/01` `feedback-and-control.md` | With a gain of 2–4, a 50 mmHg drop becomes "~10–15 mmHg" | The file's own formula gives 10–17 | Uses 10–17 |
