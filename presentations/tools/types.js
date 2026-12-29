@@ -372,7 +372,7 @@ function compile(k, expr) {
 }
 function chart(k, sl, s, r) {
   const C = k.pres.charts, kind = s.chart || "line", se = need(k, s, "series", 1, 6); if (!se.length) return;
-  const pal = [k.t.a1, k.t.a2, k.t.a3, k.t.a4, k.t.a5, k.t.dark];
+  const pal = [k.t.a1, k.t.a2, k.t.a3, k.t.a4, k.t.a5, k.t.dark].map((c, i) => (se[i] && se[i].tone && k.tone(se[i].tone).fill) || c);
   const o = {
     x: r.x, y: r.y, w: r.w, h: r.h, chartColors: pal.slice(0, Math.max(1, se.length)), objectName: "Chart", altText: s.title,
     showLegend: se.length > 1 || kind === "doughnut", legendPos: "t", legendFontSize: 14, legendFontFace: BODY, legendColor: k.t.ink,
@@ -442,7 +442,7 @@ function draw(k, sl, s, r) {
     if (!Number.isFinite(n)) k.issue(`draw text "${d.text}" is wider than its w`);
     const al = d.align || "center", x = X(d.x) - (al === "center" ? w / 2 : al === "right" ? w : 0), y = Y(d.y) - h / 2;
     if (x < r.x - 0.35 || x + w > r.x + r.w + 0.35) k.issue(`draw text "${d.text}" runs outside the drawing area`);
-    k.text(sl, d.text, { x, y, w, h }, { pt, align: al, valign: "middle", bold: d.bold, italic: d.italic, color: d.tone ? colour(d.tone) : k.t.ink });
+    k.text(sl, d.text, { x, y, w, h }, { pt, align: al, valign: "middle", bold: d.bold, italic: d.italic, color: d.tone === "white" ? "FFFFFF" : d.tone ? colour(d.tone) : k.t.ink });
   });
 }
 

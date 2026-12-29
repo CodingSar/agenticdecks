@@ -35,7 +35,7 @@ The renderer adds the title slide with contents, the "what this is for" slide, t
 
 ## Amount
 
-About one slide per 4 to 6 cards, with at least 3 and at most 8 per subdeck. Total for the file at most 100; 40 to 90 is normal. A small deck stays small.
+About one slide per 4 to 6 cards, with at least 3 (this minimum wins in small decks) and at most 8 per subdeck. Total for the file at most 100; 40 to 90 is normal. A small deck stays small.
 
 At least half of your slides are real visuals, and no more than two text-type slides in a row. Pick the visual that explains: request and message flows as lifelines, layers as stacks, trade-offs as a matrix or curves, state machines as graphs, algorithms as worked examples with real values, buildings and paintings as schematic composition drawings, organisations as blocks with interactions. For `code`, use code that is correct and would run.
 

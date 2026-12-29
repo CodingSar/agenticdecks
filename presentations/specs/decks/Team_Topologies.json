@@ -1,0 +1,5473 @@
+{
+ "deck": "Team_Topologies",
+ "title": "Team Topologies",
+ "tagline": "How to shape teams and their interactions so that change flows fast",
+ "position": {
+  "text": "Team Topologies is a way to design teams for a **fast flow of change**. You need it when you decide which team owns what, whether to start a platform team, or why delivery is slow although everybody is busy.",
+  "needs": [
+   "What a software service and its interface (API) are",
+   "How software goes from code to production",
+   "Some experience with work that crosses several teams"
+  ],
+  "gives": [
+   "Draw team boundaries that support the architecture you want",
+   "Judge whether a team owns too much",
+   "Choose between four team types",
+   "Name one interaction mode for each pair of teams",
+   "Recognise when the structure must change"
+  ]
+ },
+ "overview": [
+  {
+   "type": "draw",
+   "title": "Four team types serve one flow of change",
+   "w": 100,
+   "h": 36,
+   "items": [
+    {
+     "k": "rect",
+     "x": 4,
+     "y": 0,
+     "w": 30,
+     "h": 7,
+     "round": true,
+     "label": "Enabling team",
+     "tone": "dark"
+    },
+    {
+     "k": "rect",
+     "x": 46,
+     "y": 0,
+     "w": 34,
+     "h": 7,
+     "round": true,
+     "label": "Complicated-subsystem team",
+     "tone": "primary"
+    },
+    {
+     "k": "line",
+     "x1": 19,
+     "y1": 7,
+     "x2": 19,
+     "y2": 11.6,
+     "arrow": true,
+     "tone": "dark"
+    },
+    {
+     "k": "text",
+     "x": 20.5,
+     "y": 9.3,
+     "text": "coaches for a time",
+     "align": "left"
+    },
+    {
+     "k": "line",
+     "x1": 63,
+     "y1": 7,
+     "x2": 63,
+     "y2": 11.6,
+     "arrow": true,
+     "tone": "primary"
+    },
+    {
+     "k": "text",
+     "x": 64.5,
+     "y": 9.3,
+     "text": "one hard component",
+     "align": "left"
+    },
+    {
+     "k": "rect",
+     "x": 2,
+     "y": 12,
+     "w": 80,
+     "h": 5.5,
+     "label": "Stream-aligned team: checkout",
+     "tone": "accent"
+    },
+    {
+     "k": "rect",
+     "x": 2,
+     "y": 18.5,
+     "w": 80,
+     "h": 5.5,
+     "label": "Stream-aligned team: search",
+     "tone": "accent"
+    },
+    {
+     "k": "line",
+     "x1": 82,
+     "y1": 14.7,
+     "x2": 88,
+     "y2": 14.7,
+     "arrow": true,
+     "width": 3
+    },
+    {
+     "k": "line",
+     "x1": 82,
+     "y1": 21.2,
+     "x2": 88,
+     "y2": 21.2,
+     "arrow": true,
+     "width": 3
+    },
+    {
+     "k": "rect",
+     "x": 88.5,
+     "y": 12,
+     "w": 11.5,
+     "h": 12,
+     "round": true,
+     "label": "Customer",
+     "tone": "light"
+    },
+    {
+     "k": "line",
+     "x1": 19,
+     "y1": 29,
+     "x2": 19,
+     "y2": 24.4,
+     "arrow": true,
+     "tone": "alt"
+    },
+    {
+     "k": "text",
+     "x": 20.5,
+     "y": 26.7,
+     "text": "self-service",
+     "align": "left"
+    },
+    {
+     "k": "line",
+     "x1": 63,
+     "y1": 29,
+     "x2": 63,
+     "y2": 24.4,
+     "arrow": true,
+     "tone": "alt"
+    },
+    {
+     "k": "text",
+     "x": 64.5,
+     "y": 26.7,
+     "text": "self-service",
+     "align": "left"
+    },
+    {
+     "k": "rect",
+     "x": 2,
+     "y": 29.4,
+     "w": 80,
+     "h": 6.6,
+     "round": true,
+     "label": "Platform team",
+     "tone": "alt"
+    }
+   ],
+   "notes": "This is the whole vocabulary in one picture, and each team type keeps its colour wherever teams are drawn. Value reaches customers only through the stream-aligned teams, the two gold bars. The other three types exist to reduce the load on those teams. An enabling team coaches them for a limited time. A complicated-subsystem team owns one component that needs rare expertise. A platform team offers self-service tools and services to all of them. The two streams, checkout and search, are examples.",
+   "takeaway": "Only stream-aligned teams deliver to customers; the rest make that easier"
+  },
+  {
+   "type": "draw",
+   "title": "Seven ideas form one design loop",
+   "w": 100,
+   "h": 36,
+   "items": [
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 2,
+     "w": 22,
+     "h": 8,
+     "round": true,
+     "label": "Conway's Law",
+     "tone": "dark"
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 22,
+     "h": 8,
+     "round": true,
+     "label": "Cognitive load",
+     "tone": "dark"
+    },
+    {
+     "k": "line",
+     "x1": 22,
+     "y1": 6,
+     "x2": 30,
+     "y2": 11,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 22,
+     "y1": 18,
+     "x2": 30,
+     "y2": 13,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 30.5,
+     "y": 7,
+     "w": 19,
+     "h": 10,
+     "round": true,
+     "label": "Boundaries on fracture planes",
+     "tone": "primary"
+    },
+    {
+     "k": "line",
+     "x1": 49.5,
+     "y1": 12,
+     "x2": 55.5,
+     "y2": 12,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 56,
+     "y": 7,
+     "w": 18,
+     "h": 10,
+     "round": true,
+     "label": "Team types",
+     "tone": "primary"
+    },
+    {
+     "k": "line",
+     "x1": 74,
+     "y1": 12,
+     "x2": 80.5,
+     "y2": 12,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 81,
+     "y": 7,
+     "w": 19,
+     "h": 10,
+     "round": true,
+     "label": "Interaction modes",
+     "tone": "primary"
+    },
+    {
+     "k": "line",
+     "x1": 90.5,
+     "y1": 17,
+     "x2": 90.5,
+     "y2": 25.5,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 77,
+     "y": 26,
+     "w": 23,
+     "h": 8,
+     "round": true,
+     "label": "Fast flow of change",
+     "tone": "accent"
+    },
+    {
+     "k": "line",
+     "x1": 77,
+     "y1": 30,
+     "x2": 62,
+     "y2": 30,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 39,
+     "y": 26,
+     "w": 23,
+     "h": 8,
+     "round": true,
+     "label": "Sense friction",
+     "tone": "alt"
+    },
+    {
+     "k": "line",
+     "x1": 44,
+     "y1": 26,
+     "x2": 44,
+     "y2": 17.5,
+     "arrow": true,
+     "dash": true
+    },
+    {
+     "k": "text",
+     "x": 46,
+     "y": 21.7,
+     "text": "adjust the design",
+     "align": "left",
+     "italic": true
+    },
+    {
+     "k": "text",
+     "x": 11,
+     "y": 26,
+     "text": "Two forces that every",
+     "align": "center"
+    },
+    {
+     "k": "text",
+     "x": 11,
+     "y": 28.4,
+     "text": "team design must respect",
+     "align": "center"
+    },
+    {
+     "k": "line",
+     "x1": 11,
+     "y1": 24.8,
+     "x2": 11,
+     "y2": 22.4,
+     "arrow": true,
+     "tone": "muted"
+    }
+   ],
+   "notes": "Read from left to right. Conway's Law says that the structure of the teams will show up in the system. Cognitive load says that a team can own only so much. Together they decide where to draw boundaries, and fracture planes tell you where a system splits cleanly. Then you choose a type for each team and an interaction mode for each pair of teams. The goal is fast flow. Friction in that flow is the signal to adjust the design, so the loop never ends.",
+   "takeaway": "Two forces shape the boundaries; types and modes make them work"
+  }
+ ],
+ "areas": {
+  "01 Fundamentals & Conway's Law": {
+   "question": "Why do teams shape the system and the speed of delivery?",
+   "essence": "Systems mirror the way teams communicate. So design small, stable teams on purpose, around the flow of value.",
+   "map": {
+    "nodes": [
+     {
+      "id": "v",
+      "label": "Value stream"
+     },
+     {
+      "id": "t",
+      "label": "Long-lived team"
+     },
+     {
+      "id": "c",
+      "label": "Conway's Law"
+     },
+     {
+      "id": "r",
+      "label": "Reverse Conway Maneuver"
+     },
+     {
+      "id": "a",
+      "label": "Team API"
+     },
+     {
+      "id": "f",
+      "label": "Fast flow"
+     }
+    ],
+    "edges": [
+     {
+      "from": "v",
+      "to": "t"
+     },
+     {
+      "from": "c",
+      "to": "r"
+     },
+     {
+      "from": "t",
+      "to": "f"
+     },
+     {
+      "from": "r",
+      "to": "f"
+     },
+     {
+      "from": "r",
+      "to": "a"
+     }
+    ]
+   },
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Most of the delay sits between the teams",
+     "w": 100,
+     "h": 36,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 8.5,
+       "text": "Four functional teams",
+       "align": "left",
+       "bold": true,
+       "w": 17,
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 5,
+       "w": 9.5,
+       "h": 7,
+       "round": false,
+       "label": "Analyse",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 28.5,
+       "y": 5,
+       "w": 15,
+       "h": 7,
+       "round": false,
+       "label": "wait",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 43.5,
+       "y": 5,
+       "w": 10.5,
+       "h": 7,
+       "round": false,
+       "label": "Build",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 54.0,
+       "y": 5,
+       "w": 15,
+       "h": 7,
+       "round": false,
+       "label": "wait",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 5,
+       "w": 6.5,
+       "h": 7,
+       "round": false,
+       "label": "Test",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 75.5,
+       "y": 5,
+       "w": 15,
+       "h": 7,
+       "round": false,
+       "label": "wait",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 90.5,
+       "y": 5,
+       "w": 8.5,
+       "h": 7,
+       "round": false,
+       "label": "Release",
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 59,
+       "y": 2.2,
+       "text": "three hand-offs, each with a queue",
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 23.5,
+       "text": "One stream-aligned team",
+       "align": "left",
+       "bold": true,
+       "w": 17,
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 20,
+       "w": 9.5,
+       "h": 7,
+       "round": false,
+       "label": "Analyse",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 28.5,
+       "y": 20,
+       "w": 10.5,
+       "h": 7,
+       "round": false,
+       "label": "Build",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 39.0,
+       "y": 20,
+       "w": 6.5,
+       "h": 7,
+       "round": false,
+       "label": "Test",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 45.5,
+       "y": 20,
+       "w": 8.5,
+       "h": 7,
+       "round": false,
+       "label": "Release",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 54.0,
+       "y1": 28.5,
+       "x2": 54.0,
+       "y2": 31.5,
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 99.0,
+       "y1": 13,
+       "x2": 99.0,
+       "y2": 31.5,
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 54.4,
+       "y1": 30,
+       "x2": 98.6,
+       "y2": 30,
+       "arrow": true,
+       "both": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 76.5,
+       "y": 27.6,
+       "text": "time saved for the customer",
+       "tone": "warn",
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 19,
+       "y1": 33.6,
+       "x2": 99.5,
+       "y2": 33.6,
+       "arrow": true,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 19,
+       "y": 35.2,
+       "text": "idea",
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 99,
+       "y": 35.2,
+       "text": "time",
+       "align": "right",
+       "size": 13
+      }
+     ],
+     "notes": "Team Topologies optimises for a fast flow of change: value delivered quickly, safely and sustainably. A value stream is the sequence of activities from an idea to running software in the hands of users. Both rows contain the same four activities of the same length. The upper row passes through four teams, so the change waits in a queue at each hand-off. The lower row stays within one team that can do everything. The lengths are illustrative; the point is that removing hand-offs saves time without anyone working faster.",
+     "takeaway": "Fast flow comes from removing hand-offs, not from working faster"
+    },
+    {
+     "type": "draw",
+     "title": "A system copies the way its teams communicate",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 6,
+       "w": 11.5,
+       "h": 8,
+       "round": true,
+       "label": "Team 1",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 26,
+       "w": 11.5,
+       "h": 8,
+       "label": "Pass 1",
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 7.75,
+       "y1": 14.6,
+       "x2": 7.75,
+       "y2": 25.4,
+       "arrow": true,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 13.5,
+       "y1": 10,
+       "x2": 17.5,
+       "y2": 10,
+       "both": true,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "line",
+       "x1": 13.5,
+       "y1": 30,
+       "x2": 17.5,
+       "y2": 30,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "rect",
+       "x": 17.5,
+       "y": 6,
+       "w": 11.5,
+       "h": 8,
+       "round": true,
+       "label": "Team 2",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 17.5,
+       "y": 26,
+       "w": 11.5,
+       "h": 8,
+       "label": "Pass 2",
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 23.25,
+       "y1": 14.6,
+       "x2": 23.25,
+       "y2": 25.4,
+       "arrow": true,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 29.0,
+       "y1": 10,
+       "x2": 33.0,
+       "y2": 10,
+       "both": true,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "line",
+       "x1": 29.0,
+       "y1": 30,
+       "x2": 33.0,
+       "y2": 30,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 6,
+       "w": 11.5,
+       "h": 8,
+       "round": true,
+       "label": "Team 3",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 26,
+       "w": 11.5,
+       "h": 8,
+       "label": "Pass 3",
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 38.75,
+       "y1": 14.6,
+       "x2": 38.75,
+       "y2": 25.4,
+       "arrow": true,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 44.5,
+       "y1": 10,
+       "x2": 48.5,
+       "y2": 10,
+       "both": true,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "line",
+       "x1": 44.5,
+       "y1": 30,
+       "x2": 48.5,
+       "y2": 30,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "rect",
+       "x": 48.5,
+       "y": 6,
+       "w": 11.5,
+       "h": 8,
+       "round": true,
+       "label": "Team 4",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 48.5,
+       "y": 26,
+       "w": 11.5,
+       "h": 8,
+       "label": "Pass 4",
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 54.25,
+       "y1": 14.6,
+       "x2": 54.25,
+       "y2": 25.4,
+       "arrow": true,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 31,
+       "y": 2.6,
+       "text": "Who talks to whom",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 31,
+       "y": 37.6,
+       "text": "Which part passes data to which part",
+       "bold": true,
+       "size": 16
+      }
+     ],
+     "notes": "Conway's Law says that organisations design systems that mirror their own communication structures. The classic example: give four teams the job of building one compiler and you get a compiler with four passes. Nobody decides this. Each team builds what it can agree on internally, and the places where teams must negotiate become the interfaces of the system. The law works whether you use it or ignore it, so an architect should treat a proposed organisation chart as a draft of the architecture.",
+     "side": {
+      "title": "Conway's Law",
+      "points": [
+       "People who talk daily build parts that fit **tightly**",
+       "Where talking is hard, an **interface** appears",
+       "So a team boundary **is** an architecture decision"
+      ]
+     }
+    },
+    {
+     "type": "draw",
+     "title": "Shape the teams first and the architecture follows",
+     "w": 100,
+     "h": 38,
+     "items": [
+      {
+       "k": "text",
+       "x": 29.5,
+       "y": 1.5,
+       "text": "Architecture you plan",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 59.5,
+       "y": 1.5,
+       "text": "Teams you have",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 89,
+       "y": 1.5,
+       "text": "System you get",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 10.5,
+       "text": "Only the plan changes",
+       "align": "left",
+       "bold": true,
+       "w": 16,
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 19.0,
+       "y": 5,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Shop",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 26.2,
+       "y": 5,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Pay",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 33.4,
+       "y": 5,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Ship",
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 41.5,
+       "y1": 10.5,
+       "x2": 48,
+       "y2": 10.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 49,
+       "y": 5.0,
+       "w": 21,
+       "h": 3.4,
+       "size": 13,
+       "label": "Screen team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 49,
+       "y": 8.8,
+       "w": 21,
+       "h": 3.4,
+       "size": 13,
+       "label": "Logic team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 49,
+       "y": 12.6,
+       "w": 21,
+       "h": 3.4,
+       "size": 13,
+       "label": "Database team",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 71,
+       "y1": 10.5,
+       "x2": 77.5,
+       "y2": 10.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 78.5,
+       "y": 5.0,
+       "w": 21,
+       "h": 3.4,
+       "size": 13,
+       "label": "Screens",
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 78.5,
+       "y": 8.8,
+       "w": 21,
+       "h": 3.4,
+       "size": 13,
+       "label": "Logic",
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 78.5,
+       "y": 12.6,
+       "w": 21,
+       "h": 3.4,
+       "size": 13,
+       "label": "Database",
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 0,
+       "y1": 20.5,
+       "x2": 100,
+       "y2": 20.5,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 29.5,
+       "text": "Teams change first",
+       "align": "left",
+       "bold": true,
+       "w": 16,
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 19.0,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Shop",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 26.2,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Pay",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 33.4,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Ship",
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 41.5,
+       "y1": 29.5,
+       "x2": 48,
+       "y2": 29.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 49.0,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Shop team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 56.2,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Pay team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 63.4,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Ship team",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 71,
+       "y1": 29.5,
+       "x2": 77.5,
+       "y2": 29.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 78.5,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Shop",
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 85.7,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Pay",
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 92.9,
+       "y": 24,
+       "w": 6.6,
+       "h": 11,
+       "size": 13,
+       "label": "Ship",
+       "tone": "alt"
+      }
+     ],
+     "notes": "The Reverse Conway Maneuver, also called the Inverse Conway Maneuver, uses Conway's Law on purpose. Both rows start with the same plan: three independent services. In the upper row the teams stay organised by technical layer. The system drifts back to three layers, and every feature touches all of them. In the lower row the teams are shaped first, one per service, and the services appear because each team can finish its work alone. Architecture mirrors the communication paths anyway, so choose the paths first.",
+     "takeaway": "Reverse Conway Maneuver: set up the communication paths you want to see in the system"
+    },
+    {
+     "type": "chart",
+     "chart": "bar",
+     "title": "Communication paths grow faster than the team",
+     "labels": [
+      "3 people",
+      "5 people",
+      "7 people",
+      "9 people",
+      "12 people",
+      "15 people"
+     ],
+     "series": [
+      {
+       "name": "Possible pairs",
+       "values": [
+        3,
+        10,
+        21,
+        36,
+        66,
+        105
+       ]
+      }
+     ],
+     "yTitle": "Pairs who may need to talk",
+     "yMin": 0,
+     "yMax": 120,
+     "yStep": 20,
+     "side": {
+      "title": "Keep a team at 5 to 9",
+      "points": [
+       "About **7** is typical: 21 pairs",
+       "At 15 there are **105** pairs, and deep trust is gone",
+       "Dunbar's layers are about **5, 15, 50 and 150** people",
+       "The same limits cap **groups of teams**"
+      ]
+     },
+     "notes": "With n people there are n(n − 1)/2 pairs. Five people have 10 pairs, nine have 36 and fifteen have 105. Team Topologies recommends about 5 to 9 people, because larger teams lose deep trust and spend more time keeping each other informed. The advice builds on Dunbar's layers: people can keep about 5 close relationships, about 15 trusted ones, about 50 and about 150 at weaker levels. Use the same numbers when you group teams into larger units."
+    },
+    {
+     "type": "chart",
+     "chart": "function",
+     "title": "Every new project team starts at the bottom again",
+     "x": {
+      "from": 0,
+      "to": 24,
+      "n": 240
+     },
+     "series": [
+      {
+       "name": "Long-lived team",
+       "expr": "100*(1-0.8*exp(-x/4))"
+      },
+      {
+       "name": "New team every 6 months",
+       "expr": "100*(1-0.8*exp(-(x-6*floor(min(x,23.99)/6))/4))"
+      }
+     ],
+     "xTitle": "Months",
+     "yTitle": "Delivery speed (% of best)",
+     "xStep": 6,
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 20,
+     "side": {
+      "title": "Bring work to the team",
+      "points": [
+       "**Trust and shared context** take months to build",
+       "Re-forming a team **resets** both",
+       "So the **team** is the unit of delivery, not the person",
+       "Team-first: protect its health, not each person's **utilisation**"
+      ]
+     },
+     "notes": "The curves are illustrative. A long-lived team climbs once and stays high. A team that is re-formed every six months climbs the same curve four times and loses its gains each time. Modern software needs more skill and context than one person can hold, so a stable team is the smallest unit that can own it end to end. The team-first approach therefore optimises for the long-term health, purpose and cognitive load of the team, not for keeping every person busy. Teams should live for years, and work should flow to them."
+    },
+    {
+     "type": "hub",
+     "title": "A team needs a public interface too",
+     "center": "Team API",
+     "spokes": [
+      {
+       "label": "Code and versions",
+       "text": "which services and libraries it owns, and what changes when",
+       "dir": "out"
+      },
+      {
+       "label": "Documentation",
+       "text": "how to use them without asking",
+       "dir": "out"
+      },
+      {
+       "label": "Channels",
+       "text": "where to ask, and how fast an answer comes",
+       "dir": "out"
+      },
+      {
+       "label": "Working practices",
+       "text": "how it plans, reviews and accepts changes",
+       "dir": "out"
+      }
+     ],
+     "takeaway": "If others must guess how to work with you, you have an undocumented interface",
+     "notes": "A Team Application Programming Interface (API) is everything that other teams need in order to interact with a team: its code and versioned interfaces, its documentation, its communication channels and its working practices. Think of a public software interface, but for the team itself. It should be explicit, documented and stable enough to depend on. Writing it down makes the communication paths between teams deliberate, which matters because Conway's Law turns those paths into the shape of the system."
+    }
+   ]
+  },
+  "02 Cognitive Load": {
+   "question": "How much can one team own?",
+   "essence": "A team can hold only so much in its head. That limit, not the organisation chart, decides the size of a domain.",
+   "map": {
+    "nodes": [
+     {
+      "id": "i",
+      "label": "Intrinsic load"
+     },
+     {
+      "id": "e",
+      "label": "Extraneous load"
+     },
+     {
+      "id": "g",
+      "label": "Germane load"
+     },
+     {
+      "id": "c",
+      "label": "Team capacity"
+     },
+     {
+      "id": "s",
+      "label": "Domain size"
+     },
+     {
+      "id": "n",
+      "label": "Number of teams"
+     }
+    ],
+    "edges": [
+     {
+      "from": "i",
+      "to": "c"
+     },
+     {
+      "from": "e",
+      "to": "c"
+     },
+     {
+      "from": "g",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "s"
+     },
+     {
+      "from": "s",
+      "to": "n"
+     }
+    ]
+   },
+   "slides": [
+    {
+     "type": "compare",
+     "title": "Three kinds of load compete for one capacity",
+     "columns": [
+      {
+       "title": "Intrinsic",
+       "tone": "primary",
+       "points": [
+        "The difficulty of the **task itself**",
+        "Payment team: how card settlement works",
+        "**Keep it fitting**: limit the domain the team owns"
+       ]
+      },
+      {
+       "title": "Extraneous",
+       "tone": "warn",
+       "points": [
+        "Effort caused by the **environment**",
+        "Payment team: flaky pipeline, missing docs",
+        "**Remove it**: better tools, a platform"
+       ]
+      },
+      {
+       "title": "Germane",
+       "tone": "alt",
+       "points": [
+        "Effort spent **learning and improving** the domain",
+        "Payment team: spotting a better way to handle refunds",
+        "**Make room for it**: this adds the value"
+       ]
+      }
+     ],
+     "takeaway": "Remove extraneous load so that germane load has room",
+     "notes": "Cognitive load is the total mental effort that a team spends to do its work, and it caps how much responsibility the team can own. Intrinsic load is the inherent difficulty of the task, such as a complex domain or algorithm. Extraneous load comes from the surroundings: bad tooling, flaky pipelines, poor documentation. It is like fighting a jammed printer before you can write the report. Germane load goes into learning and improving the domain, which is the valuable part. The payment team is an example added here."
+    },
+    {
+     "type": "draw",
+     "title": "A platform frees room for learning",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "rect",
+       "x": 6,
+       "y": 26,
+       "w": 17,
+       "h": 9,
+       "round": false,
+       "label": "Intrinsic",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 6,
+       "y": 11,
+       "w": 17,
+       "h": 15,
+       "round": false,
+       "label": "Extraneous",
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 6,
+       "y": 5,
+       "w": 17,
+       "h": 6,
+       "round": false,
+       "label": "Germane",
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 26,
+       "w": 17,
+       "h": 9,
+       "round": false,
+       "label": "Intrinsic",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 22,
+       "w": 17,
+       "h": 4,
+       "round": false,
+       "label": "Extraneous",
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 11,
+       "w": 17,
+       "h": 11,
+       "round": false,
+       "label": "Germane",
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 3,
+       "y1": 11,
+       "x2": 60,
+       "y2": 11,
+       "dash": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 9.2,
+       "text": "team capacity",
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 3,
+       "y1": 35,
+       "x2": 55,
+       "y2": 35,
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 23,
+       "x2": 33.5,
+       "y2": 23,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 14.5,
+       "y": 2.8,
+       "text": "no room left to learn",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 14.5,
+       "y": 37.4,
+       "text": "Before",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 43.5,
+       "y": 37.4,
+       "text": "With a platform",
+       "bold": true,
+       "size": 16
+      }
+     ],
+     "notes": "The block heights are illustrative. The dashed line is what the team can hold, and it hardly moves. Before, the domain and the poor environment together already fill the capacity, so there is no room for learning and the team is over its limit. A platform takes over much of the extraneous load. The intrinsic load stays the same, because the domain is as hard as it was. The space that comes free goes to germane load, the domain learning that adds value.",
+     "side": {
+      "title": "What changes, what does not",
+      "points": [
+       "**Capacity** is nearly fixed",
+       "**Intrinsic** load belongs to the domain and stays",
+       "**Extraneous** load shrinks when others solve it once",
+       "**Germane** load fills the space that comes free"
+      ]
+     }
+    },
+    {
+     "type": "draw",
+     "title": "Size the domain to the team, not the reverse",
+     "w": 100,
+     "h": 34,
+     "items": [
+      {
+       "k": "rect",
+       "x": 4.2,
+       "y": 4,
+       "w": 19.6,
+       "h": 6.5,
+       "size": 15,
+       "label": "Catalogue 5",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 24.2,
+       "y": 4,
+       "w": 11.6,
+       "h": 6.5,
+       "size": 15,
+       "label": "Search 3",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 36.2,
+       "y": 4,
+       "w": 15.6,
+       "h": 6.5,
+       "size": 15,
+       "label": "Checkout 4",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 52.2,
+       "y": 4,
+       "w": 15.6,
+       "h": 6.5,
+       "size": 15,
+       "label": "Payments 4",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 68.2,
+       "y": 4,
+       "w": 15.6,
+       "h": 6.5,
+       "size": 15,
+       "label": "Delivery 4",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 84.2,
+       "y": 4,
+       "w": 11.6,
+       "h": 6.5,
+       "size": 15,
+       "label": "Returns 3",
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 4,
+       "y": 1.7,
+       "text": "All domains together: 23 points of load",
+       "align": "left",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 96,
+       "y": 1.7,
+       "text": "one team can hold 8",
+       "align": "right",
+       "bold": true,
+       "tone": "warn",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 19,
+       "w": 32,
+       "h": 9.5,
+       "dash": true,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 0.5,
+       "y": 20.25,
+       "w": 19,
+       "h": 7,
+       "size": 15,
+       "label": "Catalogue 5",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 20.5,
+       "y": 20.25,
+       "w": 11,
+       "h": 7,
+       "size": 15,
+       "label": "Search 3",
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 30.8,
+       "text": "Team 1: 8 of 8",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 19,
+       "w": 32,
+       "h": 9.5,
+       "dash": true,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 34.5,
+       "y": 20.25,
+       "w": 15,
+       "h": 7,
+       "size": 15,
+       "label": "Checkout 4",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 50.5,
+       "y": 20.25,
+       "w": 15,
+       "h": 7,
+       "size": 15,
+       "label": "Payments 4",
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30.8,
+       "text": "Team 2: 8 of 8",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 19,
+       "w": 32,
+       "h": 9.5,
+       "dash": true,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 68.5,
+       "y": 20.25,
+       "w": 15,
+       "h": 7,
+       "size": 15,
+       "label": "Delivery 4",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 20.25,
+       "w": 11,
+       "h": 7,
+       "size": 15,
+       "label": "Returns 3",
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 30.8,
+       "text": "Team 3: 7 of 8",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 11,
+       "x2": 16,
+       "y2": 18.4,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "line",
+       "x1": 52,
+       "y1": 11,
+       "x2": 50,
+       "y2": 18.4,
+       "arrow": true,
+       "width": 2.5
+      },
+      {
+       "k": "line",
+       "x1": 82,
+       "y1": 11,
+       "x2": 84,
+       "y2": 18.4,
+       "arrow": true,
+       "width": 2.5
+      }
+     ],
+     "notes": "A worked example with made-up points: six business domains add up to 23 points of load, and one team can hold 8. Twenty-three divided by eight gives at least three teams. The grouping also has to make sense, so each team gets two domains that belong together: 5 + 3 = 8, 4 + 4 = 8 and 4 + 3 = 7. In practice load is a judgement, best made by asking the team itself. A team that owns more than it can hold in its head ships lower quality, slows down and burns out.",
+     "takeaway": "The load limit sets how many teams you need; the domain sets how to group"
+    },
+    {
+     "type": "tree",
+     "title": "The kind of overload decides the remedy",
+     "root": {
+      "label": "Team owns too much",
+      "tone": "warn",
+      "children": [
+       {
+        "label": "Too much business domain",
+        "children": [
+         {
+          "label": "Split along a fracture plane",
+          "tone": "accent"
+         }
+        ],
+        "tone": "light"
+       },
+       {
+        "label": "Too much tooling and infrastructure",
+        "children": [
+         {
+          "label": "Move it to a platform",
+          "tone": "alt"
+         }
+        ],
+        "tone": "light"
+       },
+       {
+        "label": "One part needs rare expertise",
+        "children": [
+         {
+          "label": "Complicated-subsystem team takes it",
+          "tone": "primary"
+         }
+        ],
+        "tone": "light"
+       },
+       {
+        "label": "A skill is missing for now",
+        "children": [
+         {
+          "label": "Enabling team coaches",
+          "tone": "dark"
+         }
+        ],
+        "tone": "light"
+       }
+      ]
+     },
+     "notes": "Overload is a symptom, so first ask what kind of load it is. If the team owns too much of the business, divide its domain along a fracture plane, a natural seam in the system. If the environment costs the effort, offload that to a platform. If one part demands deep specialist knowledge, a complicated-subsystem team can own it. If the team lacks a skill that it can learn, an enabling team closes the gap by coaching. Adding people to the same team is not on the list: it raises communication overhead."
+    }
+   ]
+  },
+  "03 Team Types": {
+   "question": "Which four kinds of team do you need, and why only four?",
+   "essence": "One type delivers to customers. The other three exist to make its work lighter.",
+   "map": {
+    "nodes": [
+     {
+      "id": "e",
+      "label": "Enabling"
+     },
+     {
+      "id": "c",
+      "label": "Complicated subsystem"
+     },
+     {
+      "id": "p",
+      "label": "Platform"
+     },
+     {
+      "id": "l",
+      "label": "Less cognitive load"
+     },
+     {
+      "id": "s",
+      "label": "Stream-aligned"
+     },
+     {
+      "id": "v",
+      "label": "Value for customers"
+     }
+    ],
+    "edges": [
+     {
+      "from": "e",
+      "to": "l"
+     },
+     {
+      "from": "c",
+      "to": "l"
+     },
+     {
+      "from": "p",
+      "to": "l"
+     },
+     {
+      "from": "l",
+      "to": "s"
+     },
+     {
+      "from": "s",
+      "to": "v"
+     }
+    ]
+   },
+   "slides": [
+    {
+     "type": "table",
+     "title": "Each supporting team is judged by others' flow",
+     "header": [
+      "Team type",
+      "What it does",
+      "How long",
+      "It succeeds when"
+     ],
+     "widths": [
+      3,
+      4.2,
+      2.1,
+      3.9
+     ],
+     "rows": [
+      [
+       "Stream-aligned",
+       "Delivers one stream of value end to end: a product, service, user journey or persona",
+       "Long-lived",
+       "Changes reach customers quickly and safely"
+      ],
+      [
+       "Enabling",
+       "Coaches others to close a capability gap",
+       "Limited time per team",
+       "The other team no longer needs it"
+      ],
+      [
+       "Complicated-subsystem",
+       "Owns one component that needs deep specialist knowledge",
+       "Long-lived",
+       "Stream-aligned teams can use the component without knowing how it works"
+      ],
+      [
+       "Platform",
+       "Runs self-service tools and services as an internal product",
+       "Long-lived",
+       "Stream-aligned teams deliver without waiting for it"
+      ]
+     ],
+     "takeaway": "Measure supporting teams by stream-aligned teams' autonomy, not by their own output",
+     "notes": "The stream-aligned team is the primary type, because value flows to customers through it. The other three exist to reduce its cognitive load. That changes how you measure them. A platform team that ships many features which nobody uses has failed, and an enabling team with a full calendar for years has probably failed too. Look at the flow and autonomy of the stream-aligned teams instead. Note the main contrast: enabling teams transfer expertise and step back, while complicated-subsystem and platform teams keep owning something."
+    },
+    {
+     "type": "draw",
+     "title": "A good enabling team makes itself unnecessary",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 34,
+       "x2": 61.5,
+       "y2": 34,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 34,
+       "x2": 8,
+       "y2": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 34,
+       "y": 39,
+       "text": "Weeks",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 9.5,
+       "y": 1.6,
+       "text": "Level",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 8.0,
+       "y1": 34,
+       "x2": 8.0,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 8.0,
+       "y": 36.4,
+       "text": "0",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 16.666666666666664,
+       "y1": 34,
+       "x2": 16.666666666666664,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 16.666666666666664,
+       "y": 36.4,
+       "text": "2",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 25.333333333333332,
+       "y1": 34,
+       "x2": 25.333333333333332,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 25.333333333333332,
+       "y": 36.4,
+       "text": "4",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 34.0,
+       "y1": 34,
+       "x2": 34.0,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 34.0,
+       "y": 36.4,
+       "text": "6",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 42.666666666666664,
+       "y1": 34,
+       "x2": 42.666666666666664,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 42.666666666666664,
+       "y": 36.4,
+       "text": "8",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 51.333333333333336,
+       "y1": 34,
+       "x2": 51.333333333333336,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 51.333333333333336,
+       "y": 36.4,
+       "text": "10",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 60.0,
+       "y1": 34,
+       "x2": 60.0,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 60.0,
+       "y": 36.4,
+       "text": "12",
+       "size": 13
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         8.0,
+         30.81
+        ],
+        [
+         9.08,
+         30.78
+        ],
+        [
+         10.17,
+         30.74
+        ],
+        [
+         11.25,
+         30.69
+        ],
+        [
+         12.33,
+         30.62
+        ],
+        [
+         13.42,
+         30.53
+        ],
+        [
+         14.5,
+         30.42
+        ],
+        [
+         15.58,
+         30.27
+        ],
+        [
+         16.67,
+         30.07
+        ],
+        [
+         17.75,
+         29.82
+        ],
+        [
+         18.83,
+         29.5
+        ],
+        [
+         19.92,
+         29.1
+        ],
+        [
+         21.0,
+         28.58
+        ],
+        [
+         22.08,
+         27.94
+        ],
+        [
+         23.17,
+         27.15
+        ],
+        [
+         24.25,
+         26.21
+        ],
+        [
+         25.33,
+         25.09
+        ],
+        [
+         26.42,
+         23.82
+        ],
+        [
+         27.5,
+         22.39
+        ],
+        [
+         28.58,
+         20.86
+        ],
+        [
+         29.67,
+         19.27
+        ],
+        [
+         30.75,
+         17.69
+        ],
+        [
+         31.83,
+         16.16
+        ],
+        [
+         32.92,
+         14.73
+        ],
+        [
+         34.0,
+         13.46
+        ],
+        [
+         35.08,
+         12.34
+        ],
+        [
+         36.17,
+         11.4
+        ],
+        [
+         37.25,
+         10.61
+        ],
+        [
+         38.33,
+         9.97
+        ],
+        [
+         39.42,
+         9.45
+        ],
+        [
+         40.5,
+         9.05
+        ],
+        [
+         41.58,
+         8.73
+        ],
+        [
+         42.67,
+         8.48
+        ],
+        [
+         43.75,
+         8.28
+        ],
+        [
+         44.83,
+         8.13
+        ],
+        [
+         45.92,
+         8.02
+        ],
+        [
+         47.0,
+         7.93
+        ],
+        [
+         48.08,
+         7.86
+        ],
+        [
+         49.17,
+         7.81
+        ],
+        [
+         50.25,
+         7.77
+        ],
+        [
+         51.33,
+         7.74
+        ],
+        [
+         52.42,
+         7.72
+        ],
+        [
+         53.5,
+         7.7
+        ],
+        [
+         54.58,
+         7.69
+        ],
+        [
+         55.67,
+         7.68
+        ],
+        [
+         56.75,
+         7.67
+        ],
+        [
+         57.83,
+         7.67
+        ],
+        [
+         58.92,
+         7.66
+        ],
+        [
+         60.0,
+         7.66
+        ]
+       ],
+       "tone": "primary",
+       "width": 3.5
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         8.0,
+         13.62
+        ],
+        [
+         9.08,
+         13.64
+        ],
+        [
+         10.17,
+         13.67
+        ],
+        [
+         11.25,
+         13.71
+        ],
+        [
+         12.33,
+         13.77
+        ],
+        [
+         13.42,
+         13.84
+        ],
+        [
+         14.5,
+         13.93
+        ],
+        [
+         15.58,
+         14.05
+        ],
+        [
+         16.67,
+         14.2
+        ],
+        [
+         17.75,
+         14.4
+        ],
+        [
+         18.83,
+         14.66
+        ],
+        [
+         19.92,
+         14.98
+        ],
+        [
+         21.0,
+         15.4
+        ],
+        [
+         22.08,
+         15.91
+        ],
+        [
+         23.17,
+         16.54
+        ],
+        [
+         24.25,
+         17.29
+        ],
+        [
+         25.33,
+         18.19
+        ],
+        [
+         26.42,
+         19.21
+        ],
+        [
+         27.5,
+         20.35
+        ],
+        [
+         28.58,
+         21.57
+        ],
+        [
+         29.67,
+         22.84
+        ],
+        [
+         30.75,
+         24.11
+        ],
+        [
+         31.83,
+         25.33
+        ],
+        [
+         32.92,
+         26.47
+        ],
+        [
+         34.0,
+         27.49
+        ],
+        [
+         35.08,
+         28.39
+        ],
+        [
+         36.17,
+         29.14
+        ],
+        [
+         37.25,
+         29.77
+        ],
+        [
+         38.33,
+         30.28
+        ],
+        [
+         39.42,
+         30.7
+        ],
+        [
+         40.5,
+         31.02
+        ],
+        [
+         41.58,
+         31.28
+        ],
+        [
+         42.67,
+         31.48
+        ],
+        [
+         43.75,
+         31.63
+        ],
+        [
+         44.83,
+         31.75
+        ],
+        [
+         45.92,
+         31.84
+        ],
+        [
+         47.0,
+         31.91
+        ],
+        [
+         48.08,
+         31.97
+        ],
+        [
+         49.17,
+         32.01
+        ],
+        [
+         50.25,
+         32.04
+        ],
+        [
+         51.33,
+         32.06
+        ],
+        [
+         52.42,
+         32.08
+        ],
+        [
+         53.5,
+         32.1
+        ],
+        [
+         54.58,
+         32.11
+        ],
+        [
+         55.67,
+         32.11
+        ],
+        [
+         56.75,
+         32.12
+        ],
+        [
+         57.83,
+         32.13
+        ],
+        [
+         58.92,
+         32.13
+        ],
+        [
+         60.0,
+         32.13
+        ]
+       ],
+       "tone": "dark",
+       "width": 3.5
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         8.0,
+         3.62
+        ],
+        [
+         9.08,
+         3.62
+        ],
+        [
+         10.17,
+         3.62
+        ],
+        [
+         11.25,
+         3.62
+        ],
+        [
+         12.33,
+         3.62
+        ],
+        [
+         13.42,
+         3.62
+        ],
+        [
+         14.5,
+         3.62
+        ],
+        [
+         15.58,
+         3.62
+        ],
+        [
+         16.67,
+         3.62
+        ],
+        [
+         17.75,
+         3.62
+        ],
+        [
+         18.83,
+         3.62
+        ],
+        [
+         19.92,
+         3.62
+        ],
+        [
+         21.0,
+         3.62
+        ],
+        [
+         22.08,
+         3.62
+        ],
+        [
+         23.17,
+         3.62
+        ],
+        [
+         24.25,
+         3.62
+        ],
+        [
+         25.33,
+         3.62
+        ],
+        [
+         26.42,
+         3.62
+        ],
+        [
+         27.5,
+         3.62
+        ],
+        [
+         28.58,
+         3.62
+        ],
+        [
+         29.67,
+         3.62
+        ],
+        [
+         30.75,
+         3.62
+        ],
+        [
+         31.83,
+         3.62
+        ],
+        [
+         32.92,
+         3.62
+        ],
+        [
+         34.0,
+         3.62
+        ],
+        [
+         35.08,
+         3.62
+        ],
+        [
+         36.17,
+         3.62
+        ],
+        [
+         37.25,
+         3.62
+        ],
+        [
+         38.33,
+         3.62
+        ],
+        [
+         39.42,
+         3.62
+        ],
+        [
+         40.5,
+         3.62
+        ],
+        [
+         41.58,
+         3.62
+        ],
+        [
+         42.67,
+         3.62
+        ],
+        [
+         43.75,
+         3.62
+        ],
+        [
+         44.83,
+         3.62
+        ],
+        [
+         45.92,
+         3.62
+        ],
+        [
+         47.0,
+         3.62
+        ],
+        [
+         48.08,
+         3.62
+        ],
+        [
+         49.17,
+         3.62
+        ],
+        [
+         50.25,
+         3.62
+        ],
+        [
+         51.33,
+         3.62
+        ],
+        [
+         52.42,
+         3.62
+        ],
+        [
+         53.5,
+         3.62
+        ],
+        [
+         54.58,
+         3.62
+        ],
+        [
+         55.67,
+         3.62
+        ],
+        [
+         56.75,
+         3.62
+        ],
+        [
+         57.83,
+         3.62
+        ],
+        [
+         58.92,
+         3.62
+        ],
+        [
+         60.0,
+         3.62
+        ]
+       ],
+       "tone": "warn",
+       "width": 3.5,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 30.533333333333335,
+       "y": 5.48,
+       "text": "effort if it does the work instead",
+       "tone": "warn",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 42.233333333333334,
+       "y": 10.129999999999999,
+       "text": "skill of the stream team",
+       "tone": "primary",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 42.233333333333334,
+       "y": 29.66,
+       "text": "coaching effort",
+       "tone": "dark",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      }
+     ],
+     "notes": "The curves are illustrative. In a healthy engagement the skill of the stream-aligned team rises and the coaching fades within weeks or months. The dashed line shows the failure mode: the enabling team does the work itself, nobody learns, and the effort never drops. The enabling team has become a bottleneck. If a stream-aligned team keeps asking for the work to be done, teach the skill and step back. If the need turns out to be permanent, the capability belongs in the stream-aligned team or in a platform.",
+     "side": {
+      "title": "Coach, do not take over",
+      "points": [
+       "Like a **driving instructor**: you should stop needing one",
+       "Doing the work for a team creates a **hidden dependency**",
+       "If the need is **permanent**, move the capability into the team or a platform"
+      ]
+     }
+    },
+    {
+     "type": "draw",
+     "title": "A ticket queue is not a platform",
+     "w": 100,
+     "h": 38,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "Central team behind tickets",
+       "bold": true,
+       "size": 17,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 1.5,
+       "text": "Platform team with self-service",
+       "bold": true,
+       "size": 17,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4,
+       "w": 17,
+       "h": 5,
+       "size": 14,
+       "label": "Stream-aligned",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 18.5,
+       "y": 4,
+       "w": 12,
+       "h": 5,
+       "size": 14,
+       "label": "Queue",
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 4,
+       "w": 15,
+       "h": 5,
+       "size": 14,
+       "label": "Central team",
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 8.5,
+       "y1": 9,
+       "x2": 8.5,
+       "y2": 38,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 9,
+       "x2": 24.5,
+       "y2": 38,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 40.5,
+       "y1": 9,
+       "x2": 40.5,
+       "y2": 38,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 8.5,
+       "y1": 12.5,
+       "x2": 22.3,
+       "y2": 12.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 10.9,
+       "text": "ticket",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 12.5,
+       "w": 4,
+       "h": 7,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 16,
+       "text": "waits",
+       "align": "left",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 26.6,
+       "y1": 19.5,
+       "x2": 40,
+       "y2": 19.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 40.5,
+       "y1": 23.5,
+       "x2": 9,
+       "y2": 23.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 16.3,
+       "y": 21.9,
+       "text": "question",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 8.5,
+       "y1": 27,
+       "x2": 22.3,
+       "y2": 27,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 25.4,
+       "text": "answer",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 27,
+       "w": 4,
+       "h": 5,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 29.5,
+       "text": "waits again",
+       "align": "left",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 26.6,
+       "y1": 32,
+       "x2": 40,
+       "y2": 32,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 40.5,
+       "y1": 36,
+       "x2": 9,
+       "y2": 36,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 16.3,
+       "y": 34.4,
+       "text": "done",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 53,
+       "y1": 2,
+       "x2": 53,
+       "y2": 38,
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 4,
+       "w": 17,
+       "h": 5,
+       "size": 14,
+       "label": "Stream-aligned",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 83,
+       "y": 4,
+       "w": 15,
+       "h": 5,
+       "size": 14,
+       "label": "Platform",
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 66.5,
+       "y1": 9,
+       "x2": 66.5,
+       "y2": 38,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 90.5,
+       "y1": 9,
+       "x2": 90.5,
+       "y2": 38,
+       "dash": true,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 66.5,
+       "y1": 12.5,
+       "x2": 90,
+       "y2": 12.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 78.5,
+       "y": 10.9,
+       "text": "call self-service API",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 90.5,
+       "y1": 16.5,
+       "x2": 67,
+       "y2": 16.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 78.5,
+       "y": 14.9,
+       "text": "environment ready",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 64.5,
+       "y": 17.5,
+       "w": 4,
+       "h": 17,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 70.5,
+       "y": 26,
+       "text": "team carries on with its own work",
+       "align": "left",
+       "size": 14,
+       "w": 17
+      }
+     ],
+     "notes": "Time runs down. On the left, a central team works behind a ticket queue. The request waits, a question comes back, and the answer waits again. On the right, the stream-aligned team calls a self-service interface and gets the environment at once. Both providers may do the same technical work, but the left one adds hand-offs and coordination cost, so it violates the self-service principle. The term platform team implies a compelling internal product: Application Programming Interfaces (APIs), tools, services and support that teams want to use. Think of an airport: airlines fly their own routes and share runways, fuel and baggage systems.",
+     "takeaway": "Self-service is what separates a platform team from any other central team"
+    },
+    {
+     "type": "spectrum",
+     "title": "Build the thinnest platform that works today",
+     "left": "Start as thin as possible",
+     "right": "Grow only on real demand",
+     "items": [
+      {
+       "pos": 0.03,
+       "label": "A wiki page",
+       "text": "curated services and conventions"
+      },
+      {
+       "pos": 0.34,
+       "label": "Templates",
+       "text": "a ready-made pipeline and project setup"
+      },
+      {
+       "pos": 0.66,
+       "label": "Self-service APIs",
+       "text": "teams create what they need themselves"
+      },
+      {
+       "pos": 0.97,
+       "label": "Platform grouping",
+       "text": "several teams with one shared mission"
+      }
+     ],
+     "takeaway": "Thinnest Viable Platform: enough for current needs, nothing ahead of demand",
+     "notes": "The Thinnest Viable Platform (TVP) is the smallest platform that meets the current needs of the stream-aligned teams. It can be just a wiki page that lists which services to use and which conventions to follow. That already removes choices and searching, which is extraneous load. The steps in between are examples of how a platform may grow. Each step costs a team to build and maintain, so take it only when stream-aligned teams show the need. Building ahead of demand produces features that nobody asked for."
+    },
+    {
+     "type": "draw",
+     "title": "A platform can be a whole group of teams",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "rect",
+       "x": 8,
+       "y": 0,
+       "w": 20,
+       "h": 6,
+       "size": 14,
+       "label": "Stream-aligned team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 0,
+       "w": 20,
+       "h": 6,
+       "size": 14,
+       "label": "Stream-aligned team",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 11.6,
+       "x2": 18,
+       "y2": 6.6,
+       "arrow": true,
+       "tone": "alt",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 44,
+       "y1": 11.6,
+       "x2": 44,
+       "y2": 6.6,
+       "arrow": true,
+       "tone": "alt",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 31,
+       "y": 9,
+       "text": "one self-service offer",
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 12,
+       "w": 60,
+       "h": 28,
+       "round": true,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 31,
+       "y": 14.5,
+       "text": "Platform grouping: one shared mission",
+       "bold": true,
+       "size": 16,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 18,
+       "w": 25,
+       "h": 7,
+       "size": 14,
+       "label": "Stream-aligned: deployment",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 18,
+       "w": 25,
+       "h": 7,
+       "size": 14,
+       "label": "Stream-aligned: monitoring",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 28,
+       "w": 16,
+       "h": 9,
+       "size": 14,
+       "label": "Enabling team",
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 23,
+       "y": 28,
+       "w": 16,
+       "h": 9,
+       "size": 14,
+       "label": "Complicated-subsystem team",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 42,
+       "y": 28,
+       "w": 16,
+       "h": 9,
+       "size": 14,
+       "label": "Inner platform team",
+       "tone": "alt"
+      }
+     ],
+     "notes": "A platform is not always the work of a single team. A platform grouping holds several teams of different types under one shared mission. From the outside, the stream-aligned teams see one self-service offer. On the inside, the same four team types return: some teams own a stream of platform capabilities, such as deployment or monitoring, and an inner platform can support them. The named capabilities are examples. The test stays the same as for a single team: do the teams outside deliver faster and with less effort?",
+     "side": {
+      "title": "The pattern repeats",
+      "points": [
+       "Outside: **one product** with one mission",
+       "Inside: **several teams** of different types",
+       "A platform may even rest on a **nested platform**"
+      ]
+     }
+    },
+    {
+     "type": "draw",
+     "title": "Let one team carry the truly hard part",
+     "w": 100,
+     "h": 36,
+     "items": [
+      {
+       "k": "text",
+       "x": 23,
+       "y": 1.5,
+       "text": "Everyone carries the specialist load",
+       "bold": true,
+       "size": 16,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 1.5,
+       "text": "One specialist team carries it",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 6,
+       "w": 13.5,
+       "h": 7,
+       "label": "Upload",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 13,
+       "w": 13.5,
+       "h": 9,
+       "size": 14,
+       "label": "Video codec",
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 16.5,
+       "y": 6,
+       "w": 13.5,
+       "h": 7,
+       "label": "Live",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 16.5,
+       "y": 13,
+       "w": 13.5,
+       "h": 9,
+       "size": 14,
+       "label": "Video codec",
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 32.0,
+       "y": 6,
+       "w": 13.5,
+       "h": 7,
+       "label": "Archive",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 32.0,
+       "y": 13,
+       "w": 13.5,
+       "h": 9,
+       "size": 14,
+       "label": "Video codec",
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 23,
+       "y": 26,
+       "text": "3 teams learn the codec",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 3,
+       "x2": 50,
+       "y2": 34,
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 55.0,
+       "y": 6,
+       "w": 13.5,
+       "h": 7,
+       "label": "Upload",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 61.75,
+       "y1": 19.4,
+       "x2": 61.75,
+       "y2": 13.6,
+       "arrow": true,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 70.5,
+       "y": 6,
+       "w": 13.5,
+       "h": 7,
+       "label": "Live",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 77.25,
+       "y1": 19.4,
+       "x2": 77.25,
+       "y2": 13.6,
+       "arrow": true,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 86.0,
+       "y": 6,
+       "w": 13.5,
+       "h": 7,
+       "label": "Archive",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 92.75,
+       "y1": 19.4,
+       "x2": 92.75,
+       "y2": 13.6,
+       "arrow": true,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 55,
+       "y": 20,
+       "w": 44.5,
+       "h": 9,
+       "label": "Complicated-subsystem team: video codec",
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 31.8,
+       "text": "1 team knows it, 3 teams use its interface",
+       "size": 15
+      }
+     ],
+     "notes": "A complicated-subsystem team owns a part of the system that needs deep specialist knowledge, such as a video codec or a pricing model. On the left each of three stream-aligned teams must master the codec on top of its own domain. On the right one team owns it and the others only use its interface. Form such a team only when the expertise is genuinely rare and hard to learn, and the load reduction outweighs the extra coordination. You hire an anaesthetist for the surgical team; you do not send every nurse to anaesthesia school.",
+     "takeaway": "Justified only if the skill is rare and the load saved exceeds the coordination added"
+    },
+    {
+     "type": "graph",
+     "title": "Three questions pick the supporting team",
+     "dir": "LR",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Is the skill rare and slow to learn?",
+       "tone": "light"
+      },
+      {
+       "id": "b",
+       "label": "Does load saved exceed coordination added?",
+       "tone": "light"
+      },
+      {
+       "id": "c",
+       "label": "Do many teams need it all the time?",
+       "tone": "light"
+      },
+      {
+       "id": "s",
+       "label": "Complicated-subsystem team",
+       "tone": "primary"
+      },
+      {
+       "id": "k",
+       "label": "Keep it in the stream-aligned team",
+       "tone": "accent"
+      },
+      {
+       "id": "p",
+       "label": "Platform capability",
+       "tone": "alt"
+      },
+      {
+       "id": "e",
+       "label": "Enabling team coaches",
+       "tone": "dark"
+      }
+     ],
+     "edges": [
+      {
+       "from": "a",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "label": "no"
+      },
+      {
+       "from": "b",
+       "to": "s",
+       "label": "yes"
+      },
+      {
+       "from": "b",
+       "to": "k",
+       "label": "no"
+      },
+      {
+       "from": "c",
+       "to": "p",
+       "label": "yes"
+      },
+      {
+       "from": "c",
+       "to": "e",
+       "label": "no"
+      }
+     ],
+     "takeaway": "Learnable in weeks means coach it or provide it, not a specialist team",
+     "notes": "Take an example: every stream-aligned team needs a little image processing, and people can learn it in weeks. The skill is not rare, so a complicated-subsystem team is the wrong choice. If all teams keep needing the same operations, offer them as a platform capability. If teams just need the skill, an enabling team can coach them. The difference between a platform and a complicated-subsystem team is breadth: a platform offers general self-service capabilities to many teams, while the other owns one component that is hard to build."
+    }
+   ]
+  },
+  "04 Interaction Modes": {
+   "question": "How should two teams work together, and for how long?",
+   "essence": "Name the way each pair of teams works together. Pay the price of close collaboration only while it teaches you something.",
+   "map": {
+    "nodes": [
+     {
+      "id": "d",
+      "label": "Need to discover"
+     },
+     {
+      "id": "c",
+      "label": "Collaboration"
+     },
+     {
+      "id": "i",
+      "label": "Clear interface"
+     },
+     {
+      "id": "x",
+      "label": "X-as-a-Service"
+     },
+     {
+      "id": "g",
+      "label": "Skill gap"
+     },
+     {
+      "id": "f",
+      "label": "Facilitating"
+     },
+     {
+      "id": "a",
+      "label": "Autonomous team"
+     }
+    ],
+    "edges": [
+     {
+      "from": "d",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "i"
+     },
+     {
+      "from": "i",
+      "to": "x"
+     },
+     {
+      "from": "g",
+      "to": "f"
+     },
+     {
+      "from": "f",
+      "to": "a"
+     }
+    ]
+   },
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Two teams can work together in three ways",
+     "w": 100,
+     "h": 36,
+     "items": [
+      {
+       "k": "text",
+       "x": 15,
+       "y": 2,
+       "text": "Collaboration",
+       "bold": true,
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 2,
+       "text": "X-as-a-Service",
+       "bold": true,
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 2,
+       "text": "Facilitating",
+       "bold": true,
+       "size": 18
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 8,
+       "w": 11,
+       "h": 14,
+       "size": 15,
+       "label": "Team A",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 11,
+       "y": 8,
+       "w": 8,
+       "h": 14,
+       "size": 14,
+       "label": "Shared work",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 8,
+       "w": 11,
+       "h": 14,
+       "size": 15,
+       "label": "Team B",
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 15,
+       "y": 24.5,
+       "text": "no clear border",
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 8,
+       "w": 11,
+       "h": 14,
+       "round": true,
+       "size": 15,
+       "label": "Provider",
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 47.5,
+       "y": 11,
+       "w": 5,
+       "h": 8,
+       "size": 13,
+       "label": "API",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 8,
+       "w": 11,
+       "h": 14,
+       "round": true,
+       "size": 14,
+       "label": "Consumer",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 46,
+       "y1": 15,
+       "x2": 47.5,
+       "y2": 15,
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 52.5,
+       "y1": 15,
+       "x2": 54,
+       "y2": 15,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 24.5,
+       "text": "a clear interface",
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 8,
+       "w": 9,
+       "h": 14,
+       "round": true,
+       "size": 15,
+       "label": "Coach",
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 79,
+       "y1": 15,
+       "x2": 87.5,
+       "y2": 15,
+       "arrow": true,
+       "dash": true,
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 8,
+       "w": 12,
+       "h": 14,
+       "round": true,
+       "size": 14,
+       "label": "Learner does the work",
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 24.5,
+       "text": "advice, no takeover",
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 15,
+       "y": 31,
+       "text": "Both do the work and share responsibility. Fast discovery, high load for both.",
+       "w": 28,
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31,
+       "text": "One provides, one consumes. Clear ownership and low load, but less flexible.",
+       "w": 28,
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 31,
+       "text": "One coaches and clears obstacles. The other does and owns the work.",
+       "w": 28,
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 32.5,
+       "y1": 4,
+       "x2": 32.5,
+       "y2": 35,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 67.5,
+       "y1": 4,
+       "x2": 67.5,
+       "y2": 35,
+       "tone": "muted",
+       "dash": true
+      }
+     ],
+     "notes": "Team Topologies allows three interaction modes. In collaboration two teams work closely together for a defined period and share responsibility. It gives fast discovery but costs both teams a high cognitive load. In X-as-a-Service one team consumes an Application Programming Interface (API), tool or service of the other with minimal contact, like plugging into a utility. In facilitating, one team, usually an enabling team, helps another to learn or adopt something new. Collaboration and facilitating look alike from a distance. The difference is who does and owns the work.",
+     "takeaway": "Choose by what the pair needs: a discovery, a service or a skill"
+    },
+    {
+     "type": "draw",
+     "title": "Collaboration pays only while you are learning",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 34,
+       "x2": 61.5,
+       "y2": 34,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 34,
+       "x2": 8,
+       "y2": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 34,
+       "y": 39,
+       "text": "Months",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 9.5,
+       "y": 1.6,
+       "text": "Level",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 8.0,
+       "y1": 34,
+       "x2": 8.0,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 8.0,
+       "y": 36.4,
+       "text": "0",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 16.666666666666664,
+       "y1": 34,
+       "x2": 16.666666666666664,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 16.666666666666664,
+       "y": 36.4,
+       "text": "2",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 25.333333333333332,
+       "y1": 34,
+       "x2": 25.333333333333332,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 25.333333333333332,
+       "y": 36.4,
+       "text": "4",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 34.0,
+       "y1": 34,
+       "x2": 34.0,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 34.0,
+       "y": 36.4,
+       "text": "6",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 42.666666666666664,
+       "y1": 34,
+       "x2": 42.666666666666664,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 42.666666666666664,
+       "y": 36.4,
+       "text": "8",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 51.333333333333336,
+       "y1": 34,
+       "x2": 51.333333333333336,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 51.333333333333336,
+       "y": 36.4,
+       "text": "10",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 60.0,
+       "y1": 34,
+       "x2": 60.0,
+       "y2": 34.7
+      },
+      {
+       "k": "text",
+       "x": 60.0,
+       "y": 36.4,
+       "text": "12",
+       "size": 13
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         8.0,
+         34.0
+        ],
+        [
+         9.08,
+         28.74
+        ],
+        [
+         10.17,
+         24.4
+        ],
+        [
+         11.25,
+         20.82
+        ],
+        [
+         12.33,
+         17.86
+        ],
+        [
+         13.42,
+         15.43
+        ],
+        [
+         14.5,
+         13.41
+        ],
+        [
+         15.58,
+         11.76
+        ],
+        [
+         16.67,
+         10.39
+        ],
+        [
+         17.75,
+         9.26
+        ],
+        [
+         18.83,
+         8.32
+        ],
+        [
+         19.92,
+         7.56
+        ],
+        [
+         21.0,
+         6.92
+        ],
+        [
+         22.08,
+         6.4
+        ],
+        [
+         23.17,
+         5.97
+        ],
+        [
+         24.25,
+         5.61
+        ],
+        [
+         25.33,
+         5.32
+        ],
+        [
+         26.42,
+         5.07
+        ],
+        [
+         27.5,
+         4.87
+        ],
+        [
+         28.58,
+         4.71
+        ],
+        [
+         29.67,
+         4.57
+        ],
+        [
+         30.75,
+         4.46
+        ],
+        [
+         31.83,
+         4.37
+        ],
+        [
+         32.92,
+         4.29
+        ],
+        [
+         34.0,
+         4.23
+        ],
+        [
+         35.08,
+         4.18
+        ],
+        [
+         36.17,
+         4.13
+        ],
+        [
+         37.25,
+         4.1
+        ],
+        [
+         38.33,
+         4.07
+        ],
+        [
+         39.42,
+         4.04
+        ],
+        [
+         40.5,
+         4.02
+        ],
+        [
+         41.58,
+         4.01
+        ],
+        [
+         42.67,
+         3.99
+        ],
+        [
+         43.75,
+         3.98
+        ],
+        [
+         44.83,
+         3.97
+        ],
+        [
+         45.92,
+         3.97
+        ],
+        [
+         47.0,
+         3.96
+        ],
+        [
+         48.08,
+         3.95
+        ],
+        [
+         49.17,
+         3.95
+        ],
+        [
+         50.25,
+         3.95
+        ],
+        [
+         51.33,
+         3.94
+        ],
+        [
+         52.42,
+         3.94
+        ],
+        [
+         53.5,
+         3.94
+        ],
+        [
+         54.58,
+         3.94
+        ],
+        [
+         55.67,
+         3.94
+        ],
+        [
+         56.75,
+         3.94
+        ],
+        [
+         57.83,
+         3.93
+        ],
+        [
+         58.92,
+         3.93
+        ],
+        [
+         60.0,
+         3.93
+        ]
+       ],
+       "tone": "alt",
+       "width": 3.5
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         8.0,
+         9.2
+        ],
+        [
+         9.08,
+         9.2
+        ],
+        [
+         10.17,
+         9.2
+        ],
+        [
+         11.25,
+         9.2
+        ],
+        [
+         12.33,
+         9.2
+        ],
+        [
+         13.42,
+         9.2
+        ],
+        [
+         14.5,
+         9.2
+        ],
+        [
+         15.58,
+         9.2
+        ],
+        [
+         16.67,
+         9.2
+        ],
+        [
+         17.75,
+         9.2
+        ],
+        [
+         18.83,
+         9.2
+        ],
+        [
+         19.92,
+         9.2
+        ],
+        [
+         21.0,
+         9.2
+        ],
+        [
+         22.08,
+         9.2
+        ],
+        [
+         23.17,
+         9.2
+        ],
+        [
+         24.25,
+         9.2
+        ],
+        [
+         25.33,
+         9.2
+        ],
+        [
+         26.42,
+         9.2
+        ],
+        [
+         27.5,
+         9.2
+        ],
+        [
+         28.58,
+         9.2
+        ],
+        [
+         29.67,
+         9.2
+        ],
+        [
+         30.75,
+         9.2
+        ],
+        [
+         31.83,
+         9.2
+        ],
+        [
+         32.92,
+         9.2
+        ],
+        [
+         34.0,
+         9.2
+        ],
+        [
+         35.08,
+         9.2
+        ],
+        [
+         36.17,
+         9.2
+        ],
+        [
+         37.25,
+         9.2
+        ],
+        [
+         38.33,
+         9.2
+        ],
+        [
+         39.42,
+         9.2
+        ],
+        [
+         40.5,
+         9.2
+        ],
+        [
+         41.58,
+         9.2
+        ],
+        [
+         42.67,
+         9.2
+        ],
+        [
+         43.75,
+         9.2
+        ],
+        [
+         44.83,
+         9.2
+        ],
+        [
+         45.92,
+         9.2
+        ],
+        [
+         47.0,
+         9.2
+        ],
+        [
+         48.08,
+         9.2
+        ],
+        [
+         49.17,
+         9.2
+        ],
+        [
+         50.25,
+         9.2
+        ],
+        [
+         51.33,
+         9.2
+        ],
+        [
+         52.42,
+         9.2
+        ],
+        [
+         53.5,
+         9.2
+        ],
+        [
+         54.58,
+         9.2
+        ],
+        [
+         55.67,
+         9.2
+        ],
+        [
+         56.75,
+         9.2
+        ],
+        [
+         57.83,
+         9.2
+        ],
+        [
+         58.92,
+         9.2
+        ],
+        [
+         60.0,
+         9.2
+        ]
+       ],
+       "tone": "warn",
+       "width": 3.5,
+       "dash": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         8.0,
+         9.82
+        ],
+        [
+         25.333333333333332,
+         9.82
+        ],
+        [
+         25.333333333333332,
+         26.25
+        ],
+        [
+         60.0,
+         26.25
+        ]
+       ],
+       "tone": "accent",
+       "width": 3.5
+      },
+      {
+       "k": "text",
+       "x": 34.866666666666674,
+       "y": 5.635000000000002,
+       "text": "shared learning",
+       "tone": "alt",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 34.866666666666674,
+       "y": 11.059999999999999,
+       "text": "load if you keep collaborating",
+       "tone": "warn",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 30.533333333333335,
+       "y": 24.39,
+       "text": "load after the switch to a service",
+       "tone": "dark",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      }
+     ],
+     "notes": "The curves are illustrative. Collaboration is the right mode for discovery, when nobody knows yet where the boundary should lie. Learning rises fast and then flattens, while the load stays high for both teams for as long as they collaborate. After about four months in this example there is little left to learn. Teams that stay in this mode get blurred ownership and carry each other's load. This is a well-known anti-pattern. Time-box the collaboration, define the interface that you discovered, and move to X-as-a-Service.",
+     "side": {
+      "title": "One year in: what now?",
+      "points": [
+       "**Symptoms**: high load for both, blurred ownership",
+       "Agree a **clear interface**, then move to X-as-a-Service",
+       "Choose **facilitating** if one team only needs to learn",
+       "Set the **end date** at the start"
+      ]
+     }
+    },
+    {
+     "type": "draw",
+     "title": "Agree one mode for each pair of teams",
+     "w": 100,
+     "h": 37,
+     "items": [
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 14.5,
+       "w": 28,
+       "h": 8,
+       "round": true,
+       "size": 18,
+       "label": "Checkout team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 14.5,
+       "w": 20,
+       "h": 8,
+       "round": true,
+       "size": 15,
+       "label": "Enabling team: testing",
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 80,
+       "y": 14.5,
+       "w": 20,
+       "h": 8,
+       "round": true,
+       "size": 15,
+       "label": "Pricing model team",
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 0,
+       "w": 28,
+       "h": 7,
+       "round": true,
+       "label": "Search team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 30,
+       "w": 28,
+       "h": 7,
+       "round": true,
+       "label": "Platform team",
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 20.5,
+       "y1": 18.5,
+       "x2": 35.5,
+       "y2": 18.5,
+       "arrow": true,
+       "dash": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 15.8,
+       "text": "facilitating",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 21.2,
+       "text": "until autonomous",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 79.5,
+       "y1": 18.5,
+       "x2": 64.5,
+       "y2": 18.5,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 15.8,
+       "text": "X-as-a-Service",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 21.2,
+       "text": "steady state",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 29.6,
+       "x2": 50,
+       "y2": 23,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 52,
+       "y": 26.3,
+       "text": "**X-as-a-Service**, steady state",
+       "align": "left"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 7.4,
+       "x2": 50,
+       "y2": 14.1,
+       "arrow": true,
+       "both": true,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 52,
+       "y": 10.7,
+       "text": "**Collaboration**, for six weeks",
+       "align": "left"
+      }
+     ],
+     "notes": "One team may use different modes with different neighbours, but only one mode per neighbour at a time. Here the checkout team self-serves the platform, which is the typical steady state. It is coached by an enabling team, whose typical mode is facilitating: build the capability, then step back. It consumes the pricing model as a service, and it collaborates with the search team for a fixed period. The teams and the six weeks are examples. If a pair mixes modes, expectations become unclear and hidden hand-offs return, which defeats the point of naming the mode.",
+     "takeaway": "Mixed modes within one pair bring back unclear expectations and hidden hand-offs"
+    },
+    {
+     "type": "draw",
+     "title": "Modes should change as knowledge grows",
+     "w": 100,
+     "h": 36,
+     "items": [
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 3,
+       "w": 24,
+       "h": 9,
+       "round": true,
+       "size": 18,
+       "label": "Collaboration",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 3,
+       "w": 24,
+       "h": 9,
+       "round": true,
+       "size": 18,
+       "label": "X-as-a-Service",
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 24,
+       "w": 24,
+       "h": 9,
+       "round": true,
+       "size": 18,
+       "label": "Facilitating",
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 24,
+       "w": 24,
+       "h": 9,
+       "round": true,
+       "size": 18,
+       "label": "Little or no contact",
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 28.5,
+       "y1": 5.5,
+       "x2": 71.5,
+       "y2": 5.5,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 3.4,
+       "text": "the interface has become clear",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 71.5,
+       "y1": 10,
+       "x2": 28.5,
+       "y2": 10,
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 12.1,
+       "text": "something new to discover",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 16,
+       "y1": 12.5,
+       "x2": 16,
+       "y2": 23.5,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 18,
+       "y": 18,
+       "text": "only one team still needs to learn",
+       "size": 15,
+       "align": "left"
+      },
+      {
+       "k": "line",
+       "x1": 28.5,
+       "y1": 28.5,
+       "x2": 71.5,
+       "y2": 28.5,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 26.4,
+       "text": "the team is autonomous",
+       "size": 15
+      }
+     ],
+     "notes": "An interaction mode is a stage, not a permanent arrangement. Collaboration discovers where the boundary lies; when the interface is clear, the pair moves to X-as-a-Service. If only one of the two teams still has something to learn, facilitating is enough. A new stream-aligned team that must adopt a poorly understood technique starts with facilitating. Once it is autonomous, the interaction ends or becomes minimal. The dashed arrow shows that a pair may return to collaboration for a new period of discovery, for example when a service needs to change deeply.",
+     "takeaway": "Each mode has an exit: decide in advance what will trigger it"
+    }
+   ]
+  },
+  "05 Boundaries & Fracture Planes": {
+   "question": "Where can you split a system between teams?",
+   "essence": "Good boundaries follow natural seams. The best seam is usually a bounded context of the business.",
+   "map": {
+    "nodes": [
+     {
+      "id": "s",
+      "label": "System too large for one team"
+     },
+     {
+      "id": "f",
+      "label": "Fracture planes"
+     },
+     {
+      "id": "b",
+      "label": "Bounded context first"
+     },
+     {
+      "id": "t",
+      "label": "One team per part"
+     },
+     {
+      "id": "l",
+      "label": "Loose coupling"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "f"
+     },
+     {
+      "from": "f",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "t"
+     },
+     {
+      "from": "t",
+      "to": "l"
+     }
+    ]
+   },
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Split along the grain, not across it",
+     "w": 100,
+     "h": 36,
+     "items": [
+      {
+       "k": "text",
+       "x": 23.5,
+       "y": 1.8,
+       "text": "Along a fracture plane",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 76.5,
+       "y": 1.8,
+       "text": "Across it",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 5,
+       "y1": 9,
+       "x2": 17,
+       "y2": 9,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 5,
+       "y1": 26,
+       "x2": 17,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 5,
+       "y1": 9,
+       "x2": 5,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 17,
+       "y1": 9,
+       "x2": 17,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 5,
+       "y1": 9,
+       "x2": 17,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 30,
+       "y1": 9,
+       "x2": 42,
+       "y2": 9,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 30,
+       "y1": 26,
+       "x2": 42,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 30,
+       "y1": 9,
+       "x2": 30,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 42,
+       "y1": 9,
+       "x2": 42,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 30,
+       "y1": 9,
+       "x2": 42,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 17,
+       "y1": 9,
+       "x2": 30,
+       "y2": 9,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 5,
+       "cy": 9,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 17,
+       "cy": 9,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 5,
+       "cy": 26,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 17,
+       "cy": 26,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 30,
+       "cy": 9,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 42,
+       "cy": 9,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 30,
+       "cy": 26,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 42,
+       "cy": 26,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 23.5,
+       "y1": 4.5,
+       "x2": 23.5,
+       "y2": 31,
+       "dash": true,
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 9,
+       "x2": 70,
+       "y2": 9,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 26,
+       "x2": 70,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 9,
+       "x2": 58,
+       "y2": 26,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 70,
+       "y1": 9,
+       "x2": 70,
+       "y2": 26,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 9,
+       "x2": 70,
+       "y2": 26,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 83,
+       "y1": 9,
+       "x2": 95,
+       "y2": 9,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 83,
+       "y1": 26,
+       "x2": 95,
+       "y2": 26,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 83,
+       "y1": 9,
+       "x2": 83,
+       "y2": 26,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 95,
+       "y1": 9,
+       "x2": 95,
+       "y2": 26,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 83,
+       "y1": 9,
+       "x2": 95,
+       "y2": 26,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 70,
+       "y1": 9,
+       "x2": 83,
+       "y2": 9,
+       "width": 1.75,
+       "tone": "muted"
+      },
+      {
+       "k": "circle",
+       "cx": 58,
+       "cy": 9,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 70,
+       "cy": 9,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 58,
+       "cy": 26,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 70,
+       "cy": 26,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 83,
+       "cy": 9,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 95,
+       "cy": 9,
+       "r": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "circle",
+       "cx": 83,
+       "cy": 26,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 95,
+       "cy": 26,
+       "r": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 54,
+       "y1": 17.5,
+       "x2": 99,
+       "y2": 17.5,
+       "dash": true,
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 1,
+       "x2": 50,
+       "y2": 35,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 23.5,
+       "y": 33.5,
+       "text": "1 link between the two teams",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 76.5,
+       "y": 33.5,
+       "text": "6 links between the two teams",
+       "bold": true,
+       "size": 16
+      }
+     ],
+     "notes": "Both pictures show the same system: eight components with eleven links. Gold and teal are the two teams that own them. A cut along the natural seam crosses one link, so the teams rarely need to talk. A cut across the seam crosses six, and each of those becomes a hand-off or a shared concern. A fracture plane is such a natural seam. It is like splitting wood: along the grain it parts cleanly, across the grain it splinters. Loose coupling reduces hand-offs and shared cognitive load.",
+     "takeaway": "Same system, two teams: the place of the cut decides how much they must coordinate"
+    },
+    {
+     "type": "table",
+     "title": "Seven seams along which software splits well",
+     "header": [
+      "Fracture plane",
+      "Split here when",
+      "Example"
+     ],
+     "widths": [
+      3,
+      4.6,
+      4.6
+     ],
+     "rows": [
+      [
+       "Business domain (preferred)",
+       "a part has its own language and rules",
+       "Payments apart from delivery"
+      ],
+      [
+       "Regulatory compliance",
+       "strict rules apply to one part only",
+       "Card data handled in its own system"
+      ],
+      [
+       "Change cadence",
+       "parts change at different speeds",
+       "Weekly web changes, yearly tax rules"
+      ],
+      [
+       "Risk",
+       "parts tolerate failure differently",
+       "Experiments apart from invoicing"
+      ],
+      [
+       "Performance isolation",
+       "one part has extreme peaks",
+       "Ticket sales on opening day"
+      ],
+      [
+       "Technology",
+       "the technology truly forces a separation",
+       "Embedded device software"
+      ],
+      [
+       "User personas",
+       "groups of users need different things",
+       "Buyers and sellers"
+      ]
+     ],
+     "notes": "Start with the business domain: a bounded context is the preferred fracture plane. The others help when the business domain is still too large for one team, or when another force is stronger. Card data under strict rules is a classic case: isolating it keeps the rules away from the other teams. Use technology with care, because splitting by technology often recreates the layered teams that cause hand-offs. The examples are added here. The book also mentions team location as a possible plane."
+    },
+    {
+     "type": "draw",
+     "title": "One word, three meanings, three teams",
+     "w": 100,
+     "h": 34,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 3,
+       "w": 28,
+       "h": 21,
+       "round": true,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 6,
+       "text": "Catalogue",
+       "bold": true,
+       "size": 18,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 5,
+       "y": 9.5,
+       "w": 18,
+       "h": 5,
+       "size": 16,
+       "label": "Product",
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 18.8,
+       "text": "a description, photos and reviews",
+       "w": 25,
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 27,
+       "w": 28,
+       "h": 6.5,
+       "round": true,
+       "label": "Catalogue team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 3,
+       "w": 28,
+       "h": 21,
+       "round": true,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 6,
+       "text": "Checkout",
+       "bold": true,
+       "size": 18,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 41,
+       "y": 9.5,
+       "w": 18,
+       "h": 5,
+       "size": 16,
+       "label": "Product",
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 18.8,
+       "text": "a line with a price and a quantity",
+       "w": 25,
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 27,
+       "w": 28,
+       "h": 6.5,
+       "round": true,
+       "label": "Checkout team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 3,
+       "w": 28,
+       "h": 21,
+       "round": true,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 6,
+       "text": "Delivery",
+       "bold": true,
+       "size": 18,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 77,
+       "y": 9.5,
+       "w": 18,
+       "h": 5,
+       "size": 16,
+       "label": "Product",
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 18.8,
+       "text": "a parcel with a weight and a size",
+       "w": 25,
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 27,
+       "w": 28,
+       "h": 6.5,
+       "round": true,
+       "label": "Delivery team",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 28.3,
+       "y1": 12,
+       "x2": 35.7,
+       "y2": 12,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 64.3,
+       "y1": 12,
+       "x2": 71.7,
+       "y2": 12,
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 9.7,
+       "text": "ID",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 9.7,
+       "text": "ID",
+       "bold": true
+      }
+     ],
+     "notes": "A bounded context comes from Domain-Driven Design (DDD). It is a part of the business in which each word has one precise meaning. In this example shop, product means something different in each of three contexts. One shared product model would force three teams to agree on every change. Instead each stream-aligned team owns a coherent context with its own model, and only a small, stable product identifier crosses the boundary. When a word changes meaning, you have probably found a good place to split.",
+     "takeaway": "Where a word changes meaning, a team boundary fits well"
+    }
+   ]
+  },
+  "06 Sensing & Evolution": {
+   "question": "When should you change the structure again?",
+   "essence": "No structure stays right. Treat friction as feedback and adjust in small steps.",
+   "map": {
+    "nodes": [
+     {
+      "id": "w",
+      "label": "Work changes"
+     },
+     {
+      "id": "f",
+      "label": "Friction appears"
+     },
+     {
+      "id": "s",
+      "label": "Sensing"
+     },
+     {
+      "id": "a",
+      "label": "Adjust boundary or mode"
+     },
+     {
+      "id": "r",
+      "label": "Flow recovers"
+     }
+    ],
+    "edges": [
+     {
+      "from": "w",
+      "to": "f"
+     },
+     {
+      "from": "f",
+      "to": "s"
+     },
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "a",
+      "to": "r"
+     }
+    ]
+   },
+   "slides": [
+    {
+     "type": "cycle",
+     "title": "Friction, not the calendar, triggers a change",
+     "center": "Keep sensing",
+     "nodes": [
+      {
+       "label": "Sense",
+       "text": "watch for overload, slow flow, hand-offs and misalignment",
+       "tone": "alt"
+      },
+      {
+       "label": "Diagnose",
+       "text": "is the cause a boundary, a team type or an interaction mode?"
+      },
+      {
+       "label": "Adjust",
+       "text": "change one thing, such as the interaction mode of one pair",
+       "tone": "accent"
+      },
+      {
+       "label": "Observe",
+       "text": "does work reach customers faster and with less effort?"
+      }
+     ],
+     "notes": "Sensing means treating signals from the work as continuous feedback on team boundaries and interactions. The triggers are cognitive overload, slow flow, repeated hand-offs, and a team structure that no longer matches the value stream. This differs from a yearly reorganisation in two ways: the reason is an observed problem, and the change is small. Changing one thing at a time also shows whether it helped. Large reorganisations reset trust in many teams at once, which is expensive because that trust took months to build."
+    },
+    {
+     "type": "graph",
+     "title": "Each signal points to a likely move",
+     "dir": "LR",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Cognitive overload",
+       "tone": "warn"
+      },
+      {
+       "id": "b",
+       "label": "Repeated hand-offs",
+       "tone": "warn"
+      },
+      {
+       "id": "c",
+       "label": "Slow flow",
+       "tone": "warn"
+      },
+      {
+       "id": "d",
+       "label": "Endless collaboration",
+       "tone": "warn"
+      },
+      {
+       "id": "p",
+       "label": "Split the domain or offload it",
+       "tone": "accent"
+      },
+      {
+       "id": "q",
+       "label": "Redraw boundaries along the value stream",
+       "tone": "accent"
+      },
+      {
+       "id": "r",
+       "label": "Offer it as self-service",
+       "tone": "alt"
+      },
+      {
+       "id": "s",
+       "label": "Turn it into a service",
+       "tone": "alt"
+      }
+     ],
+     "edges": [
+      {
+       "from": "a",
+       "to": "p"
+      },
+      {
+       "from": "b",
+       "to": "q"
+      },
+      {
+       "from": "b",
+       "to": "r"
+      },
+      {
+       "from": "c",
+       "to": "q"
+      },
+      {
+       "from": "c",
+       "to": "r"
+      },
+      {
+       "from": "d",
+       "to": "s"
+      }
+     ],
+     "side": {
+      "title": "Read the signal first",
+      "points": [
+       "**Red**: what you notice",
+       "**Gold**: change the boundary",
+       "**Teal**: change the interaction",
+       "Two signals often share **one cause**"
+      ]
+     },
+     "notes": "Use this as a starting point for a discussion, not as a rule. Overload calls for less to own: split the domain along a fracture plane, or offload a part to a platform or a complicated-subsystem team. Repeated hand-offs and slow flow usually mean that a change has to pass through several teams. Either the boundary does not follow the value stream, or a supporting team works behind a ticket queue. Collaboration that goes on after the learning is done should become a service with a clear interface."
+    },
+    {
+     "type": "draw",
+     "title": "The right structure is right only for a while",
+     "w": 100,
+     "h": 36,
+     "items": [
+      {
+       "k": "text",
+       "x": 14,
+       "y": 1.8,
+       "text": "1  Discover",
+       "bold": true,
+       "size": 17
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.8,
+       "text": "2  Stabilise",
+       "bold": true,
+       "size": 17
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 1.8,
+       "text": "3  Grow",
+       "bold": true,
+       "size": 17
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 6,
+       "w": 20,
+       "h": 7,
+       "label": "Shop team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 13,
+       "w": 20,
+       "h": 5,
+       "size": 14,
+       "label": "shared work",
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 18,
+       "w": 20,
+       "h": 7,
+       "label": "Platform team",
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 30,
+       "text": "Collaboration: both learn what the platform must offer",
+       "w": 26,
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 40,
+       "y": 6,
+       "w": 20,
+       "h": 7,
+       "round": true,
+       "label": "Shop team",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 17.4,
+       "x2": 50,
+       "y2": 13.5,
+       "arrow": true,
+       "width": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 40,
+       "y": 18,
+       "w": 20,
+       "h": 7,
+       "round": true,
+       "label": "Platform team",
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30,
+       "text": "X-as-a-Service: the interface is clear, the load drops",
+       "w": 26,
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 73,
+       "y": 6,
+       "w": 12,
+       "h": 7,
+       "round": true,
+       "size": 14,
+       "label": "Catalogue team",
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 87,
+       "y": 6,
+       "w": 12,
+       "h": 7,
+       "round": true,
+       "size": 14,
+       "label": "Checkout team",
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 79,
+       "y1": 17.4,
+       "x2": 79,
+       "y2": 13.5,
+       "arrow": true,
+       "width": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 93,
+       "y1": 17.4,
+       "x2": 93,
+       "y2": 13.5,
+       "arrow": true,
+       "width": 3,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 73,
+       "y": 18,
+       "w": 26,
+       "h": 7,
+       "round": true,
+       "label": "Platform team",
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 30,
+       "text": "The shop outgrew one team, so it split along its domain",
+       "w": 26,
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 29,
+       "y1": 15,
+       "x2": 35,
+       "y2": 15,
+       "arrow": true,
+       "width": 4,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 65,
+       "y1": 15,
+       "x2": 71,
+       "y2": 15,
+       "arrow": true,
+       "width": 4,
+       "tone": "muted"
+      }
+     ],
+     "notes": "This is one company at three moments. First a shop team and a new platform team collaborate to find out what the platform must offer. When the interface is clear they move to X-as-a-Service, and both have less to think about. Later the shop grows until one team can no longer hold it, so it splits along its business domain into catalogue and checkout. Every structure was right for its moment. A structure that never changes drifts out of line with the architecture and the value streams, and brings back hand-offs and slow flow.",
+     "takeaway": "Static structures drift out of line; hand-offs and slow flow come back"
+    }
+   ]
+  }
+ },
+ "closing": [
+  {
+   "type": "flow",
+   "title": "Five questions to design teams for fast flow",
+   "steps": [
+    {
+     "label": "Which streams?",
+     "text": "Find the value streams that reach customers",
+     "tone": "accent"
+    },
+    {
+     "label": "Where to cut?",
+     "text": "Use fracture planes, bounded contexts first"
+    },
+    {
+     "label": "Does it fit?",
+     "text": "Compare each part with what one team can hold"
+    },
+    {
+     "label": "What support?",
+     "text": "Add coaching, a platform or a specialist team"
+    },
+    {
+     "label": "How to interact?",
+     "text": "Name one mode per pair, with an exit",
+     "tone": "alt"
+    }
+   ],
+   "takeaway": "Then keep sensing, and return to the question that the friction points to",
+   "notes": "This order works for a new design and for a review of an existing one. Start with the streams, because the stream-aligned teams carry the value. Then find natural seams, with business-domain bounded contexts first. Check each part against the cognitive load that one team of about 5 to 9 people can hold. Only then add supporting teams, and only for load that you can name. Finally make the interaction between each pair explicit. By Conway's Law, the answers together are also a first draft of the architecture."
+  },
+  {
+   "type": "myths",
+   "title": "Four mistakes that keep the old hand-offs alive",
+   "items": [
+    {
+     "myth": "We renamed the operations department, so now we have a platform team",
+     "truth": "A platform needs self-service and a product mindset. With tickets it is still a hand-off."
+    },
+    {
+     "myth": "More collaboration is always better",
+     "truth": "It is costly for both teams. Use it for discovery, set an end date, then agree an interface."
+    },
+    {
+     "myth": "Our experts help best by doing the difficult work for each team",
+     "truth": "Then nobody learns and the experts become the bottleneck. Coach, then step back."
+    },
+    {
+     "myth": "A good reorganisation settles the structure for years",
+     "truth": "Keep teams stable, but adjust boundaries and modes when friction shows up."
+    }
+   ],
+   "notes": "These mistakes share one pattern: the names change and the flow does not. To test a supposed platform team, ask whether a stream-aligned team can get what it needs without talking to anybody. To test a collaboration, ask when it ends. To test an enabling team, ask which teams no longer need it. The last point needs care. Long-lived teams and evolving structures do not conflict: people stay together, while the domain they own and the way they interact with others can change step by step."
+  }
+ ]
+}
