@@ -33,7 +33,7 @@ Writers follow `BRIEF.md`, and `BRIEF-DECKS.md` for the decks. Reference example
 
 | Group | Done | Total |
 |---|---|---|
-| Computer Science | 12 (00, 01, 02, 03, 04, 05, 06, 07, 08, 12, 14, 15) | 16 |
+| Computer Science | 13 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 12, 14, 15) | 16 |
 | Mathematics | 1 (00) | 16 |
 | Medicine | 0 | 16 |
 | Anki decks | 0 | 41 |

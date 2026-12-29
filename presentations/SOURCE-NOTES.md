@@ -13,3 +13,5 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `cs/08` `layering-and-the-end-to-end-principle.md` | QUIC was "invented in 2021" | 2021 is the standard; `udp-and-tcp.md` cites a 2017 deployment paper | No date |
 | `cs/05` approximation algorithms | Guarantees are "floors, not predictions" | For minimisation a ratio is a ceiling on the cost | "Worst-case promise" |
 | `cs/15` `law-privacy-and-policy.md` | The General Data Protection Regulation applies to "anyone processing data of people in the EU" | Too broad: Article 3 sets conditions for organisations outside the EU | "Can also reach" organisations outside the EU (notes) |
+| `cs/09` `isolation-levels.md` | MySQL InnoDB Repeatable Read is "implemented with snapshots" | Incomplete: writes act on the latest committed row, so it does not prevent lost updates as Snapshot Isolation does | States the difference |
+| `cs/09` `02-storage-and-indexing/README.md` | Rates the space cost of a Log-Structured Merge-tree as "medium" | The topic file says levelled compaction wastes little space; it depends on the compaction strategy | Explains it per strategy |
