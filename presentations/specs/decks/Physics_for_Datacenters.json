@@ -1,0 +1,4265 @@
+{
+ "deck": "Physics_for_Datacenters",
+ "title": "Physics for Data Centres",
+ "thesis": "Every joule that enters as power leaves as heat, and each step on its way out has a price",
+ "model": {
+  "title": "A data centre turns power into heat, and pays twice",
+  "takeaway": "Follow one joule from the cable to the outside air",
+  "notes": "Read the picture from left to right and take the height as temperature. Electricity comes in over a cable. In the chip it does its work and becomes heat, at the highest temperature of the whole building. From there the heat runs down a staircase: through the metal, into water or air. At the bottom it is often colder than the air outside, so a pump has to lift it up again. That costs extra electricity, which becomes heat as well. The bottom line never changes: as many joules leave as came in. Every rule in this deck is about one of these five places.",
+  "w": 100,
+  "h": 35,
+  "items": [
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 11,
+    "w": 15,
+    "h": 6,
+    "tone": "dark",
+    "label": "Cable",
+    "part": "building"
+   },
+   {
+    "k": "text",
+    "x": 7.5,
+    "y": 8.5,
+    "text": "power in",
+    "bold": true,
+    "align": "center",
+    "part": "building"
+   },
+   {
+    "k": "line",
+    "x1": 15.5,
+    "y1": 14,
+    "x2": 20,
+    "y2": 14,
+    "width": 4,
+    "tone": "dark",
+    "arrow": true
+   },
+   {
+    "k": "rect",
+    "x": 21,
+    "y": 2,
+    "w": 16,
+    "h": 16,
+    "tone": "warn",
+    "label": "Chip",
+    "size": 18,
+    "part": "bits"
+   },
+   {
+    "k": "text",
+    "x": 29,
+    "y": 20.5,
+    "text": "85 °C",
+    "bold": true,
+    "tone": "warn",
+    "align": "center",
+    "part": "bits"
+   },
+   {
+    "k": "rect",
+    "x": 37.5,
+    "y": 8,
+    "w": 11,
+    "h": 15,
+    "tone": "accent",
+    "label": "Metal",
+    "part": "path"
+   },
+   {
+    "k": "rect",
+    "x": 49,
+    "y": 15,
+    "w": 11,
+    "h": 11,
+    "tone": "primary",
+    "label": "Water",
+    "part": "path"
+   },
+   {
+    "k": "text",
+    "x": 43,
+    "y": 25.5,
+    "text": "55 °C",
+    "bold": true,
+    "align": "center",
+    "part": "path"
+   },
+   {
+    "k": "text",
+    "x": 54.5,
+    "y": 28.2,
+    "text": "25 °C",
+    "bold": true,
+    "align": "center",
+    "part": "path"
+   },
+   {
+    "k": "rect",
+    "x": 60.5,
+    "y": 15,
+    "w": 11,
+    "h": 11,
+    "tone": "alt",
+    "label": "Pump",
+    "part": "lift"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      66,
+      14
+     ],
+     [
+      66,
+      9
+     ],
+     [
+      81,
+      9
+     ]
+    ],
+    "tone": "alt",
+    "arrow": true,
+    "width": 5,
+    "part": "lift"
+   },
+   {
+    "k": "rect",
+    "x": 82,
+    "y": 4,
+    "w": 18,
+    "h": 13,
+    "tone": "light",
+    "label": "Outside"
+   },
+   {
+    "k": "text",
+    "x": 91,
+    "y": 19.5,
+    "text": "35 °C",
+    "bold": true,
+    "align": "center"
+   },
+   {
+    "k": "line",
+    "x1": 2,
+    "y1": 32,
+    "x2": 98,
+    "y2": 32,
+    "width": 6,
+    "tone": "primary",
+    "arrow": true,
+    "part": "flow"
+   },
+   {
+    "k": "text",
+    "x": 50,
+    "y": 34.3,
+    "text": "the same number of joules all the way",
+    "bold": true,
+    "align": "center",
+    "part": "flow"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "flow",
+   "title": "Flow",
+   "rule": "Every watt in must leave again as heat",
+   "question": "How much heat is there, and what carries it?",
+   "notes": "We begin with the line under the picture, because all else hangs on it. Energy is an amount, measured in joules. Power is how fast it flows, in watts: one watt is one joule each second. Conservation means that you can draw a border round anything, a chip, a rack or the whole building, and the flows over that border must balance. If they do not, something inside is getting warmer. That is all the physics you need to size a cooling system.",
+   "covers": [
+    "01 Energy & Power"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "What goes in as power comes out as heat",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 8,
+       "w": 24,
+       "h": 24,
+       "tone": "dark",
+       "label": "12 MW in",
+       "size": 18
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 4,
+       "w": 30,
+       "h": 20,
+       "tone": "primary",
+       "label": "10 MW for the servers",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 28,
+       "w": 30,
+       "h": 4,
+       "tone": "accent",
+       "label": "2 MW: cooling, losses",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 16,
+       "x2": 33.5,
+       "y2": 14,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 30,
+       "x2": 33.5,
+       "y2": 30,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 64.5,
+       "y1": 14,
+       "x2": 75.5,
+       "y2": 16,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 64.5,
+       "y1": 30,
+       "x2": 75.5,
+       "y2": 30,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 8,
+       "w": 24,
+       "h": 24,
+       "tone": "warn",
+       "label": "12 MW heat out",
+       "size": 18
+      }
+     ],
+     "notes": "Energy is never used up; it changes form. A server does not store its energy and sends almost none of it away as light in a fibre. So in a steady state everything that enters leaves as heat, watt for watt. That makes the first calculation of any design very short. Servers that take 10 megawatts, with 2 more for fans, pumps and losses, need an installation that can carry off 12. Each saved watt counts twice: you need not buy it, and you need not remove it.",
+     "takeaway": "The cooling has to match the power, not the amount of computing"
+    },
+    {
+     "type": "draw",
+     "title": "Water carries in a pipe what air needs a hall for",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 6,
+       "y": 2,
+       "w": 52,
+       "h": 31,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 17,
+       "text": "air: 8 m³ every second",
+       "bold": true,
+       "size": 18,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 74,
+       "y": 26.5,
+       "w": 1.9,
+       "h": 1.9,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 31,
+       "text": "water: 2.4 litres every second",
+       "bold": true,
+       "tone": "primary",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 8,
+       "text": "100 kW, 10 degrees warmer",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 12,
+       "text": "heat = mass × heat capacity × rise",
+       "italic": true,
+       "align": "center"
+      }
+     ],
+     "notes": "A stream of air or water carries heat away. How much depends on the flow, on how much heat the material holds, and on how many degrees warmer it may become. Per cubic metre, water holds about 3,500 times as much as air. So for one rack of 100 kilowatts with a rise of ten degrees you need more than eight cubic metres of air each second, a small storm, or about two and a half litres of water. This one ratio explains why dense computing moves to liquid cooling. The areas on the slide are not to scale: the true square for water would be smaller still.",
+     "takeaway": "At 5 kW per rack air is convenient; at 100 kW it is a storm"
+    },
+    {
+     "type": "draw",
+     "title": "When cooling stops, stored heat sets the time",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 30,
+       "x2": 96,
+       "y2": 30,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 30,
+       "x2": 12,
+       "y2": 2,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 96,
+       "y": 32,
+       "text": "seconds without cooling",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 2.3,
+       "text": "warmer",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 30,
+       "x2": 92,
+       "y2": 5,
+       "width": 5,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 30,
+       "x2": 92,
+       "y2": 29.6,
+       "width": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 12.0,
+       "y": 32.3,
+       "text": "0",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 25.33,
+       "y": 32.3,
+       "text": "10",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 38.67,
+       "y": 32.3,
+       "text": "20",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 52.0,
+       "y": 32.3,
+       "text": "30",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 65.33,
+       "y": 32.3,
+       "text": "40",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 78.67,
+       "y": 32.3,
+       "text": "50",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 10,
+       "x2": 92,
+       "y2": 10,
+       "width": 2,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 8.3,
+       "text": "+20 °C",
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 44,
+       "y": 14,
+       "text": "air alone: 1 °C every 2.4 s",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 26.3,
+       "text": "with 50 m³ of water: 1 °C every 3.5 min",
+       "bold": true,
+       "tone": "primary",
+       "align": "center"
+      }
+     ],
+     "notes": "Suppose the cooling fails in a hall with one megawatt of servers. The temperature rises at the power divided by the heat that one degree can hold. With only the air, 2,000 cubic metres, that is 2.4 megajoules per degree, so a degree every 2.4 seconds. Connect the servers to fifty cubic metres of water as well, and one degree takes three and a half minutes. Real halls lie between these, since metal and walls help a little. So a water tank does for heat what a battery does for power: it buys time to start the spare machine.",
+     "takeaway": "A tank of water is a battery for cold"
+    }
+   ]
+  },
+  {
+   "key": "bits",
+   "title": "Bits",
+   "rule": "Energy is spent on moving and switching bits",
+   "question": "Why does thinking cost power?",
+   "notes": "Next the chip, the hottest block. A calculation has no weight and nothing visible moves, so why does it cost energy? Because information is always written in something physical, here in charge on tiny capacitors and wires. Changing it means filling and emptying them, and that energy becomes heat. Physics sets a lower limit to this, but we are far above it. What we pay today depends on three things: how high the voltage is, how long the wires are and how much leaks away.",
+   "covers": [
+    "04 Entropy & Information",
+    "05 Chip Power & Scaling"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The floor is far below, the cost is in the distance",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 3,
+       "y1": 20,
+       "x2": 98,
+       "y2": 20,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 5.0,
+       "y1": 19.3,
+       "x2": 5.0,
+       "y2": 20.7,
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 5.0,
+       "y": 22.8,
+       "text": "10⁻²¹ J",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 27.5,
+       "y1": 19.3,
+       "x2": 27.5,
+       "y2": 20.7,
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 27.5,
+       "y": 22.8,
+       "text": "10⁻¹⁸",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50.0,
+       "y1": 19.3,
+       "x2": 50.0,
+       "y2": 20.7,
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 50.0,
+       "y": 22.8,
+       "text": "10⁻¹⁵",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 72.5,
+       "y1": 19.3,
+       "x2": 72.5,
+       "y2": 20.7,
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 72.5,
+       "y": 22.8,
+       "text": "10⁻¹²",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 95.0,
+       "y1": 19.3,
+       "x2": 95.0,
+       "y2": 20.7,
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 95.0,
+       "y": 22.8,
+       "text": "10⁻⁹",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 8.45,
+       "cy": 20,
+       "r": 1.3,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 8.45,
+       "y1": 18.4,
+       "x2": 8.45,
+       "y2": 8.2,
+       "width": 2,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 5.45,
+       "y": 6,
+       "text": "Erase a bit, lowest possible",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "circle",
+       "cx": 31.25,
+       "cy": 20,
+       "r": 1.3,
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 31.25,
+       "y1": 18.4,
+       "x2": 31.25,
+       "y2": 14.2,
+       "width": 2,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 31.25,
+       "y": 12,
+       "text": "One transistor switches",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 72.5,
+       "cy": 20,
+       "r": 1.3,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 72.5,
+       "y1": 18.4,
+       "x2": 72.5,
+       "y2": 14.2,
+       "width": 2,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 72.5,
+       "y": 12,
+       "text": "One calculation",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 90.5,
+       "cy": 20,
+       "r": 1.3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 90.5,
+       "y1": 18.4,
+       "x2": 90.5,
+       "y2": 8.2,
+       "width": 2,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 93.5,
+       "y": 6,
+       "text": "Fetch its number from memory",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 35,
+       "y": 29,
+       "text": "each step to the right: a thousand times more energy",
+       "italic": true,
+       "align": "center"
+      }
+     ],
+     "notes": "Forgetting has a price set by nature: whoever erases one bit must give off at least three zeptojoules of heat at room temperature. That is Landauer's limit. Real switches use a thousand times more, and a whole calculation about a picojoule. But look at the right end. Fetching the number from memory outside the chip costs a hundred times more than calculating with it, because a wire has to be charged, and a longer wire takes more. So the energy is spent on transport. Keeping data near the calculation saves more than a cleverer calculation. The values are orders of magnitude.",
+     "takeaway": "Move data less: that is where the energy goes"
+    },
+    {
+     "type": "draw",
+     "title": "A little slower is much cheaper",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 32,
+       "x2": 60,
+       "y2": 32,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 32,
+       "x2": 10,
+       "y2": 2,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 34,
+       "text": "speed",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 2.3,
+       "text": "power",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         10.0,
+         32.0
+        ],
+        [
+         12.2,
+         32.0
+        ],
+        [
+         14.4,
+         31.97
+        ],
+        [
+         16.6,
+         31.91
+        ],
+        [
+         18.8,
+         31.79
+        ],
+        [
+         21.0,
+         31.59
+        ],
+        [
+         23.2,
+         31.3
+        ],
+        [
+         25.4,
+         30.89
+        ],
+        [
+         27.6,
+         30.34
+        ],
+        [
+         29.8,
+         29.63
+        ],
+        [
+         32.0,
+         28.75
+        ],
+        [
+         34.2,
+         27.67
+        ],
+        [
+         36.4,
+         26.38
+        ],
+        [
+         38.6,
+         24.86
+        ],
+        [
+         40.8,
+         23.08
+        ],
+        [
+         43.0,
+         21.03
+        ],
+        [
+         45.2,
+         18.69
+        ],
+        [
+         47.4,
+         16.03
+        ],
+        [
+         49.6,
+         13.05
+        ],
+        [
+         51.8,
+         9.71
+        ],
+        [
+         54.0,
+         6.0
+        ],
+        [
+         56.2,
+         1.9
+        ]
+       ],
+       "tone": "warn",
+       "width": 5
+      },
+      {
+       "k": "circle",
+       "cx": 54,
+       "cy": 6,
+       "r": 1.2,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 45.2,
+       "cy": 18.69,
+       "r": 1.2,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 54,
+       "y1": 6,
+       "x2": 54,
+       "y2": 32,
+       "width": 2,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 45.2,
+       "y1": 18.7,
+       "x2": 45.2,
+       "y2": 32,
+       "width": 2,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 54,
+       "y": 34,
+       "text": "100%",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 45.2,
+       "y": 34,
+       "text": "80%",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 51.5,
+       "y": 5,
+       "text": "100%",
+       "bold": true,
+       "align": "right",
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 43,
+       "y": 18,
+       "text": "51%",
+       "bold": true,
+       "align": "right",
+       "tone": "alt"
+      }
+     ],
+     "notes": "Each switch charges a tiny capacitor, and that takes energy proportional to the square of the voltage. Power is that energy times the number of switches per second. Now the two are linked: a chip that runs slower can do with a lower voltage. So power grows roughly with the third power of speed. At 80 percent of the speed you need about half the power. That is why many slow cores beat one fast core, as long as the work can be divided. Running fast and then sleeping is only better when something else keeps burning while you work, such as memory and fans.",
+     "side": {
+      "title": "Power ∝ V² × f",
+      "points": [
+       "Lower **voltage** counts twice",
+       "Lower **speed** makes lower voltage possible",
+       "Limit: below about 1 volt the switch **no longer closes well**"
+      ]
+     }
+    },
+    {
+     "type": "draw",
+     "title": "Around 2005 smaller stopped meaning cooler",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "Before",
+       "bold": true,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "After",
+       "bold": true,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 1,
+       "x2": 50,
+       "y2": 33,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 6,
+       "w": 16,
+       "h": 16,
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 4.2,
+       "y": 7.2,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 4.2,
+       "y": 14.6,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 11.6,
+       "y": 7.2,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 11.6,
+       "y": 14.6,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "line",
+       "x1": 20.5,
+       "y1": 14,
+       "x2": 26,
+       "y2": 14,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 6,
+       "w": 16,
+       "h": 16,
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 28.8,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 28.8,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 28.8,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 28.8,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 32.6,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 32.6,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 32.6,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 32.6,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 36.4,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 36.4,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 36.4,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 36.4,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 40.2,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 40.2,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 40.2,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 40.2,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 55,
+       "y": 6,
+       "w": 16,
+       "h": 16,
+       "tone": "accent"
+      },
+      {
+       "k": "rect",
+       "x": 56.2,
+       "y": 7.2,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 56.2,
+       "y": 14.6,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 63.6,
+       "y": 7.2,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 63.6,
+       "y": 14.6,
+       "w": 6.2,
+       "h": 6.2,
+       "tone": "white"
+      },
+      {
+       "k": "line",
+       "x1": 72.5,
+       "y1": 14,
+       "x2": 78,
+       "y2": 14,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 80,
+       "y": 6,
+       "w": 16,
+       "h": 16,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 80.8,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 80.8,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 80.8,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 80.8,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 84.6,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 84.6,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 84.6,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 84.6,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 88.4,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 88.4,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 88.4,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 88.4,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 92.2,
+       "y": 6.8,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 92.2,
+       "y": 10.6,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 92.2,
+       "y": 14.4,
+       "w": 3,
+       "h": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 92.2,
+       "y": 18.2,
+       "w": 3,
+       "h": 3,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 25.5,
+       "text": "voltage falls with size",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 28.5,
+       "text": "same heat per cm²",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 25.5,
+       "text": "voltage stays at about 1 volt",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 28.5,
+       "text": "more heat per cm²: part must stay dark",
+       "align": "center"
+      }
+     ],
+     "notes": "For thirty years chips got a gift. Make a transistor half as large, halve the voltage too, and four times as many on the same area produce the same heat, and run faster. That was Dennard scaling. Around 2005 it ended, because below about one volt a transistor leaks too much current even when it is off. Now more transistors on the same area mean more heat. So the speed has stayed between three and five gigahertz, chips have many cores, and not everything on a chip can be on at once. The heat decides how much of it you can use.",
+     "takeaway": "Since then, more computing means more watts"
+    },
+    {
+     "type": "draw",
+     "title": "A hot chip leaks, and leaking makes it hotter",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 31,
+       "x2": 62,
+       "y2": 31,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 31,
+       "x2": 10,
+       "y2": 2,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 33,
+       "text": "chip temperature",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 2.3,
+       "text": "heat",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 16,
+       "y1": 31,
+       "x2": 58,
+       "y2": 5,
+       "width": 4,
+       "tone": "primary"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         10,
+         25.9
+        ],
+        [
+         11,
+         25.84
+        ],
+        [
+         12,
+         25.77
+        ],
+        [
+         13,
+         25.69
+        ],
+        [
+         14,
+         25.61
+        ],
+        [
+         15,
+         25.53
+        ],
+        [
+         16,
+         25.44
+        ],
+        [
+         17,
+         25.34
+        ],
+        [
+         18,
+         25.24
+        ],
+        [
+         19,
+         25.13
+        ],
+        [
+         20,
+         25.01
+        ],
+        [
+         21,
+         24.88
+        ],
+        [
+         22,
+         24.74
+        ],
+        [
+         23,
+         24.59
+        ],
+        [
+         24,
+         24.44
+        ],
+        [
+         25,
+         24.27
+        ],
+        [
+         26,
+         24.09
+        ],
+        [
+         27,
+         23.89
+        ],
+        [
+         28,
+         23.69
+        ],
+        [
+         29,
+         23.46
+        ],
+        [
+         30,
+         23.23
+        ],
+        [
+         31,
+         22.97
+        ],
+        [
+         32,
+         22.7
+        ],
+        [
+         33,
+         22.4
+        ],
+        [
+         34,
+         22.09
+        ],
+        [
+         35,
+         21.75
+        ],
+        [
+         36,
+         21.39
+        ],
+        [
+         37,
+         21.01
+        ],
+        [
+         38,
+         20.59
+        ],
+        [
+         39,
+         20.15
+        ],
+        [
+         40,
+         19.68
+        ],
+        [
+         41,
+         19.17
+        ],
+        [
+         42,
+         18.62
+        ],
+        [
+         43,
+         18.04
+        ],
+        [
+         44,
+         17.41
+        ],
+        [
+         45,
+         16.74
+        ],
+        [
+         46,
+         16.02
+        ],
+        [
+         47,
+         15.25
+        ],
+        [
+         48,
+         14.43
+        ],
+        [
+         49,
+         13.55
+        ],
+        [
+         50,
+         12.6
+        ],
+        [
+         51,
+         11.59
+        ],
+        [
+         52,
+         10.5
+        ],
+        [
+         53,
+         9.34
+        ],
+        [
+         54,
+         8.09
+        ],
+        [
+         55,
+         6.75
+        ],
+        [
+         56,
+         5.32
+        ],
+        [
+         57,
+         3.79
+        ],
+        [
+         58,
+         2.14
+        ]
+       ],
+       "tone": "warn",
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 11.5,
+       "y": 23,
+       "text": "heat made",
+       "bold": true,
+       "align": "left",
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 40,
+       "y": 8,
+       "text": "heat removed",
+       "bold": true,
+       "tone": "primary",
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 26.3,
+       "cy": 24.4,
+       "r": 1.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 55.2,
+       "cy": 6.9,
+       "r": 1.3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 28.5,
+       "y": 26.5,
+       "text": "rests here",
+       "bold": true,
+       "align": "left",
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 52,
+       "y": 16,
+       "text": "beyond here:",
+       "bold": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 52,
+       "y": 18.3,
+       "text": "no way back",
+       "bold": true,
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "A transistor that is off still lets a little current through, and that leak grows quickly with temperature. So there are two lines: the heat that the chip makes, curving upwards, and the heat that the cooler removes, a straight line. Where they first cross, the chip rests: a bit warmer, and more is removed than made. At the second crossing it goes wrong: a bit warmer, and even more is made. A better cooler makes the straight line steeper, and then the chip rests at a lower point. So better cooling does not only make it cooler, the chip also uses less.",
+     "side": {
+      "title": "What this predicts",
+      "points": [
+       "Better cooling **lowers the power bill** of the chip itself",
+       "A blocked fan may end in a **shutdown**, not in a slightly warmer chip",
+       "The same picture fits any process that **feeds itself**"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "path",
+   "title": "Path",
+   "rule": "Heat only runs downhill, one layer at a time",
+   "question": "How does heat get from the chip into the water?",
+   "notes": "Heat now has to leave the chip. It goes by itself from warm to cold and never the other way. That sounds obvious, but there is a count behind it. A joule in a cold body opens up more new arrangements of its atoms than the same joule in a warm body. So most ways of sharing out the energy lie on the cold side, and that is where it ends up. We cannot push heat down faster. We can only make the way easier: shorter, wider, or with a larger difference in height.",
+   "covers": [
+    "03 Heat Transfer & Cooling"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Each layer on the way out costs degrees",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 32,
+       "x2": 98,
+       "y2": 32,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 32,
+       "x2": 8,
+       "y2": 2,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 9,
+       "y": 2.3,
+       "text": "°C",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 4.8,
+       "w": 16,
+       "h": 27.2,
+       "tone": "warn",
+       "label": "Chip",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 18,
+       "y": 2.8,
+       "text": "85 °C",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 9.6,
+       "w": 16,
+       "h": 22.4,
+       "tone": "accent",
+       "label": "Package",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 7.6,
+       "text": "70 °C",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 46,
+       "y": 14.4,
+       "w": 16,
+       "h": 17.6,
+       "tone": "accent",
+       "label": "Cooler",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 54,
+       "y": 12.4,
+       "text": "55 °C",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 24.0,
+       "w": 16,
+       "h": 8.0,
+       "tone": "primary",
+       "label": "Air",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 22.0,
+       "text": "25 °C",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 4,
+       "text": "300 W × 0.05 = 15 degrees",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 8,
+       "text": "300 W × 0.10 = 30 degrees",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 12,
+       "text": "power × resistance = step",
+       "italic": true,
+       "align": "center"
+      }
+     ],
+     "notes": "Heat flows through layers as current flows through resistors. The temperature difference is the pressure, the heat is the stream, and each layer has a resistance. So you can simply add. A chip of 300 watts in air of 25 degrees: 30 degrees over the cooler, 15 over the paste and the lid, 15 inside the package, and the chip itself is at 85. This shows where work pays off. The largest step is between metal and air, hence the fins and the fans. And it shows what twice the power does: every step doubles, so 25 becomes 145 degrees.",
+     "takeaway": "Look for the largest step and work on that one"
+    },
+    {
+     "type": "draw",
+     "title": "Twice as large, half the surface per watt",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 6,
+       "y": 18,
+       "w": 8,
+       "h": 8,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 10,
+       "y": 29.5,
+       "text": "1 × 1 × 1",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 26,
+       "y": 10,
+       "w": 16,
+       "h": 16,
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 34,
+       "y1": 10,
+       "x2": 34,
+       "y2": 26,
+       "width": 1,
+       "tone": "white"
+      },
+      {
+       "k": "line",
+       "x1": 26,
+       "y1": 18,
+       "x2": 42,
+       "y2": 18,
+       "width": 1,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 34,
+       "y": 29.5,
+       "text": "2 × 2 × 2",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 74,
+       "y": 3,
+       "text": "from small to large",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 9.5,
+       "text": "heat made",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 7.5,
+       "w": 32,
+       "h": 4,
+       "tone": "warn",
+       "label": "× 8"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 16.5,
+       "text": "surface",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 14.5,
+       "w": 16,
+       "h": 4,
+       "tone": "primary",
+       "label": "× 4"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 23.5,
+       "text": "surface per watt",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 21.5,
+       "w": 2,
+       "h": 4,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 69.5,
+       "y": 23.5,
+       "text": "× ½",
+       "bold": true,
+       "align": "left"
+      }
+     ],
+     "notes": "Make a cube twice as large in each direction. It has eight times the volume, so it makes eight times the heat, if it is made of the same stuff. Its surface is only four times as large, and heat can only leave through the surface. So each watt has half the room to get out. This is why a mouse has to eat all day and an elephant has to lose heat through its ears. And why a full rack is harder to cool than ten half-empty ones with the same servers. Fins are nothing but surface bought back.",
+     "takeaway": "Packing closer saves floor and costs cooling"
+    },
+    {
+     "type": "draw",
+     "title": "Twice the air costs eight times the power",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 6,
+       "y": 28.38,
+       "w": 14,
+       "h": 1.62,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 32.5,
+       "text": "50% air",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 26.38,
+       "text": "13% power",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 23.37,
+       "w": 14,
+       "h": 6.63,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 32.5,
+       "text": "80% air",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 21.37,
+       "text": "51% power",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 17.0,
+       "w": 14,
+       "h": 13.0,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 32.5,
+       "text": "100% air",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 15.0,
+       "text": "100% power",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 78,
+       "y": 4.0,
+       "w": 14,
+       "h": 26.0,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 32.5,
+       "text": "126% air",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 2.0,
+       "text": "200% power",
+       "bold": true,
+       "align": "center"
+      }
+     ],
+     "notes": "A fan that must move twice as much air has to push twice as fast against a resistance that becomes four times as large. Together that gives eight times the power. The reverse is good news: at 80 percent of the air you need half the power. So run two fans at half speed rather than one at full speed: same air, a quarter of the power. And do not blow more air than the servers use, for instance by letting cold and warm air mix. It also shows the end of air cooling. Ten times the heat in the same rack cannot be blown away.",
+     "takeaway": "Run all fans slowly rather than a few fast"
+    }
+   ]
+  },
+  {
+   "key": "lift",
+   "title": "Lift",
+   "rule": "Cooling below the outside air costs work",
+   "question": "When does cooling cost electricity?",
+   "notes": "At the bottom of the staircase the heat is in water or air of about 25 degrees. Outside it may be 35. Heat does not climb by itself, for the same reason as before, so a machine has to lift it. Here the building pays for the second time. How much depends on the height of the lift and not on the cleverness of the machine alone. That gives three ways to pay less: lift less high, lift less often, or let water evaporate and carry the heat off.",
+   "covers": [
+    "02 Laws of Thermodynamics"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Each degree of lift makes cooling dearer",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 31,
+       "x2": 96,
+       "y2": 31,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 31,
+       "x2": 10,
+       "y2": 2,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 96,
+       "y": 33,
+       "text": "degrees of lift",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 2.3,
+       "text": "heat moved per joule",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         23.52,
+         3.95
+        ],
+        [
+         25.6,
+         7.56
+        ],
+        [
+         27.68,
+         10.32
+        ],
+        [
+         29.76,
+         12.49
+        ],
+        [
+         31.84,
+         14.26
+        ],
+        [
+         33.92,
+         15.71
+        ],
+        [
+         36.0,
+         16.94
+        ],
+        [
+         38.08,
+         17.98
+        ],
+        [
+         40.16,
+         18.88
+        ],
+        [
+         42.24,
+         19.66
+        ],
+        [
+         44.32,
+         20.35
+        ],
+        [
+         46.4,
+         20.95
+        ],
+        [
+         48.48,
+         21.5
+        ],
+        [
+         50.56,
+         21.98
+        ],
+        [
+         52.64,
+         22.42
+        ],
+        [
+         54.72,
+         22.82
+        ],
+        [
+         56.8,
+         23.19
+        ],
+        [
+         58.88,
+         23.52
+        ],
+        [
+         60.96,
+         23.82
+        ],
+        [
+         63.04,
+         24.11
+        ],
+        [
+         65.12,
+         24.37
+        ],
+        [
+         67.2,
+         24.61
+        ],
+        [
+         69.28,
+         24.83
+        ],
+        [
+         71.36,
+         25.04
+        ],
+        [
+         73.44,
+         25.24
+        ],
+        [
+         75.52,
+         25.42
+        ],
+        [
+         77.6,
+         25.59
+        ],
+        [
+         79.68,
+         25.75
+        ],
+        [
+         81.76,
+         25.9
+        ],
+        [
+         83.84,
+         26.05
+        ],
+        [
+         85.92,
+         26.18
+        ],
+        [
+         88.0,
+         26.31
+        ],
+        [
+         90.08,
+         26.43
+        ],
+        [
+         92.16,
+         26.55
+        ]
+       ],
+       "tone": "primary",
+       "width": 5
+      },
+      {
+       "k": "circle",
+       "cx": 49.0,
+       "cy": 21.64,
+       "r": 1.3,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 52,
+       "y": 17.3,
+       "text": "15 degrees: 20 at best",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 30.8,
+       "cy": 13.43,
+       "r": 1.3,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 33.5,
+       "y": 12.5,
+       "text": "8 degrees: 37 at best",
+       "bold": true,
+       "align": "left",
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 27.16,
+       "w": 84,
+       "h": 1.44,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 25.2,
+       "text": "real machines: 5 to 8",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 23.0,
+       "y": 33.2,
+       "text": "5",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 36.0,
+       "y": 33.2,
+       "text": "10",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 49.0,
+       "y": 33.2,
+       "text": "15",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 62.0,
+       "y": 33.2,
+       "text": "20",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75.0,
+       "y": 33.2,
+       "text": "25",
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "If the room must be colder than the outside air, heat has to go uphill, and that takes work. The best possible machine moves an amount of heat equal to the cold temperature divided by the difference, both counted from absolute zero. From 20 degrees inside to 35 outside that is 293 divided by 15, about 20 joules of heat for each joule of work. Real machines reach five to eight at that lift. The form of the line counts more than the exact value: a smaller lift pays off strongly. So let the servers breathe warmer air, if the maker allows it.",
+     "takeaway": "The cheapest cooling is a room that may be warmer"
+    },
+    {
+     "type": "draw",
+     "title": "A warmer room lets winter and spring do the work",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 31,
+       "x2": 92,
+       "y2": 31,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 31,
+       "x2": 10,
+       "y2": 2,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 2.3,
+       "text": "°C outside",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 6.35,
+       "w": 80,
+       "h": 7.65,
+       "tone": "light",
+       "line": false
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         10.0,
+         27.23
+        ],
+        [
+         13.33,
+         27.59
+        ],
+        [
+         16.67,
+         27.43
+        ],
+        [
+         20.0,
+         26.77
+        ],
+        [
+         23.33,
+         25.64
+        ],
+        [
+         26.67,
+         24.12
+        ],
+        [
+         30.0,
+         22.31
+        ],
+        [
+         33.33,
+         20.35
+        ],
+        [
+         36.67,
+         18.36
+        ],
+        [
+         40.0,
+         16.48
+        ],
+        [
+         43.33,
+         14.83
+        ],
+        [
+         46.67,
+         13.53
+        ],
+        [
+         50.0,
+         12.67
+        ],
+        [
+         53.33,
+         12.31
+        ],
+        [
+         56.67,
+         12.47
+        ],
+        [
+         60.0,
+         13.13
+        ],
+        [
+         63.33,
+         14.26
+        ],
+        [
+         66.67,
+         15.78
+        ],
+        [
+         70.0,
+         17.59
+        ],
+        [
+         73.33,
+         19.55
+        ],
+        [
+         76.67,
+         21.54
+        ],
+        [
+         80.0,
+         23.42
+        ],
+        [
+         83.33,
+         25.07
+        ],
+        [
+         86.67,
+         26.37
+        ],
+        [
+         90.0,
+         27.23
+        ]
+       ],
+       "tone": "primary",
+       "width": 5
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 14.0,
+       "x2": 90,
+       "y2": 14.0,
+       "width": 3,
+       "tone": "warn",
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 6.35,
+       "x2": 90,
+       "y2": 6.35,
+       "width": 3,
+       "tone": "alt",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 12.2,
+       "text": "room at 18: machine needed in summer",
+       "bold": true,
+       "align": "left",
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 4.55,
+       "text": "room at 27: hardly ever",
+       "bold": true,
+       "align": "left",
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 13.33,
+       "y": 33,
+       "text": "J",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 20.0,
+       "y": 33,
+       "text": "F",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 26.67,
+       "y": 33,
+       "text": "M",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 33.33,
+       "y": 33,
+       "text": "A",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 40.0,
+       "y": 33,
+       "text": "M",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 46.67,
+       "y": 33,
+       "text": "J",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 53.33,
+       "y": 33,
+       "text": "J",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 60.0,
+       "y": 33,
+       "text": "A",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 66.67,
+       "y": 33,
+       "text": "S",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 73.33,
+       "y": 33,
+       "text": "O",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 80.0,
+       "y": 33,
+       "text": "N",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 86.67,
+       "y": 33,
+       "text": "D",
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "The curve is the average temperature outside in a mild climate, through a year. As long as it is colder outside than the room has to be, heat runs downhill by itself and the cooling machine can stay off. That is called free cooling. With a limit of 18 degrees you need the machine for a part of the summer, and on warm days in spring. Raise the limit to 27, and the average never reaches it; only hot afternoons remain. So a higher limit saves twice: less lift when the machine runs, and far fewer hours that it has to run.",
+     "takeaway": "The place on the map is a cooling decision too"
+    },
+    {
+     "type": "draw",
+     "title": "One litre that evaporates does the work of 540",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2.0,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 2.0,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 2.0,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 2.0,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 4.05,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 4.05,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 4.05,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 4.05,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 6.1,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 6.1,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 6.1,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 6.1,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 8.15,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 8.15,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 8.15,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 8.15,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 10.2,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 10.2,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 10.2,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 10.2,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 12.25,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 12.25,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 12.25,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 12.25,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 14.3,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 14.3,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 14.3,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 14.3,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 16.35,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 16.35,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 16.35,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 16.35,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 18.4,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 18.4,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 18.4,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 18.4,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 20.45,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 20.45,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 20.45,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 20.45,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 24.55,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 24.55,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 24.55,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 24.55,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 26.6,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 26.6,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 26.6,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 26.6,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 28.65,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 28.65,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 28.65,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 28.65,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.7,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.7,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.7,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.7,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.75,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.75,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.75,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.75,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 34.8,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 34.8,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 34.8,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 34.8,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.85,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.85,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.85,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.85,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 38.9,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 38.9,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 38.9,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 38.9,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 40.95,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 40.95,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 40.95,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 40.95,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 45.05,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 45.05,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 45.05,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 45.05,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 47.1,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 47.1,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 47.1,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 47.1,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 49.15,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 49.15,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 49.15,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 49.15,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 51.2,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 51.2,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 51.2,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 51.2,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 53.25,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 53.25,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 53.25,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 53.25,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 55.3,
+       "y": 3.0,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 55.3,
+       "y": 5.05,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 55.3,
+       "y": 7.1,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 55.3,
+       "y": 9.15,
+       "w": 1.6,
+       "h": 1.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 29,
+       "y": 13.5,
+       "text": "108 squares of 5 litres, each 1 degree warmer",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 80,
+       "cy": 7,
+       "r": 2.2,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 13.5,
+       "text": "1 litre that evaporates",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 64,
+       "y": 7,
+       "text": "=",
+       "bold": true,
+       "size": 26,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 20,
+       "w": 96,
+       "h": 11,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 23,
+       "text": "For a hall of 1 MW",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 27.5,
+       "text": "about 1.6 m³ of water an hour, gone into the air",
+       "size": 16,
+       "align": "center"
+      }
+     ],
+     "notes": "Water that evaporates takes a great deal of heat with it: 2,260 kilojoules per litre. That is as much as you need to make 540 litres of water one degree warmer. So a wet surface in the wind cools without a machine, as your skin does. The price is water that does not come back. One megawatt needs 0.44 litres a second, about 1.6 cubic metres an hour, or nearly forty a day. In a dry region that is the wrong thing to save electricity with. In damp air it hardly works, because the air is already full.",
+     "takeaway": "You save power and pay in water"
+    },
+    {
+     "type": "draw",
+     "title": "Waste heat is plentiful but nearly powerless",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 5.0,
+       "text": "1 kWh of electricity",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 32,
+       "y": 2.3,
+       "w": 48.0,
+       "h": 5.4,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 82.0,
+       "y": 5.0,
+       "text": "100% can do work",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 12.6,
+       "text": "1 kWh in steam of 300 °C",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 32,
+       "y": 9.9,
+       "w": 24.0,
+       "h": 5.4,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 58.0,
+       "y": 12.6,
+       "text": "50%",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 20.2,
+       "text": "1 kWh in water of 60 °C",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 32,
+       "y": 17.5,
+       "w": 6.48,
+       "h": 5.4,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 40.48,
+       "y": 20.2,
+       "text": "14%",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 27.8,
+       "text": "1 kWh in air of 35 °C",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 32,
+       "y": 25.1,
+       "w": 3.12,
+       "h": 5.4,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 37.12,
+       "y": 27.8,
+       "text": "6%",
+       "bold": true,
+       "align": "left"
+      }
+     ],
+     "notes": "All four bars hold one kilowatt-hour, yet they are not worth the same. Heat can only do work by running down to something colder, and the share you can win is set by that difference. With 15 degrees outside, warm air of 35 degrees can give at most 6 percent back as work. So making electricity from the heat of servers is not worth trying. Using it as heat is: homes, greenhouses and swimming pools need just this temperature. Water from liquid cooling, at 60 degrees, is a far better product than warm air.",
+     "takeaway": "Sell it as heat; never try to turn it back into power"
+    }
+   ]
+  },
+  {
+   "key": "building",
+   "title": "Building",
+   "rule": "Size changes what is hard",
+   "question": "What goes wrong when it grows?",
+   "notes": "At last the cable and the whole building. Something that works for a rack of 10 kilowatts does not work ten times larger, because quantities grow at different rates. The loss in a cable grows with the square of the current. The power of a fan grows with the third power of its flow. Distance costs time in proportion. Whoever knows the power with which something grows can see in advance what will break first. That is the most useful habit a physicist can give an engineer.",
+   "covers": [
+    "06 Facility Scaling & Metrics"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Ten times the power, a hundred times the loss",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 7,
+       "text": "10 kW at 48 V",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 7,
+       "text": "208 A",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 46,
+       "y": 4.3,
+       "w": 0.44,
+       "h": 5.4,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 48.5,
+       "y": 7,
+       "text": "× 1",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 17,
+       "text": "100 kW at 48 V",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 17,
+       "text": "2,083 A",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 46,
+       "y": 14.3,
+       "w": 44.0,
+       "h": 5.4,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 91.5,
+       "y": 17,
+       "text": "× 100",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 27,
+       "text": "100 kW at 480 V",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 27,
+       "text": "208 A",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 46,
+       "y": 24.3,
+       "w": 0.44,
+       "h": 5.4,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 48.5,
+       "y": 27,
+       "text": "× 1",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 1.5,
+       "text": "current",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 46,
+       "y": 1.5,
+       "text": "loss in the same cable",
+       "bold": true,
+       "align": "left"
+      }
+     ],
+     "notes": "Power is voltage times current. Ten times the power at the same voltage needs ten times the current, and the heat in the cable grows with the square of the current: a hundred times. Make the voltage ten times higher, and the current and the loss are back where they were. This is why power travels at high voltage and is brought down as late as possible. It explains why racks went from 12 to 48 volts, and why the densest ones now ask for several hundred. Thicker copper also works, until nobody can lift or bend it.",
+     "takeaway": "More power in a rack asks for more voltage, not more copper"
+    },
+    {
+     "type": "draw",
+     "title": "A tidy building can still waste its power",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 7,
+       "text": "Efficient hall, idle servers",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 3.5,
+       "w": 30,
+       "h": 7,
+       "tone": "primary",
+       "label": "10 MW servers"
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 3.5,
+       "w": 3,
+       "h": 7,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 7,
+       "text": "11 J per job",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 12.8,
+       "text": "factor 1.1, 1 million jobs a second",
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 22,
+       "text": "Plain hall, busy servers",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 18.5,
+       "w": 30,
+       "h": 7,
+       "tone": "primary",
+       "label": "10 MW servers"
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 18.5,
+       "w": 12,
+       "h": 7,
+       "tone": "accent",
+       "label": "4 MW"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 22,
+       "text": "7 J per job",
+       "bold": true,
+       "align": "left",
+       "tone": "alt",
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 27.8,
+       "text": "factor 1.4, 2 million jobs a second",
+       "align": "left",
+       "size": 13
+      }
+     ],
+     "notes": "The best-known measure of a data centre is Power Usage Effectiveness (PUE): all power divided by the power for the servers. One is perfect. Good large halls reach about 1.1 and old rooms 1.5 to 2. But it says nothing about what the servers do with it. The upper hall has the better figure and spends more energy on each job, since its servers are half idle and still draw power. So count joules per job. Turning off a server that does nothing makes the PUE worse, and is still the best thing you can do.",
+     "takeaway": "Count joules per useful job, and the building is included"
+    },
+    {
+     "type": "draw",
+     "title": "Light sets the shortest waiting time",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 5,
+       "text": "Across a rack",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 5,
+       "text": "2 m",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 2.5,
+       "w": 6.5,
+       "h": 5,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 44.5,
+       "y": 5,
+       "text": "10 ns",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 12,
+       "text": "Across a hall",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 12,
+       "text": "100 m",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 9.5,
+       "w": 17.55,
+       "h": 5,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 55.55,
+       "y": 12,
+       "text": "0.5 µs",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 19,
+       "text": "Across a city",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 19,
+       "text": "50 km",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 16.5,
+       "w": 35.1,
+       "h": 5,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 73.1,
+       "y": 19,
+       "text": "0.25 ms",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 26,
+       "text": "Between countries",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 26,
+       "text": "1,000 km",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 23.5,
+       "w": 43.55,
+       "h": 5,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 81.55,
+       "y": 26,
+       "text": "5 ms",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 31,
+       "text": "one way in glass fibre; bars on a scale of powers of ten",
+       "align": "left",
+       "italic": true
+      }
+     ],
+     "notes": "In glass, light covers about twenty centimetres in a nanosecond, two thirds of its speed in empty space. No money makes it faster. Within a hall that is half a microsecond, which matters to processors that wait for each other. Over a thousand kilometres it is five milliseconds, and ten for question and answer. So a database that only confirms after the other country has answered can never confirm within ten milliseconds. Distance protects against flood and fire, and costs time with each write. This is the one limit in this deck that no design can move.",
+     "takeaway": "Choose the distance first: it fixes the speed of every agreement"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "From 10 to 100 kW per rack: what breaks?",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "text",
+     "x": 0,
+     "y": 5.0,
+     "text": "Heat to remove",
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "rect",
+     "x": 26,
+     "y": 2.3,
+     "w": 13,
+     "h": 5.4,
+     "tone": "primary",
+     "label": "× 10",
+     "size": 16
+    },
+    {
+     "k": "text",
+     "x": 68,
+     "y": 5.0,
+     "text": "cooling must grow with it",
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "text",
+     "x": 0,
+     "y": 12.6,
+     "text": "Steps in temperature",
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "rect",
+     "x": 26,
+     "y": 9.9,
+     "w": 13,
+     "h": 5.4,
+     "tone": "primary",
+     "label": "× 10",
+     "size": 16
+    },
+    {
+     "k": "text",
+     "x": 68,
+     "y": 12.6,
+     "text": "chip far too hot: new cooler",
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "text",
+     "x": 0,
+     "y": 20.2,
+     "text": "Loss in the cables",
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "rect",
+     "x": 26,
+     "y": 17.5,
+     "w": 26,
+     "h": 5.4,
+     "tone": "accent",
+     "label": "× 100",
+     "size": 16
+    },
+    {
+     "k": "text",
+     "x": 68,
+     "y": 20.2,
+     "text": "raise the voltage",
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "text",
+     "x": 0,
+     "y": 27.8,
+     "text": "Power of the fans",
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "rect",
+     "x": 26,
+     "y": 25.1,
+     "w": 39,
+     "h": 5.4,
+     "tone": "warn",
+     "label": "× 1,000",
+     "size": 16
+    },
+    {
+     "k": "text",
+     "x": 68,
+     "y": 27.8,
+     "text": "stop using air: water",
+     "bold": true,
+     "align": "left"
+    }
+   ],
+   "notes": "Someone asks for racks of 100 kilowatts for artificial intelligence, in a hall built for 10. Walk along the joule. The heat grows tenfold, so the cooling plant must too. Each step between chip and air grows tenfold, which no chip survives. The current grows tenfold, so the cables lose a hundred times as much. And the air would need ten times the flow, so a thousand times the fan power. That last one is impossible, and decides the design: bring water to the chip. With that the water leaves warmer too, so the cooling machine can rest more often.",
+   "takeaway": "Find the steepest power first: that is what forces the design"
+  }
+ ],
+ "leftOut": {
+  "04 Entropy & Information: equipartition and the Boltzmann distribution": "belongs in the physics deck; here only the outcome counts",
+  "05 Chip Power & Scaling: laws of Moore, Koomey and Amdahl": "trends and software; the heat limit already explains them"
+ }
+}
