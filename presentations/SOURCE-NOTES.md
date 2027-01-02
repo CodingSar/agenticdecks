@@ -63,3 +63,6 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/15` `03-populations-and-the-future/README.md` | A tenfold gap in child mortality between countries | Check against the numbers in `global-health-and-pandemics.md`, which suggest a wider gap | Leaves it out |
 | `decks` `Kubernetes` | IPVS mode is presented as the faster alternative to iptables | Probably dated: nftables is its successor | Leaves it out |
 | `decks` `Networking` | A BGP keepalive of 60 s with a hold time of 90 s | Unusual: keepalive is normally a third of the hold time | Uses only the 90 s |
+| `medicine/12` `02-pulmonology/README.md` | Vascular disease "perfuses alveoli that are empty (dead space)" | The wrong way round: dead space is air without blood | Show air reaching the alveolus and no blood |
+| `medicine/12` `electrolyte-and-acid-base-disorders.md` | About 60 mmol of potassium is in the plasma | That is the whole extracellular fluid; plasma alone holds roughly a quarter of it | Leave it out |
+| `medicine/12` `skin-cancer-and-skin-infections.md` | Roughly 60,000 skin-cancer deaths a year, most from melanoma | Looks like melanoma alone; other skin cancers add a similar number. Not looked up | Leave it out |
