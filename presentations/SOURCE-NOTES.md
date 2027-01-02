@@ -66,3 +66,6 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/12` `02-pulmonology/README.md` | Vascular disease "perfuses alveoli that are empty (dead space)" | The wrong way round: dead space is air without blood | Show air reaching the alveolus and no blood |
 | `medicine/12` `electrolyte-and-acid-base-disorders.md` | About 60 mmol of potassium is in the plasma | That is the whole extracellular fluid; plasma alone holds roughly a quarter of it | Leave it out |
 | `medicine/12` `skin-cancer-and-skin-infections.md` | Roughly 60,000 skin-cancer deaths a year, most from melanoma | Looks like melanoma alone; other skin cancers add a similar number. Not looked up | Leave it out |
+| `medicine/13` `trauma-and-haemorrhage-control.md` | Bone gives way before ligament in the young, ligament before bone in the old | Looks reversed for the old, whose thinned bone usually breaks first | Leave it out |
+| `medicine/13` `the-ear-hearing-and-balance.md` | The inner-ear window is twenty times smaller than the eardrum | The usual figures, 55 and about 3 square millimetres, give 18 | Leave it out |
+| `medicine/13` `triage-and-the-abcde-approach.md` | Brain damage within about four minutes of arrest | `resuscitation-and-cardiac-arrest.md` says four to six | Use four to six |
