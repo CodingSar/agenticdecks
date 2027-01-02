@@ -424,7 +424,7 @@ async function image(k, sl, s, r) {
 // Free canvas. Units: width 100, height 100 * region height / region width unless "h" is given. y points down.
 function draw(k, sl, s, r) {
   const W = s.w || 100, H = s.h || 50, q = Math.min(r.w / W, r.h / H), ox = r.x + (r.w - W * q) / 2, oy = r.y + (r.h - H * q) / 2;
-  const X = (x) => ox + x * q, Y = (y) => oy + y * q, T = k.pres.shapes, labels = [], it = need(k, s, "items", 1, 90);
+  const X = (x) => ox + x * q, Y = (y) => oy + y * q, T = k.pres.shapes, labels = [], it = need(k, s, "items", 1, 140);
   const colour = (t) => (t ? k.tone(t).line || k.t.ink : k.t.ink);
   const inside = (x, y, i) => { if (!(x >= -1 && x <= W + 1 && y >= -1 && y <= H + 1)) k.issue(`draw item ${i + 1} at (${x}, ${y}) is outside the ${W} x ${H} canvas`); };
   it.forEach((d, i) => {

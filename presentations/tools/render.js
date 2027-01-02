@@ -35,7 +35,7 @@ async function build(specPath, outPath) {
   const D = spec.deck ? loadDeck(spec.deck) : null, L = D || tx.loadLayer(spec.taxonomy, spec.layer), all = D ? [] : tx.listLayers(spec.taxonomy), tax = tx.TAXONOMIES[spec.taxonomy], t = THEMES[D ? D.theme : spec.taxonomy], nl = !!D && D.lang === "nl";
   const S = nl ? { over: "Overzicht", wrap: "Afronding" } : { over: D ? "Overview" : "Layer overview", wrap: "Wrap-up" };
   const pres = new PptxGenJS(); pres.layout = "LAYOUT_WIDE"; pres.title = D ? L.title : `${L.num} ${L.title}`; pres.author = "Agentic Decks"; pres.theme = { headFontFace: HEAD, bodyFontFace: BODY };
-  const k = new Kit(pres, t); k.nl = nl; layouts(pres, t, (D ? L.title : `${tax.name}  |  ${L.num} ${L.title}`).replace(/&/g, "&amp;"));
+  const k = new Kit(pres, t); k.nl = nl; layouts(pres, t, (D ? L.title : `${tax.name}  |  ${L.num} ${L.title}`));
   let count = 0, sec = null; const counts = {};
   const section = (title) => { sec = title; pres.addSection({ title }); };
   const add = (master) => { count++; return pres.addSlide({ masterName: master, sectionTitle: sec }); };

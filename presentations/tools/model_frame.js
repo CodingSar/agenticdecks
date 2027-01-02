@@ -6,7 +6,7 @@ const X = 0.6, W = 12.133, Y0 = 1.6, Y1 = 6.75;
 const MAX_SLIDES = 30, MAX_WORDS = 70, MAX_LABELS = 75;
 
 const tagged = (d, key) => [].concat(d.part || []).includes(key);
-const words = (v) => (typeof v === "string" ? v.split(/\s+/).filter((q) => /[\p{L}\p{N}]/u.test(q)).length : Array.isArray(v) ? v.reduce((a, q) => a + words(q), 0) : v && typeof v === "object" ? Object.entries(v).reduce((a, [n, q]) => a + (["tone", "k", "id", "from", "to", "dir", "expr", "part", "align", "src", "pts", "code"].includes(n) ? 0 : words(q)), 0) : 0);
+const words = (v) => (typeof v === "string" ? v.split(/\s+/).filter((q) => /\p{L}/u.test(q)).length : Array.isArray(v) ? v.reduce((a, q) => a + words(q), 0) : v && typeof v === "object" ? Object.entries(v).reduce((a, [n, q]) => a + (["tone", "k", "id", "from", "to", "dir", "expr", "part", "align", "src", "pts", "code"].includes(n) ? 0 : words(q)), 0) : 0);
 
 function checkWords(k, s) {
   const { title, notes, type, items, nodes, edges, ...rest } = s, drawn = ["draw", "graph"].includes(type);

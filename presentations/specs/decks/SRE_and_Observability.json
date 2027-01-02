@@ -1,0 +1,4242 @@
+{
+ "deck": "SRE_and_Observability",
+ "title": "Site Reliability Engineering and Observability",
+ "thesis": "A failure is an area, how many times how long: give it a budget, then cut its sides",
+ "model": {
+  "title": "One picture: harm is an area, paid from a budget",
+  "w": 100,
+  "h": 35,
+  "takeaway": "Ask of any practice: does it set the budget, or which side does it cut?",
+  "notes": "This is the whole of Site Reliability Engineering (SRE) in one drawing. A change, or more load than planned, starts a fault. The harm it does is the red area: how many requests fail, times how long that lasts. Two things decide its size. Its height depends on what stops the fault spreading. Its width is the time to notice it, to find it and to undo it. The area is paid from a fixed budget. What is left decides how much new change is welcome, and what was learned goes back to the cause. Observability has no separate goal: it shortens the width. The sizes are illustrative.",
+  "items": [
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 9.5,
+    "w": 15,
+    "h": 7,
+    "tone": "light",
+    "label": "Change",
+    "part": [
+     "budget",
+     "spread",
+     "repair"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 19.5,
+    "w": 15,
+    "h": 7,
+    "tone": "light",
+    "label": "Load",
+    "part": [
+     "spread",
+     "repair"
+    ]
+   },
+   {
+    "k": "line",
+    "x1": 15.6,
+    "y1": 13,
+    "x2": 21.5,
+    "y2": 16.5,
+    "arrow": true,
+    "width": 3,
+    "part": "spread"
+   },
+   {
+    "k": "line",
+    "x1": 15.6,
+    "y1": 23,
+    "x2": 21.5,
+    "y2": 20,
+    "arrow": true,
+    "width": 3,
+    "part": "spread"
+   },
+   {
+    "k": "line",
+    "x1": 25,
+    "y1": 12.3,
+    "x2": 25,
+    "y2": 25.8,
+    "arrow": true,
+    "width": 3,
+    "both": true,
+    "tone": "warn",
+    "part": "spread"
+   },
+   {
+    "k": "text",
+    "x": 24.5,
+    "y": 9.6,
+    "text": "how many",
+    "bold": true,
+    "tone": "warn",
+    "part": "spread"
+   },
+   {
+    "k": "rect",
+    "x": 30,
+    "y": 7,
+    "w": 36,
+    "h": 5,
+    "tone": "white",
+    "dash": true,
+    "size": 14,
+    "label": "without a stop",
+    "part": "spread"
+   },
+   {
+    "k": "rect",
+    "x": 30,
+    "y": 12,
+    "w": 36,
+    "h": 14,
+    "tone": "warn",
+    "size": 18,
+    "label": "Failed requests",
+    "part": [
+     "budget",
+     "spread",
+     "alarm",
+     "evidence",
+     "repair"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 30,
+    "y": 27,
+    "w": 11.5,
+    "h": 4.5,
+    "tone": "primary",
+    "label": "Notice",
+    "part": "alarm"
+   },
+   {
+    "k": "rect",
+    "x": 41.5,
+    "y": 27,
+    "w": 12,
+    "h": 4.5,
+    "tone": "dark",
+    "label": "Find",
+    "part": "evidence"
+   },
+   {
+    "k": "rect",
+    "x": 53.5,
+    "y": 27,
+    "w": 12.5,
+    "h": 4.5,
+    "tone": "alt",
+    "label": "Undo",
+    "part": "repair"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      59.75,
+      31.9
+     ],
+     [
+      59.75,
+      34.3
+     ],
+     [
+      7.5,
+      34.3
+     ],
+     [
+      7.5,
+      27.2
+     ]
+    ],
+    "tone": "alt",
+    "width": 3,
+    "arrow": true,
+    "part": "repair"
+   },
+   {
+    "k": "text",
+    "x": 19,
+    "y": 32.4,
+    "text": "learn: remove the cause",
+    "bold": true,
+    "tone": "alt",
+    "part": "repair"
+   },
+   {
+    "k": "text",
+    "x": 67.2,
+    "y": 29.3,
+    "text": "how long",
+    "bold": true,
+    "align": "left",
+    "tone": "warn",
+    "part": [
+     "alarm",
+     "evidence",
+     "repair"
+    ]
+   },
+   {
+    "k": "line",
+    "x1": 67,
+    "y1": 19,
+    "x2": 77,
+    "y2": 19,
+    "arrow": true,
+    "width": 4,
+    "tone": "warn",
+    "part": "budget"
+   },
+   {
+    "k": "text",
+    "x": 72,
+    "y": 16.6,
+    "text": "spends",
+    "bold": true,
+    "tone": "warn",
+    "part": "budget"
+   },
+   {
+    "k": "rect",
+    "x": 78,
+    "y": 8,
+    "w": 22,
+    "h": 6,
+    "tone": "warn",
+    "label": "Spent",
+    "part": "budget"
+   },
+   {
+    "k": "rect",
+    "x": 78,
+    "y": 14,
+    "w": 22,
+    "h": 17.5,
+    "tone": "accent",
+    "size": 18,
+    "label": "Budget left",
+    "part": "budget"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      89,
+      7.4
+     ],
+     [
+      89,
+      1
+     ],
+     [
+      7.5,
+      1
+     ],
+     [
+      7.5,
+      8.8
+     ]
+    ],
+    "tone": "accent",
+    "width": 4,
+    "arrow": true,
+    "part": "budget"
+   },
+   {
+    "k": "text",
+    "x": 48,
+    "y": 3.3,
+    "text": "something left: ship; nothing left: repair",
+    "bold": true,
+    "part": "budget"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "budget",
+   "title": "Budget",
+   "rule": "Set how much may fail, then spend it on change",
+   "question": "How reliable is reliable enough?",
+   "notes": "The first part is the yellow box on the right and the arrow that runs back from it. Perfect reliability is neither possible nor useful, so you choose how much failure users will accept. That amount is the budget, and it does two jobs. It says when the service is good enough, and it decides without a debate whether the next change may go out. Four questions follow: how large, counted where, shared with whom, and what happens when it is empty.",
+   "covers": [
+    "01 SRE Principles",
+    "02 SLIs, SLOs & SLAs",
+    "03 Error Budgets & Burn Rate"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Every extra nine leaves a tenth of the room",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4.0,
+       "w": 30.0,
+       "h": 30.0,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 15.0,
+       "y": 19,
+       "text": "432 minutes",
+       "bold": true,
+       "size": 20
+      },
+      {
+       "k": "text",
+       "x": 15.0,
+       "y": 36.5,
+       "text": "99%",
+       "bold": true,
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 24.51,
+       "w": 9.49,
+       "h": 9.49,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 39.74,
+       "y": 22.51,
+       "text": "43 minutes",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 39.74,
+       "y": 36.5,
+       "text": "99.9%",
+       "bold": true,
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 49,
+       "y": 31.0,
+       "w": 3.0,
+       "h": 3.0,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 50.5,
+       "y": 29.0,
+       "text": "4 min",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 50.5,
+       "y": 36.5,
+       "text": "99.99%",
+       "bold": true,
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 33.05,
+       "w": 0.95,
+       "h": 0.95,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 58.47,
+       "y": 31.05,
+       "text": "26 s",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 58.47,
+       "y": 36.5,
+       "text": "99.999%",
+       "bold": true,
+       "size": 14
+      }
+     ],
+     "notes": "The squares are drawn to scale: the minutes of full outage that each target allows in 30 days. At 99.9% that is 0.1% of 43,200 minutes, about 43. Every nine divides the room by ten and costs roughly ten times as much. Above some level users cannot see the gain, because their phone, Wi-Fi and provider fail more often. So 100% is the wrong target. The square also shows how you must work: 43 minutes leaves time for a person to wake up and act, four minutes does not. This target is the Service Level Objective (SLO). Keep it stricter than the contract with customers, the Service Level Agreement, so that there is time to react.",
+     "side": {
+      "title": "Where to stop",
+      "points": [
+       "Users stop noticing: their own **phone** fails more often",
+       "Each nine costs roughly **10 times** more",
+       "In 4 minutes **no person** can wake up and act"
+      ]
+     }
+    },
+    {
+     "type": "draw",
+     "title": "Count at the door, or lost requests go unseen",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 11,
+       "w": 13,
+       "h": 10,
+       "tone": "light",
+       "label": "Users"
+      },
+      {
+       "k": "line",
+       "x1": 13.6,
+       "y1": 16,
+       "x2": 31.4,
+       "y2": 16,
+       "arrow": true,
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 22.5,
+       "y": 13.6,
+       "text": "1,000 ask",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 32,
+       "y": 3,
+       "w": 7,
+       "h": 26,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 35.5,
+       "y": 1,
+       "text": "Door: load balancer",
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 35.5,
+       "y1": 29.4,
+       "x2": 35.5,
+       "y2": 32.4,
+       "arrow": true,
+       "width": 3,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 38,
+       "y": 31.6,
+       "text": "50 malformed: not counted",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "line",
+       "x1": 39.6,
+       "y1": 16,
+       "x2": 80.4,
+       "y2": 16,
+       "arrow": true,
+       "width": 4,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 13.6,
+       "text": "931 arrive",
+       "bold": true,
+       "tone": "alt"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         47,
+         16.6
+        ],
+        [
+         47,
+         21.5
+        ],
+        [
+         51,
+         21.5
+        ]
+       ],
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 52,
+       "y": 21.5,
+       "text": "19 lost on the way",
+       "bold": true,
+       "align": "left",
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 81,
+       "y": 10,
+       "w": 15,
+       "h": 12,
+       "tone": "alt",
+       "label": "Service"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 6,
+       "text": "Door says 98%",
+       "bold": true,
+       "size": 20,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 87,
+       "y": 6,
+       "text": "Service says 100%",
+       "bold": true,
+       "size": 20,
+       "tone": "alt"
+      }
+     ],
+     "notes": "The budget is only as honest as the count behind it. A Service Level Indicator (SLI) is good events divided by valid events. Here 50 of 1,000 requests are malformed; that is the client's fault, so they do not count. Of the 950 valid ones, 19 die in crashes and timeouts before the service sees them. The load balancer, the door, reports 931 of 950, or 98%. The service itself reports a perfect score. Measure what the user notices in a real journey, such as a checkout that works within 300 ms, and not processor load. For a platform team the user is the developer: does my deployment reach Running in time? The numbers are illustrative.",
+     "takeaway": "Good ÷ valid requests, measured as close to the user as you can"
+    },
+    {
+     "type": "chart",
+     "chart": "function",
+     "title": "A hundred good parts make a slow whole",
+     "x": {
+      "from": 0,
+      "to": 100,
+      "n": 100
+     },
+     "series": [
+      {
+       "name": "Pages with a slow call",
+       "expr": "100*(1-pow(0.99,x))",
+       "tone": "warn"
+      }
+     ],
+     "xTitle": "Calls behind one page",
+     "yTitle": "Pages that hit a slow call, %",
+     "xStep": 20,
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 25,
+     "side": {
+      "title": "Weak spots multiply",
+      "points": [
+       "Each call is fast **99%** of the time",
+       "With 100 calls, **63%** of pages wait for a slow one",
+       "Two links at 99.9% in a row give **99.8%**"
+      ]
+     },
+     "notes": "A page that needs 100 calls is fast only when all of them are. If each is fast 99% of the time, that happens in 0.99 to the power 100, about 37% of page loads. The other 63% meet at least one slow call. Availability works the same way: a service at 99.9% with one hard dependency at 99.9% reaches about 99.8%. So a promise cannot be better than the parts it always needs, unless there is a second copy, a cache or a fallback. That tells you what to ask for: each part needs a much smaller budget than the whole. The curve is calculated and assumes that calls fail independently."
+    },
+    {
+     "type": "draw",
+     "title": "The budget, not the loudest voice, decides what ships",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 40.0,
+       "y": 3,
+       "w": 21.0,
+       "h": 28,
+       "tone": "warn",
+       "see": 85,
+       "line": false
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         12.0,
+         4.0
+        ],
+        [
+         19.0,
+         4.0
+        ],
+        [
+         19.0,
+         11.2
+        ],
+        [
+         31.6,
+         11.2
+        ],
+        [
+         31.6,
+         23.2
+        ],
+        [
+         40.0,
+         23.2
+        ],
+        [
+         40.0,
+         28.0
+        ],
+        [
+         61.0,
+         28.0
+        ],
+        [
+         61.0,
+         23.2
+        ],
+        [
+         73.6,
+         23.2
+        ],
+        [
+         73.6,
+         11.2
+        ],
+        [
+         82.0,
+         11.2
+        ],
+        [
+         82.0,
+         4.0
+        ],
+        [
+         96.0,
+         4.0
+        ],
+        [
+         96.0,
+         28
+        ],
+        [
+         12.0,
+         28
+        ]
+       ],
+       "closed": true,
+       "tone": "accent",
+       "width": 0.5
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 28,
+       "x2": 98,
+       "y2": 28,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 31,
+       "x2": 12,
+       "y2": 2,
+       "arrow": false,
+       "width": 2
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         12.0,
+         4.0
+        ],
+        [
+         19.0,
+         4.0
+        ],
+        [
+         19.0,
+         11.2
+        ],
+        [
+         31.6,
+         11.2
+        ],
+        [
+         31.6,
+         23.2
+        ],
+        [
+         40.0,
+         23.2
+        ],
+        [
+         40.0,
+         30.4
+        ],
+        [
+         61.0,
+         30.4
+        ],
+        [
+         61.0,
+         23.2
+        ],
+        [
+         73.6,
+         23.2
+        ],
+        [
+         73.6,
+         11.2
+        ],
+        [
+         82.0,
+         11.2
+        ],
+        [
+         82.0,
+         4.0
+        ],
+        [
+         96.0,
+         4.0
+        ]
+       ],
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 4,
+       "text": "100%",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 28,
+       "text": "0%",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 5,
+       "y": 16,
+       "text": "budget left",
+       "bold": true,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 23.2,
+       "y": 16,
+       "text": "ship freely",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 50.5,
+       "y": 9,
+       "text": "only repairs, security and rollbacks",
+       "bold": true,
+       "w": 19,
+       "size": 16,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 84.8,
+       "y": 16,
+       "text": "ship freely",
+       "bold": true,
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 35.8,
+       "y1": 7,
+       "x2": 32.1,
+       "y2": 12,
+       "arrow": true,
+       "width": 2,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 35.8,
+       "y": 5.3,
+       "text": "bad release",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 67.3,
+       "y": 19.5,
+       "text": "old harm leaves the window",
+       "bold": false,
+       "w": 11.5
+      },
+      {
+       "k": "text",
+       "x": 12.0,
+       "y": 33.2,
+       "text": "day 0",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 40.0,
+       "y": 33.2,
+       "text": "day 20",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 61.0,
+       "y": 33.2,
+       "text": "day 35",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 96.0,
+       "y": 33.2,
+       "text": "day 60",
+       "bold": true,
+       "size": 13
+      }
+     ],
+     "notes": "Developers are rewarded for speed and operators for calm, so without a number they argue. The budget is 100% minus the target, and both sides spend from it. Each step down is an incident. At day 20 the budget is gone and the agreed policy applies: no features, only repairs, security fixes and rollbacks. The window is the last 30 days, so harm drops out after 30 days and room returns. The policy must be signed by leadership beforehand, because in the moment the pressure to ship wins. A budget that is never used is also a message: you move too slowly, or users now rely on more than you promised. The incidents are illustrative.",
+     "takeaway": "Budget left over every month means you are moving too carefully"
+    }
+   ]
+  },
+  {
+   "key": "spread",
+   "title": "Spread",
+   "rule": "A fault grows until something is built to stop it",
+   "question": "What decides how many users a fault reaches?",
+   "notes": "The second part is the height of the red area. Faults start with a change or with load, and they do not stay small by themselves. A release reaches everyone, retries multiply and overload jumps to the next server. Something must be built that stops them: a stage, a limit, a refusal. The next three slides show one stop for change and two for load. The same thought explains limits per team on a shared platform.",
+   "covers": [
+    "11 Capacity, Load & Release"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The same bug costs a hundredth if it meets 1% first",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 28,
+       "x2": 46,
+       "y2": 28,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 28,
+       "x2": 10,
+       "y2": 3,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "rect",
+       "x": 10.2,
+       "y": 4,
+       "w": 12,
+       "h": 24,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 10,
+       "text": "all at once",
+       "bold": true,
+       "align": "left",
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 14.5,
+       "text": "10 minutes × 100%",
+       "bold": false,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 18.5,
+       "text": "23% of the budget",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 9,
+       "y": 4,
+       "text": "100%",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 9,
+       "y": 28,
+       "text": "0%",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 4.6,
+       "y": 16,
+       "text": "users reached",
+       "bold": false,
+       "w": 8,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 27,
+       "y": 30.5,
+       "text": "time",
+       "bold": false,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 28,
+       "x2": 99.5,
+       "y2": 28,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 28,
+       "x2": 58,
+       "y2": 3,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 25.6,
+       "w": 10,
+       "h": 2.4,
+       "tone": "alt",
+       "dash": true,
+       "see": 85
+      },
+      {
+       "k": "rect",
+       "x": 78,
+       "y": 16.0,
+       "w": 10,
+       "h": 12.0,
+       "tone": "alt",
+       "dash": true,
+       "see": 85
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 4,
+       "w": 10,
+       "h": 24,
+       "tone": "alt",
+       "dash": true,
+       "see": 85
+      },
+      {
+       "k": "rect",
+       "x": 58.2,
+       "y": 27.6,
+       "w": 9.8,
+       "h": 0.4,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 57,
+       "y": 4,
+       "text": "100%",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 24,
+       "text": "10%",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 14.3,
+       "text": "50%",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 93,
+       "y": 6,
+       "text": "100%",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 63,
+       "y": 25.6,
+       "text": "1%",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 8,
+       "text": "in stages",
+       "bold": true,
+       "align": "left",
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 12.5,
+       "text": "10 minutes × 1%",
+       "bold": false,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 16.5,
+       "text": "0.2% of the budget",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 30.5,
+       "text": "time",
+       "bold": false,
+       "italic": true
+      }
+     ],
+     "notes": "A release that breaks every request and is rolled back after ten minutes costs ten minutes of full outage, 23% of the 43 minutes that 99.9% allows. If it first meets 1% of the traffic, it costs a hundredth of that. So widen only as evidence grows, and wait at each stage so that slow faults such as leaks can show. A small first group, a canary, is noisy: at 0.1% errors you expect one error in 1,000 requests, so a few hundred prove nothing. Compare it with an equal group on the old version. You also need a way back, so a database change must still work with the previous version. A long freeze only collects changes into one risky batch.",
+     "takeaway": "The catch: at 99.9%, a few hundred requests prove nothing yet"
+    },
+    {
+     "type": "draw",
+     "title": "Three layers that try three times cause a flood",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 27.0,
+       "y": 2,
+       "w": 2,
+       "h": 5,
+       "tone": "primary",
+       "line": true
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 4.5,
+       "text": "User asks",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 30.2,
+       "y": 4.5,
+       "text": "1",
+       "bold": true,
+       "align": "left",
+       "size": 20,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 27.0,
+       "y": 10,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 29.4,
+       "y": 10,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 31.8,
+       "y": 10,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 12.5,
+       "text": "Edge tries 3 times",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 35.0,
+       "y": 12.5,
+       "text": "3",
+       "bold": true,
+       "align": "left",
+       "size": 20,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 27.0,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 29.4,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 31.8,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 34.2,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 36.6,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 39.0,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 41.4,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 43.8,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 46.2,
+       "y": 18,
+       "w": 2,
+       "h": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 20.5,
+       "text": "Service tries 3 times",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 49.4,
+       "y": 20.5,
+       "text": "9",
+       "bold": true,
+       "align": "left",
+       "size": 20,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 27.0,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 29.4,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 31.8,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 34.2,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 36.6,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 39.0,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 41.4,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 43.8,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 46.2,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 48.6,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 51.0,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 53.4,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 55.8,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 58.2,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 60.6,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 63.0,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 65.4,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 67.8,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 70.2,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 72.6,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 75.0,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 77.4,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 79.8,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 82.2,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 84.6,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 87.0,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "rect",
+       "x": 89.4,
+       "y": 26,
+       "w": 2,
+       "h": 5,
+       "tone": "warn",
+       "line": true
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 28.5,
+       "text": "Storage layer tries 3 times",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 92.6,
+       "y": 28.5,
+       "text": "27",
+       "bold": true,
+       "align": "left",
+       "size": 20,
+       "tone": "warn"
+      }
+     ],
+     "notes": "Every block is one request. A user asks once. The edge tries three times, the service behind it tries three times for each of those, and the storage layer does the same. A database that was already struggling now receives 27 requests instead of one. Sensible measures together became an attack. So only one layer should try again, near the edge, with growing and random delays; with fixed delays all clients come back at the same moment. The layers below fail fast. They also pass on how much time is left, so that nobody works on a request the user has already given up.",
+     "takeaway": "Try again at one layer only, after a random delay; below it, fail fast"
+    },
+    {
+     "type": "draw",
+     "title": "Remove a struggling server and the rest fall",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 12.0,
+       "y": 23.5,
+       "w": 4,
+       "h": 6.5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 16.7,
+       "y": 23.5,
+       "w": 4,
+       "h": 6.5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 21.4,
+       "y": 23.5,
+       "w": 4,
+       "h": 6.5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 26.1,
+       "y": 23.5,
+       "w": 4,
+       "h": 6.5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 21,
+       "y": 32.6,
+       "text": "4 servers: 80%",
+       "bold": true,
+       "size": 15,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 35.0,
+       "y": 21.33,
+       "w": 4,
+       "h": 8.67,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 39.7,
+       "y": 21.33,
+       "w": 4,
+       "h": 8.67,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 44.4,
+       "y": 21.33,
+       "w": 4,
+       "h": 8.67,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 49.1,
+       "y": 24,
+       "w": 4,
+       "h": 6,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 44,
+       "y": 32.6,
+       "text": "3 left: 107%",
+       "bold": true,
+       "size": 15,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 58.0,
+       "y": 17.0,
+       "w": 4,
+       "h": 13.0,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 62.7,
+       "y": 17.0,
+       "w": 4,
+       "h": 13.0,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 67.4,
+       "y": 24,
+       "w": 4,
+       "h": 6,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 72.1,
+       "y": 24,
+       "w": 4,
+       "h": 6,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 32.6,
+       "text": "2 left: 160%",
+       "bold": true,
+       "size": 15,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 81.0,
+       "y": 4.0,
+       "w": 4,
+       "h": 26.0,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 85.7,
+       "y": 24,
+       "w": 4,
+       "h": 6,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 90.4,
+       "y": 24,
+       "w": 4,
+       "h": 6,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 95.1,
+       "y": 24,
+       "w": 4,
+       "h": 6,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 90,
+       "y": 32.6,
+       "text": "1 left: 320%",
+       "bold": true,
+       "size": 15,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 21.88,
+       "x2": 100,
+       "y2": 21.88,
+       "arrow": false,
+       "width": 2,
+       "dash": true,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 9.3,
+       "y": 21.88,
+       "text": "full",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 30,
+       "x2": 100,
+       "y2": 30,
+       "arrow": false,
+       "width": 2,
+       "tone": "dark"
+      }
+     ],
+     "notes": "Four servers each run at 80% of what they can handle. One slows down, fails its health check and is taken away. The same traffic now falls on three, which run at 107%. They fail the check too, and the step repeats faster each time: 160%, then 320%. The safety check became the cause. New servers do not help at once, because they start with empty caches and drown. Cut the load first: refuse the least important requests, or give everyone a cheaper answer. It also explains planning. Keep two spare units, since one may be down for maintenance when another fails, and test until the system breaks, because you need to know where full is.",
+     "takeaway": "Refuse some requests early, and the others still get an answer"
+    }
+   ]
+  },
+  {
+   "key": "alarm",
+   "title": "Alarm",
+   "rule": "Wake a person for harm to users, not for causes",
+   "question": "When should a machine wake a person?",
+   "notes": "The third part is the first piece of the width: the time until somebody knows. Alarms on every possible cause seem safer but make people deaf, and they still miss the cause nobody listed. The harm itself is the better signal, and the budget says how urgent it is. So the alarm uses the same ratio as the budget: errors compared with what is allowed.",
+   "covers": [
+    "03 Error Budgets & Burn Rate",
+    "04 Monitoring & Alerting Philosophy",
+    "05 Metrics & Prometheus Model",
+    "12 Observability for Kubernetes & Platforms"
+   ],
+   "slides": [
+    {
+     "type": "chart",
+     "chart": "function",
+     "title": "Burn rate tells you how long you have",
+     "x": {
+      "from": 0,
+      "to": 30,
+      "n": 720
+     },
+     "series": [
+      {
+       "name": "14.4: page now",
+       "expr": "100-100*14.4*x/30",
+       "tone": "warn"
+      },
+      {
+       "name": "6: page",
+       "expr": "100-100*6*x/30",
+       "tone": "accent"
+      },
+      {
+       "name": "1: ticket",
+       "expr": "100-100*x/30",
+       "tone": "primary"
+      }
+     ],
+     "xTitle": "Days at this burn rate",
+     "yTitle": "Budget left, %",
+     "xStep": 5,
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 25,
+     "side": {
+      "title": "Errors ÷ allowed errors",
+      "points": [
+       "At 14.4 a month’s budget lasts **2 days**",
+       "At 1 it lasts exactly the **month**",
+       "A steady 0.5% error rate never trips a 1% alarm, yet empties it in **6 days**"
+      ]
+     },
+     "notes": "Burn rate is the height of the red area, counted in units of what you may afford. At a target of 99.9%, 1% errors is a burn rate of 10. Divide 30 days by it and you know how long the budget lasts. That sets the response: 14.4 uses 2% of the budget in an hour and wakes someone, 6 uses 5% in six hours and also pages, and 1 uses 10% in three days and becomes a ticket. Good alarms check two windows. The long one proves that the harm is large, and a short one, a twelfth as long, proves that it still goes on. With little traffic one error looks like a disaster, so use longer windows."
+    },
+    {
+     "type": "matrix",
+     "title": "Page only when users hurt and someone must think",
+     "x": {
+      "low": "no",
+      "label": "Are users being hurt now?",
+      "high": "yes"
+     },
+     "y": {
+      "low": "no",
+      "label": "Judgement needed?",
+      "high": "yes"
+     },
+     "quadrants": [
+      {
+       "title": "Ticket",
+       "text": "Disk 90% full: fix it this week",
+       "tone": "light"
+      },
+      {
+       "title": "Page",
+       "text": "Budget burns at 14 times the normal rate",
+       "tone": "warn"
+      },
+      {
+       "title": "Dashboard",
+       "text": "Processor busy: look when you investigate",
+       "tone": "muted"
+      },
+      {
+       "title": "Automate",
+       "text": "Same restart every time: let code do it",
+       "tone": "alt"
+      }
+     ],
+     "notes": "There are countless causes and they change with every release, but only a few things a user can feel. An alarm on the symptom therefore catches causes nobody thought of, and gives one page instead of a flood. A cause without a symptom can wait. If the response is always the same, a script should do it. Every other page teaches people to ignore the pager, and then a real incident is missed. To prune, ask three questions of each alarm: did anyone act on it, could it have waited, and would another alarm have caught it? One cause deserves a look ahead: saturation, how full a resource is, because it warns before users feel anything. That is a ticket in time."
+    },
+    {
+     "type": "draw",
+     "title": "A dead service reports no errors",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 12.5,
+       "y": 8.5,
+       "text": "Error rate",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 3,
+       "x2": 98,
+       "y2": 3,
+       "arrow": false,
+       "width": 2,
+       "dash": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 97,
+       "y": 1,
+       "text": "alarm line",
+       "bold": true,
+       "align": "right",
+       "tone": "warn",
+       "size": 13
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         14.0,
+         8.5
+        ],
+        [
+         14.75,
+         9.88
+        ],
+        [
+         15.5,
+         8.68
+        ],
+        [
+         16.25,
+         9.39
+        ],
+        [
+         17.0,
+         8.24
+        ],
+        [
+         17.75,
+         6.82
+        ],
+        [
+         18.5,
+         8.48
+        ],
+        [
+         19.25,
+         8.21
+        ],
+        [
+         20.0,
+         8.95
+        ],
+        [
+         20.75,
+         10.24
+        ],
+        [
+         21.5,
+         8.24
+        ],
+        [
+         22.25,
+         8.18
+        ],
+        [
+         23.0,
+         8.02
+        ],
+        [
+         23.75,
+         6.94
+        ],
+        [
+         24.5,
+         9.1
+        ],
+        [
+         25.25,
+         9.35
+        ],
+        [
+         26.0,
+         8.84
+        ],
+        [
+         26.75,
+         9.69
+        ],
+        [
+         27.5,
+         7.6
+        ],
+        [
+         28.25,
+         7.29
+        ],
+        [
+         29.0,
+         8.47
+        ],
+        [
+         29.75,
+         7.81
+        ],
+        [
+         30.5,
+         9.58
+        ],
+        [
+         31.25,
+         9.85
+        ],
+        [
+         32.0,
+         8.1
+        ],
+        [
+         32.75,
+         8.66
+        ],
+        [
+         33.5,
+         7.43
+        ],
+        [
+         34.25,
+         7.23
+        ],
+        [
+         35.0,
+         9.37
+        ],
+        [
+         35.75,
+         8.79
+        ],
+        [
+         36.5,
+         9.36
+        ],
+        [
+         37.25,
+         9.52
+        ],
+        [
+         38.0,
+         7.22
+        ],
+        [
+         38.75,
+         7.9
+        ],
+        [
+         39.5,
+         8.04
+        ],
+        [
+         40.25,
+         7.84
+        ],
+        [
+         41.0,
+         10.05
+        ],
+        [
+         41.75,
+         9.23
+        ],
+        [
+         42.5,
+         8.42
+        ],
+        [
+         43.25,
+         8.77
+        ],
+        [
+         44.0,
+         6.88
+        ],
+        [
+         44.75,
+         7.83
+        ],
+        [
+         45.5,
+         9.17
+        ],
+        [
+         46.25,
+         8.54
+        ],
+        [
+         47.0,
+         9.94
+        ],
+        [
+         47.75,
+         8.97
+        ],
+        [
+         48.5,
+         7.29
+        ],
+        [
+         49.25,
+         8.27
+        ],
+        [
+         50.0,
+         7.45
+        ],
+        [
+         50.75,
+         8.31
+        ],
+        [
+         51.5,
+         10.11
+        ],
+        [
+         52.25,
+         8.74
+        ],
+        [
+         53.0,
+         8.99
+        ]
+       ],
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 13,
+       "x2": 98,
+       "y2": 13,
+       "arrow": false,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 12.5,
+       "y": 25,
+       "text": "Heartbeat",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 30,
+       "x2": 98,
+       "y2": 30,
+       "arrow": false,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 14.5,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 19.0,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 23.5,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.5,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 37.0,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 41.5,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 46.0,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 50.5,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 55.0,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 59.5,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 64.0,
+       "y": 22,
+       "w": 1.2,
+       "h": 8,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 53.6,
+       "y1": 1,
+       "x2": 53.6,
+       "y2": 33,
+       "arrow": false,
+       "width": 3,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 53.6,
+       "y": 34.2,
+       "text": "service dies",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 71,
+       "y": 8.5,
+       "text": "no data, so no alarm",
+       "bold": true,
+       "align": "left",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 71,
+       "y": 26,
+       "text": "beat missed: page",
+       "bold": true,
+       "align": "left",
+       "size": 16,
+       "tone": "primary"
+      }
+     ],
+     "notes": "An alarm on a threshold compares a number with a line. When the service vanishes, so do its numbers, and a comparison with nothing is never true. The alarm stays silent at the worst moment. Turn the logic round: expect a sign of life and page when it is missing. In the metrics system Prometheus that is a rule on absent data, or on the built-in check that a target answers. Probe from outside as well, because internal numbers cannot see a broken certificate, name server or load balancer. Apply the same idea to the alarm system itself: one test alarm always fires, and a separate service pages you when it stops. The line is illustrative.",
+     "takeaway": "Alarm on missing signals too, and test from outside as a user would"
+    }
+   ]
+  },
+  {
+   "key": "evidence",
+   "title": "Evidence",
+   "rule": "You can only ask about detail you chose to keep",
+   "question": "Why is this happening, and where?",
+   "notes": "The fourth part is the middle piece of the width: finding the fault. Monitoring watches for failures you expected. Observability means that you can ask new questions without shipping new code. Both depend on what was stored before the failure. Keeping everything is too expensive, so each slide is a choice about what may be lost: the row, the path of one request, the link between records, or the normal cases.",
+   "covers": [
+    "05 Metrics & Prometheus Model",
+    "06 Logs & Structured Events",
+    "07 Distributed Tracing",
+    "08 OpenTelemetry",
+    "12 Observability for Kubernetes & Platforms"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "A count forgets what the rows still know",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 5.5,
+       "y": 2,
+       "text": "user",
+       "bold": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 16.5,
+       "y": 2,
+       "text": "region",
+       "bold": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 28.0,
+       "y": 2,
+       "text": "version",
+       "bold": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 40.5,
+       "y": 2,
+       "text": "result",
+       "bold": true,
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "17"
+      },
+      {
+       "k": "rect",
+       "x": 11,
+       "y": 4,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "EU"
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 4,
+       "w": 12,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "7"
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 4,
+       "w": 13,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "ok"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 9,
+       "w": 11,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "42"
+      },
+      {
+       "k": "rect",
+       "x": 11,
+       "y": 9,
+       "w": 11,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "EU"
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 9,
+       "w": 12,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "8"
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 9,
+       "w": 13,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "failed"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 14,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "8"
+      },
+      {
+       "k": "rect",
+       "x": 11,
+       "y": 14,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "US"
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 14,
+       "w": 12,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "8"
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 14,
+       "w": 13,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "ok"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 19,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "91"
+      },
+      {
+       "k": "rect",
+       "x": 11,
+       "y": 19,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "EU"
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 19,
+       "w": 12,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "7"
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 19,
+       "w": 13,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "ok"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 24,
+       "w": 11,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "23"
+      },
+      {
+       "k": "rect",
+       "x": 11,
+       "y": 24,
+       "w": 11,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "EU"
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 24,
+       "w": 12,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "8"
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 24,
+       "w": 13,
+       "h": 5,
+       "tone": "warn",
+       "line": false,
+       "size": 15,
+       "label": "failed"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 29,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "65"
+      },
+      {
+       "k": "rect",
+       "x": 11,
+       "y": 29,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "US"
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 29,
+       "w": 12,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "7"
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 29,
+       "w": 13,
+       "h": 5,
+       "tone": "light",
+       "line": false,
+       "size": 15,
+       "label": "ok"
+      },
+      {
+       "k": "line",
+       "x1": 48,
+       "y1": 11,
+       "x2": 59,
+       "y2": 7.5,
+       "arrow": true,
+       "width": 3,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 48,
+       "y1": 24,
+       "x2": 59,
+       "y2": 26.5,
+       "arrow": true,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 2,
+       "w": 18,
+       "h": 11,
+       "tone": "primary",
+       "size": 18,
+       "label": "2 of 6 failed"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 5.2,
+       "text": "Metric: add up first",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 9.8,
+       "text": "Cheap. Who failed? Gone.",
+       "bold": false,
+       "align": "left",
+       "w": 20
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 21,
+       "w": 18,
+       "h": 11,
+       "tone": "dark",
+       "size": 18,
+       "label": "EU and version 8"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 24.2,
+       "text": "Event: keep the row",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 28.8,
+       "text": "Costly. Ask anything later.",
+       "bold": false,
+       "align": "left",
+       "w": 20
+      }
+     ],
+     "notes": "Six requests, two failures. A metric adds up before it stores, so it costs the same for six requests or six million, and that makes it right for trends and alarms. But the reason is lost: here only requests from the EU on version 8 fail. You could add labels, but each label multiplies the number of stored series. Values of 10, 50 and 100 already give 50,000, and a user label can exhaust the store for every team, which is why platforms set limits per tenant. One wide event per request keeps the detail, and you pay per request instead. The same loss explains why you cannot average percentiles: add up the buckets first, then read the percentile.",
+     "takeaway": "Metrics for trends and alarms, rows for questions you did not foresee"
+    },
+    {
+     "type": "draw",
+     "title": "Only the longest chain sets the wait",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 26.0,
+       "y": 1,
+       "w": 72.0,
+       "h": 3.6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 24.5,
+       "y": 2.8,
+       "text": "Checkout",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "rect",
+       "x": 26.0,
+       "y": 6,
+       "w": 7.2,
+       "h": 3.6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 24.5,
+       "y": 7.8,
+       "text": "Sign-in",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "rect",
+       "x": 33.2,
+       "y": 11,
+       "w": 22.5,
+       "h": 3.6,
+       "tone": "muted",
+       "line": true
+      },
+      {
+       "k": "text",
+       "x": 24.5,
+       "y": 12.8,
+       "text": "Recommendations",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "rect",
+       "x": 33.2,
+       "y": 16,
+       "w": 48.6,
+       "h": 3.6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 24.5,
+       "y": 17.8,
+       "text": "Payment, caller’s side",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "rect",
+       "x": 48.5,
+       "y": 21,
+       "w": 31.5,
+       "h": 3.6,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 24.5,
+       "y": 22.8,
+       "text": "Payment, server’s side",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "rect",
+       "x": 81.8,
+       "y": 26,
+       "w": 16.2,
+       "h": 3.6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 24.5,
+       "y": 27.8,
+       "text": "Save order",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "rect",
+       "x": 33.2,
+       "y": 21,
+       "w": 15.3,
+       "h": 3.6,
+       "tone": "warn",
+       "line": false,
+       "size": 13,
+       "label": "170 ms lost"
+      },
+      {
+       "k": "line",
+       "x1": 26,
+       "y1": 31.5,
+       "x2": 99,
+       "y2": 31.5,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 26.0,
+       "y": 33.4,
+       "text": "0",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 44.0,
+       "y": 33.4,
+       "text": "200",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 62.0,
+       "y": 33.4,
+       "text": "400",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 80.0,
+       "y": 33.4,
+       "text": "600",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 98.0,
+       "y": 33.4,
+       "text": "800 ms",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 62.0,
+       "y": 2.8,
+       "text": "800 ms",
+       "bold": true,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 56.6,
+       "y": 12.8,
+       "text": "runs alongside: no effect",
+       "bold": false,
+       "align": "left"
+      }
+     ],
+     "notes": "A trace follows one request through every service. Each bar is a span, an operation with a start, an end and a parent. The dark bars are the critical path: together 80 + 540 + 180 = 800 ms. Recommendations run alongside, so making them twice as fast changes nothing for the user. Payment is recorded on both sides. The caller waited 540 ms, while the server worked for 350, and 170 ms passed before it even started: network, proxy or a queue. No average over many requests can show this. If a span is long because of work inside one process, a profile goes one step deeper and names the lines of code. The timings are illustrative.",
+     "takeaway": "Halve the recommendations and the user waits just as long"
+    },
+    {
+     "type": "draw",
+     "title": "One hop that drops the key cuts the trace in two",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 9,
+       "w": 14,
+       "h": 9,
+       "tone": "light",
+       "size": 16,
+       "label": "Edge"
+      },
+      {
+       "k": "line",
+       "x1": 16.5,
+       "y1": 13.5,
+       "x2": 21.5,
+       "y2": 13.5,
+       "arrow": true,
+       "width": 4,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 19,
+       "y": 6.5,
+       "text": "a1",
+       "bold": true,
+       "size": 18,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 9,
+       "w": 14,
+       "h": 9,
+       "tone": "light",
+       "size": 16,
+       "label": "Cart"
+      },
+      {
+       "k": "line",
+       "x1": 36.5,
+       "y1": 13.5,
+       "x2": 41.5,
+       "y2": 13.5,
+       "arrow": true,
+       "width": 4,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 39,
+       "y": 6.5,
+       "text": "a1",
+       "bold": true,
+       "size": 18,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 42,
+       "y": 9,
+       "w": 14,
+       "h": 9,
+       "tone": "warn",
+       "size": 16,
+       "label": "Old proxy"
+      },
+      {
+       "k": "line",
+       "x1": 56.5,
+       "y1": 13.5,
+       "x2": 61.5,
+       "y2": 13.5,
+       "arrow": true,
+       "width": 4,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 59,
+       "y": 6.5,
+       "text": "none",
+       "bold": true,
+       "size": 18,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 62,
+       "y": 9,
+       "w": 14,
+       "h": 9,
+       "tone": "light",
+       "size": 16,
+       "label": "Payment"
+      },
+      {
+       "k": "line",
+       "x1": 76.5,
+       "y1": 13.5,
+       "x2": 81.5,
+       "y2": 13.5,
+       "arrow": true,
+       "width": 4,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 6.5,
+       "text": "f7",
+       "bold": true,
+       "size": 18,
+       "tone": null
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 9,
+       "w": 14,
+       "h": 9,
+       "tone": "light",
+       "size": 16,
+       "label": "Bank link"
+      },
+      {
+       "k": "text",
+       "x": 2,
+       "y": 2.5,
+       "text": "key passed on with the request",
+       "bold": false,
+       "align": "left",
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 23,
+       "w": 54,
+       "h": 6,
+       "tone": "dark",
+       "label": "Trace a1: stops here"
+      },
+      {
+       "k": "rect",
+       "x": 62,
+       "y": 23,
+       "w": 34,
+       "h": 6,
+       "tone": "accent",
+       "label": "Trace f7: seems to start here"
+      },
+      {
+       "k": "text",
+       "x": 2,
+       "y": 32,
+       "text": "what you see afterwards",
+       "bold": false,
+       "align": "left",
+       "italic": true
+      }
+     ],
+     "notes": "Separate records become one story only if they share a key. The first service makes a trace ID and every hop must pass it on in a header. Here an old proxy does not, so payment starts a new trace and the link is lost exactly where you need it. So every vendor and queue must read the same header. OpenTelemetry, the common standard, extends the idea. It puts the same ID in traces and logs, links a slow bucket in a metric to an example trace, and names the service in the same way everywhere. Libraries use only its interface, and a shared Collector adds context, removes personal data and sends it on, for all teams.",
+     "takeaway": "The key must be one standard, carried by every hop, queue and log line"
+    },
+    {
+     "type": "draw",
+     "title": "Choose what to keep after you know how it ended",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "circle",
+       "cx": 2.0,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 6.3,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 10.6,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 14.9,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 19.2,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 23.5,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 27.8,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 32.1,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 36.4,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 40.7,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 2.0,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 6.3,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 10.6,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 14.9,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "warn",
+       "see": 75
+      },
+      {
+       "k": "circle",
+       "cx": 19.2,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 23.5,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 27.8,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 32.1,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 36.4,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 40.7,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 2.0,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 6.3,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 10.6,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 14.9,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 19.2,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 23.5,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 27.8,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 32.1,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "warn",
+       "see": 75
+      },
+      {
+       "k": "circle",
+       "cx": 36.4,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 40.7,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 2.0,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 6.3,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 10.6,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 14.9,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 19.2,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 23.5,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 27.8,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 32.1,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 36.4,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 40.7,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 57.0,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 61.3,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 65.6,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 69.9,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 74.2,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 78.5,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 82.8,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 87.1,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 91.4,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 95.7,
+       "cy": 9,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 57.0,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 61.3,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 65.6,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 69.9,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 74.2,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 78.5,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 82.8,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 87.1,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 91.4,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 95.7,
+       "cy": 14,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 57.0,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 61.3,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 65.6,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 69.9,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 74.2,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 78.5,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 82.8,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 87.1,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 91.4,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 95.7,
+       "cy": 19,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 57.0,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 61.3,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 65.6,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 69.9,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 74.2,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 78.5,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 82.8,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 87.1,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 91.4,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "circle",
+       "cx": 95.7,
+       "cy": 24,
+       "r": 1.55,
+       "tone": "ghost"
+      },
+      {
+       "k": "text",
+       "x": 21.3,
+       "y": 3.5,
+       "text": "Chosen at the start",
+       "bold": true,
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 76.3,
+       "y": 3.5,
+       "text": "Chosen at the end",
+       "bold": true,
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 21.3,
+       "y": 29.5,
+       "text": "both failures lost",
+       "bold": true,
+       "size": 16,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 76.3,
+       "y": 29.5,
+       "text": "both failures kept",
+       "bold": true,
+       "size": 16,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 21.3,
+       "y": 33,
+       "text": "cheap, but blind",
+       "bold": false
+      },
+      {
+       "k": "text",
+       "x": 76.3,
+       "y": 33,
+       "text": "must wait and hold every trace",
+       "bold": false
+      }
+     ],
+     "notes": "Keeping everything is too expensive, so you keep a part: here four of 40 requests, two of which failed. A choice at the start knows nothing of the outcome. With a 10% sample, the chance of keeping both failures is about 1 in 100. A choice at the end keeps every failure and slow request plus a few normal ones. The price is memory: all spans of one trace must wait together in the same collector, so route them by trace ID. Logs follow the same logic. But a sample chosen this way is biased. Count before you sample, or store with each record how many it stands for; otherwise your service looks far worse than it is.",
+     "takeaway": "A chosen sample shows why, not how often: count before you sample"
+    }
+   ]
+  },
+  {
+   "key": "repair",
+   "title": "Repair",
+   "rule": "Stop the harm first, then fix what let it happen",
+   "question": "What do you do now, and what afterwards?",
+   "notes": "The last part is the green end of the width and the arrow that returns to the cause. It has two speeds. During the incident only the area counts, so you undo before you understand. Afterwards you have time, and then the question changes from what broke to what made it possible. The same holds for daily manual work: each time you repeat it without removing it, you pay again.",
+   "covers": [
+    "01 SRE Principles",
+    "09 Incident Response",
+    "10 Postmortems & Learning"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Undo first and the same fault costs a quarter",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 24,
+       "x2": 49,
+       "y2": 24,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 24,
+       "x2": 8,
+       "y2": 3,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 24,
+       "x2": 99,
+       "y2": 24,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 24,
+       "x2": 58,
+       "y2": 3,
+       "arrow": true,
+       "width": 2
+      },
+      {
+       "k": "rect",
+       "x": 8.2,
+       "y": 10,
+       "w": 38.0,
+       "h": 14,
+       "tone": "warn",
+       "size": 18,
+       "line": false,
+       "label": "116% of the budget"
+      },
+      {
+       "k": "rect",
+       "x": 58.2,
+       "y": 10,
+       "w": 9.5,
+       "h": 14,
+       "tone": "warn",
+       "size": 18,
+       "line": false,
+       "label": "29%"
+      },
+      {
+       "k": "text",
+       "x": 8,
+       "y": 1,
+       "text": "find the cause first",
+       "bold": true,
+       "align": "left",
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 58,
+       "y": 1,
+       "text": "undo first",
+       "bold": true,
+       "align": "left",
+       "size": 18
+      },
+      {
+       "k": "text",
+       "x": 7,
+       "y": 10,
+       "text": "50%",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 57,
+       "y": 10,
+       "text": "50%",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "rect",
+       "x": 8.2,
+       "y": 25,
+       "w": 1.9,
+       "h": 4.5,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 10.1,
+       "y": 25,
+       "w": 30.4,
+       "h": 4.5,
+       "tone": "dark",
+       "line": false,
+       "label": "find"
+      },
+      {
+       "k": "rect",
+       "x": 40.5,
+       "y": 25,
+       "w": 5.7,
+       "h": 4.5,
+       "tone": "alt",
+       "line": false,
+       "label": "undo"
+      },
+      {
+       "k": "rect",
+       "x": 58.2,
+       "y": 25,
+       "w": 1.9,
+       "h": 4.5,
+       "tone": "primary",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 60.1,
+       "y": 25,
+       "w": 7.6,
+       "h": 4.5,
+       "tone": "alt",
+       "line": false,
+       "label": "undo"
+      },
+      {
+       "k": "rect",
+       "x": 67.7,
+       "y": 25,
+       "w": 28.5,
+       "h": 4.5,
+       "tone": "dark",
+       "line": false,
+       "label": "find, without hurry"
+      },
+      {
+       "k": "text",
+       "x": 8.2,
+       "y": 32,
+       "text": "5 min: notice",
+       "bold": true,
+       "align": "left",
+       "size": 13,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 46.2,
+       "y": 32,
+       "text": "100 min",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 67.7,
+       "y": 32,
+       "text": "25 min",
+       "bold": true,
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 16,
+       "text": "users are fine",
+       "bold": true,
+       "size": 16,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 3.5,
+       "y": 17,
+       "text": "share failing",
+       "bold": false,
+       "w": 6,
+       "italic": true
+      }
+     ],
+     "notes": "The same fault breaks half of all requests, and both teams notice after five minutes. The first team looks for the cause and then repairs it: 100 minutes at 50% equals 50 minutes of full outage, more than a month's budget of 43. The second team undoes the last change and is done after 25 minutes, 29% of the budget. Then it looks for the cause on a calm system. In the model this skips the middle piece. It works because a few general moves help whatever the cause; rehearse them. One person, the Incident Commander, leads and does not debug, because someone must keep the whole picture. Declare early: standing down is cheap. The timings are illustrative.",
+     "takeaway": "Roll back, switch off, move traffic: these work before you know the cause"
+    },
+    {
+     "type": "draw",
+     "title": "An outage needs several holes, so close more than one",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "circle",
+       "cx": 5.5,
+       "cy": 15.5,
+       "r": 4.5,
+       "tone": "light",
+       "label": "Typo"
+      },
+      {
+       "k": "line",
+       "x1": 10.5,
+       "y1": 15.5,
+       "x2": 86.5,
+       "y2": 15.5,
+       "arrow": true,
+       "width": 4,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 87,
+       "y": 10,
+       "w": 13,
+       "h": 11,
+       "tone": "warn",
+       "size": 18,
+       "label": "Outage"
+      },
+      {
+       "k": "rect",
+       "x": 18,
+       "y": 7,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 18,
+       "y": 18,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 19.75,
+       "y": 3,
+       "text": "tool shows no difference",
+       "bold": true,
+       "w": 14
+      },
+      {
+       "k": "text",
+       "x": 19.75,
+       "y": 27,
+       "text": "prevent",
+       "bold": true,
+       "size": 17,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 7,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 18,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 37.75,
+       "y": 3,
+       "text": "goes to everyone at once",
+       "bold": true,
+       "w": 14
+      },
+      {
+       "k": "text",
+       "x": 37.75,
+       "y": 27,
+       "text": "contain",
+       "bold": true,
+       "size": 17,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 7,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 18,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 55.75,
+       "y": 3,
+       "text": "no alarm, a customer calls",
+       "bold": true,
+       "w": 14
+      },
+      {
+       "k": "text",
+       "x": 55.75,
+       "y": 27,
+       "text": "detect",
+       "bold": true,
+       "size": 17,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 7,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 18,
+       "w": 3.5,
+       "h": 6,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 73.75,
+       "y": 3,
+       "text": "rollback does not work",
+       "bold": true,
+       "w": 14
+      },
+      {
+       "k": "text",
+       "x": 73.75,
+       "y": 27,
+       "text": "mitigate",
+       "bold": true,
+       "size": 17,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 5.5,
+       "y": 27,
+       "text": "close it:",
+       "bold": false,
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 30.5,
+       "x2": 76,
+       "y2": 30.5,
+       "arrow": false,
+       "width": 2,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 47,
+       "y": 32.8,
+       "text": "each one shrinks the area, or stops it",
+       "bold": false
+      }
+     ],
+     "notes": "Someone makes a typing error in a configuration. That is harmless, unless the tool does not show the change, it goes to everyone at once, no alarm fires and the way back fails. So a single root cause is only the place where you stopped asking. “The engineer should have checked” uses knowledge nobody had at the time, and it teaches people to hide mistakes. Ask why skipping the check made sense. This is what blameless means: people still own the repairs, with a name and a date, but are not punished for an honest mistake. Review near misses too; they show the same holes for free. Never turn the number of incidents into a target, or they will no longer be reported.",
+     "takeaway": "“Careless engineer” closes the report and leaves every hole open"
+    },
+    {
+     "type": "chart",
+     "chart": "function",
+     "title": "Manual work grows with the service, unless you build",
+     "x": {
+      "from": 1,
+      "to": 4,
+      "n": 60
+     },
+     "series": [
+      {
+       "name": "Done by hand",
+       "expr": "25*x",
+       "tone": "warn"
+      },
+      {
+       "name": "Automated step by step",
+       "expr": "25+3*(x-1)",
+       "tone": "alt"
+      },
+      {
+       "name": "Limit",
+       "expr": "50",
+       "tone": "dark"
+      }
+     ],
+     "xTitle": "Size of the service, times today",
+     "yTitle": "Week spent on manual work, %",
+     "xStep": 1,
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 25,
+     "side": {
+      "title": "Why there is a limit",
+      "points": [
+       "Service doubles, work doubles: that is **toil**",
+       "Above **half** the week, no time is left to remove it",
+       "A step a person can follow blindly, **code** can do"
+      ]
+     },
+     "notes": "Repeating the same repair by hand is an incident you have not learned from. Work that is manual, repetitive, without lasting value and grows with the service is called toil. If it may fill the week, nobody has time to remove it and the team needs more people for every new customer. That is why Google limits toil to half of the time of an SRE team. Above the limit the team raises the alarm, and can even return on-call duty to the developers, which keeps the incentive honest. As soon as a runbook step is precise enough to follow without thinking, it is ready to become code. The lines are illustrative: 25% today, growing in proportion."
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "One bad release, 48 times less harm",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 12,
+     "y": 4,
+     "w": 84,
+     "h": 24,
+     "tone": "warn",
+     "see": 82,
+     "line": false
+    },
+    {
+     "k": "rect",
+     "x": 12,
+     "y": 25.6,
+     "w": 17.5,
+     "h": 2.4,
+     "tone": "warn",
+     "line": false
+    },
+    {
+     "k": "line",
+     "x1": 12,
+     "y1": 28,
+     "x2": 98.5,
+     "y2": 28,
+     "arrow": true,
+     "width": 2
+    },
+    {
+     "k": "line",
+     "x1": 12,
+     "y1": 28,
+     "x2": 12,
+     "y2": 2.5,
+     "arrow": true,
+     "width": 2
+    },
+    {
+     "k": "text",
+     "x": 11,
+     "y": 4,
+     "text": "50%",
+     "bold": true,
+     "align": "right"
+    },
+    {
+     "k": "text",
+     "x": 11,
+     "y": 25.6,
+     "text": "5%",
+     "bold": true,
+     "align": "right"
+    },
+    {
+     "k": "text",
+     "x": 5,
+     "y": 15,
+     "text": "requests that fail",
+     "bold": false,
+     "w": 8,
+     "italic": true
+    },
+    {
+     "k": "text",
+     "x": 54,
+     "y": 9,
+     "text": "Out to everyone, a customer calls, cause first",
+     "bold": true,
+     "size": 18
+    },
+    {
+     "k": "text",
+     "x": 54,
+     "y": 13.2,
+     "text": "18,000 failed: 180% of the budget",
+     "bold": true,
+     "size": 18,
+     "tone": "warn"
+    },
+    {
+     "k": "line",
+     "x1": 24.11,
+     "y1": 21.6,
+     "x2": 24.11,
+     "y2": 25,
+     "arrow": true,
+     "width": 3,
+     "tone": "primary"
+    },
+    {
+     "k": "text",
+     "x": 24.11,
+     "y": 20,
+     "text": "14:17 page",
+     "bold": true,
+     "tone": "primary"
+    },
+    {
+     "k": "text",
+     "x": 31,
+     "y": 22.8,
+     "text": "14:25 flag off",
+     "bold": true,
+     "align": "left",
+     "tone": "alt"
+    },
+    {
+     "k": "text",
+     "x": 31,
+     "y": 26.2,
+     "text": "375 failed: 4% of the budget",
+     "bold": true,
+     "align": "left",
+     "size": 18,
+     "tone": "warn"
+    },
+    {
+     "k": "text",
+     "x": 12,
+     "y": 30.4,
+     "text": "14:00",
+     "bold": true
+    },
+    {
+     "k": "text",
+     "x": 96,
+     "y": 30.4,
+     "text": "16:00",
+     "bold": true
+    }
+   ],
+   "notes": "A checkout handles 10 million requests a month, 300 a minute at this hour, with a budget of 10,000 failures. At 14:00 a release breaks half the requests it touches. It goes to 10% of traffic first, so 5% fail: a burn rate of 50. At 14:17 the one-hour average passes 14.4 and pages someone. A trace shows that all failures share one new feature, and at 14:25 the flag goes off. That is 25 minutes times 15 failures, or 375. Without these measures the same fault hits everyone for two hours: 120 times 150, or 18,000. The postmortem then asks why no test used real carts, and releases continue the same day. Both areas are drawn to scale; the case is made up.",
+   "takeaway": "Ten times less from the height, almost five times less from the width"
+  }
+ ],
+ "leftOut": {}
+}
