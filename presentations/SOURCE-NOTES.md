@@ -45,3 +45,8 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/02` `bioenergetics-atp-and-redox-carriers.md` | A displacement of 10^8 gives −50 to −60 kJ/mol | RT ln 10^8 is about 48 kJ/mol | Uses 10⁸ to 10¹⁰ |
 | `medicine/02` `dna-replication-and-repair.md` | "Three layers of checking, each removing about 99%" | Fits two layers; base pairing is the starting accuracy | Shows pairing plus two checks |
 | `medicine/02` `amino-acid-and-nitrogen-metabolism.md` | Protein restriction for hepatic encephalopathy | No longer advised | Leaves it out |
+| `medicine/05` `vascular-and-lymphatic-architecture.md` | Varices bleed because they carry "arterial-scale pressure" | Portal hypertension stays far below arterial pressure | Says pressure backs up |
+| `medicine/05` `biomechanics-of-the-musculoskeletal-system.md` | Gives the hip under third-class levers | The joint lies between muscle and weight, so it is first-class | Draws a seesaw |
+| `medicine/07` `tolerance-and-self-recognition.md` | Half to three-quarters of thymocytes bind self dangerously | Most thymocytes die because they bind too weakly | Shows weak binding as the larger loss |
+| `medicine/07` `barriers-and-pattern-recognition.md` | The adaptive system has ~10^11 receptors | `t-cells.md` gives 10^7 to 10^8 distinct receptors | Gives no number |
+| `medicine/07` `transmission-and-the-chain-of-infection.md` | Immune threshold for measles ~95% at R0 12 to 18 | 1 − 1/R0 gives 92 to 94% | Says over 90% |
