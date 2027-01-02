@@ -1,0 +1,5241 @@
+{
+ "deck": "Linux_Internals_for_K8s_Security",
+ "title": "Linux Internals for Kubernetes and Security",
+ "thesis": "A container is only a process: one shared kernel decides what it sees, what it may do and how much it gets",
+ "model": {
+  "title": "A container is a process asking one shared kernel",
+  "w": 100,
+  "h": 35,
+  "takeaway": "For any request, ask: what does it see, what may it do, how much does it get?",
+  "notes": "This is the whole subject in one drawing. A container is an ordinary process, drawn dark. It can do almost nothing by itself: to open a file, send data or start a program it must ask the kernel. The kernel looks the name up in the view of that process, asks several checks for permission, and charges the cost to its share. Only then does the hardware do the work. The real order of these steps differs a little per request. The node's own services use the same kernel without these restraints, so whatever connects a container to them is a shared door. Because all requests cross one border, that is also where you can watch.",
+  "items": [
+   {
+    "k": "rect",
+    "x": 26,
+    "y": 0.5,
+    "w": 56,
+    "h": 34,
+    "tone": "light",
+    "part": [
+     "process",
+     "view",
+     "checks",
+     "share",
+     "out",
+     "watch"
+    ]
+   },
+   {
+    "k": "text",
+    "x": 54.5,
+    "y": 2.3,
+    "text": "One shared kernel",
+    "size": 16,
+    "bold": true,
+    "part": [
+     "process",
+     "view",
+     "checks",
+     "share",
+     "out",
+     "watch"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 88,
+    "y": 0.5,
+    "w": 12,
+    "h": 34,
+    "tone": "muted",
+    "label": "CPU, memory, disk, network",
+    "part": [
+     "share"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 4.5,
+    "w": 16,
+    "h": 7,
+    "tone": "dark",
+    "label": "Container A",
+    "part": [
+     "process",
+     "view",
+     "checks",
+     "share",
+     "watch"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 13.5,
+    "w": 16,
+    "h": 7,
+    "tone": "dark",
+    "label": "Container B",
+    "part": [
+     "process",
+     "view",
+     "checks",
+     "share",
+     "out",
+     "watch"
+    ]
+   },
+   {
+    "k": "line",
+    "x1": 16.6,
+    "y1": 8,
+    "x2": 31.4,
+    "y2": 8,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": [
+     "process",
+     "watch"
+    ]
+   },
+   {
+    "k": "line",
+    "x1": 16.6,
+    "y1": 17,
+    "x2": 31.4,
+    "y2": 17,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": [
+     "process",
+     "watch"
+    ]
+   },
+   {
+    "k": "text",
+    "x": 21.3,
+    "y": 6.1,
+    "text": "asks",
+    "size": 13,
+    "italic": true,
+    "part": [
+     "process",
+     "watch"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 32,
+    "y": 4.5,
+    "w": 13,
+    "h": 7,
+    "tone": "primary",
+    "label": "View of A",
+    "part": "view"
+   },
+   {
+    "k": "rect",
+    "x": 32,
+    "y": 13.5,
+    "w": 13,
+    "h": 7,
+    "tone": "primary",
+    "label": "View of B",
+    "part": "view"
+   },
+   {
+    "k": "line",
+    "x1": 45.6,
+    "y1": 8,
+    "x2": 50.4,
+    "y2": 8,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": "checks"
+   },
+   {
+    "k": "line",
+    "x1": 45.6,
+    "y1": 17,
+    "x2": 50.4,
+    "y2": 17,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": "checks"
+   },
+   {
+    "k": "rect",
+    "x": 51,
+    "y": 4.5,
+    "w": 8,
+    "h": 16,
+    "tone": "warn",
+    "label": "Checks",
+    "part": "checks"
+   },
+   {
+    "k": "line",
+    "x1": 59.6,
+    "y1": 8,
+    "x2": 63.4,
+    "y2": 8,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": "share"
+   },
+   {
+    "k": "line",
+    "x1": 59.6,
+    "y1": 17,
+    "x2": 63.4,
+    "y2": 17,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": "share"
+   },
+   {
+    "k": "rect",
+    "x": 64,
+    "y": 4.5,
+    "w": 15,
+    "h": 7,
+    "tone": "alt",
+    "label": "Share of A",
+    "part": "share"
+   },
+   {
+    "k": "rect",
+    "x": 64,
+    "y": 13.5,
+    "w": 10.5,
+    "h": 7,
+    "tone": "alt",
+    "label": "Share of B",
+    "part": "share"
+   },
+   {
+    "k": "line",
+    "x1": 79.6,
+    "y1": 8,
+    "x2": 87.4,
+    "y2": 8,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": "share"
+   },
+   {
+    "k": "line",
+    "x1": 75.1,
+    "y1": 17,
+    "x2": 87.4,
+    "y2": 17,
+    "arrow": true,
+    "tone": "dark",
+    "width": 3,
+    "part": "share"
+   },
+   {
+    "k": "line",
+    "x1": 8,
+    "y1": 21,
+    "x2": 8,
+    "y2": 26.9,
+    "arrow": true,
+    "tone": "dark",
+    "width": 4,
+    "dash": true,
+    "part": [
+     "out"
+    ]
+   },
+   {
+    "k": "text",
+    "x": 9.6,
+    "y": 23.8,
+    "text": "shared door",
+    "size": 14,
+    "align": "left",
+    "bold": true,
+    "part": [
+     "out"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 27.5,
+    "w": 16,
+    "h": 7,
+    "tone": "white",
+    "label": "Node service, root",
+    "part": [
+     "out"
+    ]
+   },
+   {
+    "k": "line",
+    "x1": 16.6,
+    "y1": 31,
+    "x2": 87.4,
+    "y2": 31,
+    "arrow": true,
+    "tone": "dark",
+    "width": 4,
+    "part": [
+     "out"
+    ]
+   },
+   {
+    "k": "text",
+    "x": 57,
+    "y": 28.6,
+    "text": "own map: none; all powers; no limit",
+    "size": 13,
+    "italic": true,
+    "part": [
+     "out"
+    ]
+   },
+   {
+    "k": "line",
+    "x1": 26,
+    "y1": 4,
+    "x2": 26,
+    "y2": 22,
+    "tone": "accent",
+    "width": 6,
+    "part": "watch"
+   },
+   {
+    "k": "circle",
+    "cx": 26,
+    "cy": 8,
+    "r": 1.3,
+    "tone": "accent",
+    "part": "watch"
+   },
+   {
+    "k": "circle",
+    "cx": 26,
+    "cy": 17,
+    "r": 1.3,
+    "tone": "accent",
+    "part": "watch"
+   },
+   {
+    "k": "rect",
+    "x": 20.5,
+    "y": 22.3,
+    "w": 11,
+    "h": 4.4,
+    "tone": "accent",
+    "label": "Watch",
+    "part": "watch"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "process",
+   "title": "Process",
+   "rule": "A container is a process, and lives and dies as one",
+   "question": "What is actually running when a container runs?",
+   "covers": [
+    "01 Processes & Scheduling",
+    "10 Syscalls, Signals & IPC",
+    "11 Container Runtimes & Breakouts"
+   ],
+   "notes": "The first part is the dark box on the left. The kernel has no object called container. It knows processes, and a container is a process with a few settings attached. So everything you know about processes applies: it is started by another process, it receives signals, it leaves an exit code, and someone must collect that code. When its first process ends, the kernel kills all others in the same process view. This explains most surprises with starting and stopping pods.",
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Nothing is built: a process gives things up",
+     "notes": "The node agent asks the container runtime for a container, and in the end a small program called runc does the work. It uses clone, the call behind every new process, which also hands out fresh namespaces. Then it puts the process in a control group and drops most powers. Last comes exec: the process loads the program from the image and keeps its process number. Nothing was built around it. The same process simply sees less, gets less and may do less than it did a moment ago. A small helper, the shim, stays behind to hold the exit status. The height of the steps is illustrative.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 9,
+       "y1": 33.5,
+       "x2": 9,
+       "y2": 1.5,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "line",
+       "x1": 9,
+       "y1": 33.5,
+       "x2": 99,
+       "y2": 33.5,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "text",
+       "x": 8,
+       "y": 3,
+       "text": "power",
+       "size": 13,
+       "align": "right",
+       "italic": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         9.3,
+         4
+        ],
+        [
+         26,
+         4
+        ],
+        [
+         26,
+         11
+        ],
+        [
+         44,
+         11
+        ],
+        [
+         44,
+         17.5
+        ],
+        [
+         62,
+         17.5
+        ],
+        [
+         62,
+         24
+        ],
+        [
+         97,
+         24
+        ],
+        [
+         97,
+         33.4
+        ],
+        [
+         9.3,
+         33.4
+        ]
+       ],
+       "tone": "dark",
+       "closed": true
+      },
+      {
+       "k": "rect",
+       "x": 26,
+       "y": 4,
+       "w": 71,
+       "h": 7,
+       "tone": "primary",
+       "label": "clone: its own view"
+      },
+      {
+       "k": "rect",
+       "x": 44,
+       "y": 11,
+       "w": 53,
+       "h": 6.5,
+       "tone": "alt",
+       "label": "join a group: its own share"
+      },
+      {
+       "k": "rect",
+       "x": 62,
+       "y": 17.5,
+       "w": 35,
+       "h": 6.5,
+       "tone": "warn",
+       "label": "drop: fewer powers"
+      },
+      {
+       "k": "text",
+       "x": 17.5,
+       "y": 20,
+       "text": "copy of the runtime",
+       "size": 14,
+       "tone": "white",
+       "bold": true,
+       "w": 14
+      },
+      {
+       "k": "text",
+       "x": 88.5,
+       "y": 28.8,
+       "text": "now the app",
+       "size": 14,
+       "tone": "white",
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 78,
+       "y1": 24.4,
+       "x2": 78,
+       "y2": 33.1,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 70.5,
+       "y": 28.8,
+       "text": "exec",
+       "size": 14,
+       "tone": "white",
+       "italic": true
+      }
+     ],
+     "takeaway": "On the node you see one more process, and nothing else"
+    },
+    {
+     "type": "draw",
+     "title": "The first process must answer when asked to stop",
+     "notes": "Kubernetes stops a pod by sending the signal SIGTERM, a polite request, and after 30 seconds by default SIGKILL, which no process can refuse. The first process of a container has number 1, and for number 1 the kernel applies no default action: without a handler, SIGTERM is ignored. A shell in that place does not pass the signal on either. Both pods waste half a minute and lose their open work. The cure is to start the app with exec, or to put a tiny init such as tini first. Such an init also collects finished children. If nobody does, these zombies fill the process limit and new ones cannot start. The 6 seconds are illustrative.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 34,
+       "y1": 4,
+       "x2": 34,
+       "y2": 29.5,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 94,
+       "y1": 4,
+       "x2": 94,
+       "y2": 29.5,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 34,
+       "y": 2,
+       "text": "asked to stop",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 94,
+       "y": 2,
+       "text": "killed",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 7,
+       "text": "A shell started the app",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 9.6,
+       "text": "the shell passes nothing on",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 6,
+       "w": 5,
+       "h": 4.8,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 6,
+       "w": 60,
+       "h": 4.8,
+       "tone": "muted",
+       "round": false,
+       "label": "waits for nothing"
+      },
+      {
+       "k": "text",
+       "x": 96.4,
+       "y": 8.4,
+       "text": "✕",
+       "size": 20,
+       "tone": "warn",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 15,
+       "text": "The app has no handler",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 17.6,
+       "text": "as first process it ignores the request",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 14,
+       "w": 5,
+       "h": 4.8,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 14,
+       "w": 60,
+       "h": 4.8,
+       "tone": "muted",
+       "round": false,
+       "label": "waits for nothing"
+      },
+      {
+       "k": "text",
+       "x": 96.4,
+       "y": 16.4,
+       "text": "✕",
+       "size": 20,
+       "tone": "warn",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 23,
+       "text": "The app listens",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 25.6,
+       "text": "it finishes its work and leaves",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 22,
+       "w": 5,
+       "h": 4.8,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 22,
+       "w": 12,
+       "h": 4.8,
+       "tone": "dark",
+       "round": false,
+       "label": "finishes"
+      },
+      {
+       "k": "text",
+       "x": 47.5,
+       "y": 24.4,
+       "text": "done after 6 s",
+       "size": 14,
+       "align": "left"
+      },
+      {
+       "k": "line",
+       "x1": 29,
+       "y1": 30,
+       "x2": 99,
+       "y2": 30,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "text",
+       "x": 34,
+       "y": 32,
+       "text": "0",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 64,
+       "y": 32,
+       "text": "15",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 94,
+       "y": 32,
+       "text": "30 s",
+       "size": 13
+      }
+     ],
+     "takeaway": "A slow stop is almost never slow work: nobody was listening"
+    }
+   ]
+  },
+  {
+   "key": "view",
+   "title": "View",
+   "rule": "Each process gets its own map of one machine",
+   "question": "How can two programs both be process 1, root and on port 80?",
+   "covers": [
+    "02 Memory",
+    "03 Namespaces",
+    "08 Filesystems & Storage"
+   ],
+   "notes": "The second part is the purple box. A program never uses real things directly. It uses names: an address, a path, a process number, a port. The kernel looks each name up in a table that belongs to that process. Virtual memory has worked like this for decades, and namespaces extend the idea to processes, network, files, host name and users. The rule predicts two things. The same name can mean different things, and a view hides the rest of the machine without protecting it.",
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The same name leads to different things",
+     "notes": "Both containers believe they are process 1, run as root and own port 80, and both are right within their own map. The kernel translates. Process numbers go through the process namespace, users through the user namespace, and ports belong to a network namespace with its own interfaces and addresses. Memory has always worked this way: a page table turns each virtual address into a physical page, so one process cannot even name the memory of another. Root inside becomes an ordinary user on the node only when the pod has a user namespace, which you switch on with hostUsers set to false. All numbers are illustrative.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 12,
+       "y": 1.6,
+       "text": "Container A says",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.6,
+       "text": "The node has",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 88,
+       "y": 1.6,
+       "text": "Container B says",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4.5,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "process 1"
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 4.5,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "process 4711"
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 4.5,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "process 5230"
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 4.5,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "process 1"
+      },
+      {
+       "k": "line",
+       "x1": 24.6,
+       "y1": 7.3,
+       "x2": 32.4,
+       "y2": 7.3,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 75.4,
+       "y1": 7.3,
+       "x2": 67.6,
+       "y2": 7.3,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 12.3,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "user root"
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 12.3,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "user 100000"
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 12.3,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "user 165536"
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 12.3,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "user root"
+      },
+      {
+       "k": "line",
+       "x1": 24.6,
+       "y1": 15.1,
+       "x2": 32.4,
+       "y2": 15.1,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 75.4,
+       "y1": 15.1,
+       "x2": 67.6,
+       "y2": 15.1,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 20.1,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "address 0x1000"
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 20.1,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "page 812"
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 20.1,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "page 307"
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 20.1,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "address 0x1000"
+      },
+      {
+       "k": "line",
+       "x1": 24.6,
+       "y1": 22.9,
+       "x2": 32.4,
+       "y2": 22.9,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 75.4,
+       "y1": 22.9,
+       "x2": 67.6,
+       "y2": 22.9,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 27.9,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "port 80"
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 27.9,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "10.1.0.5:80"
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 27.9,
+       "w": 16,
+       "h": 5.6,
+       "tone": "white",
+       "label": "10.1.0.6:80"
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 27.9,
+       "w": 24,
+       "h": 5.6,
+       "tone": "primary",
+       "label": "port 80"
+      },
+      {
+       "k": "line",
+       "x1": 24.6,
+       "y1": 30.7,
+       "x2": 32.4,
+       "y2": 30.7,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 75.4,
+       "y1": 30.7,
+       "x2": 67.6,
+       "y2": 30.7,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      }
+     ],
+     "takeaway": "Two processes share a view only when they use the same table"
+    },
+    {
+     "type": "draw",
+     "title": "Share everything, copy only what is written",
+     "notes": "Private maps make sharing cheap, because two maps can point to the same thing. After fork, parent and child use the same memory pages, marked read-only. The first write to a page makes a private copy of that page alone. This is why starting a program with fork and exec costs almost nothing. Container images use the same trick for files. OverlayFS puts a thin writable layer on top of read-only image layers, and the first write to a file copies it up. So a hundred containers need one copy of the image. The writable layer sits on the disk of the node, counts as temporary storage and disappears with the container.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 22,
+       "y": 1.5,
+       "text": "Memory after a copy",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "Files of one image",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 48,
+       "y1": 0.5,
+       "x2": 48,
+       "y2": 34,
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 4,
+       "w": 18,
+       "h": 5.5,
+       "tone": "dark",
+       "label": "parent"
+      },
+      {
+       "k": "rect",
+       "x": 24,
+       "y": 4,
+       "w": 18,
+       "h": 5.5,
+       "tone": "dark",
+       "label": "child"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 7,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 12,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 17,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 27,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 32,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 37,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 32,
+       "y": 13,
+       "w": 4.6,
+       "h": 5,
+       "tone": "primary",
+       "round": false
+      },
+      {
+       "k": "line",
+       "x1": 34.3,
+       "y1": 23.4,
+       "x2": 34.3,
+       "y2": 18.6,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 31,
+       "y": 15.5,
+       "text": "own copy",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 21,
+       "text": "first write",
+       "size": 13,
+       "align": "left",
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 22,
+       "y": 31.5,
+       "text": "8 pages, shared",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 4,
+       "w": 13,
+       "h": 5.5,
+       "tone": "dark",
+       "label": "A"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 13,
+       "w": 13,
+       "h": 5,
+       "tone": "white",
+       "dash": true,
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 4,
+       "w": 13,
+       "h": 5.5,
+       "tone": "dark",
+       "label": "B"
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 13,
+       "w": 13,
+       "h": 5,
+       "tone": "white",
+       "dash": true,
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 86,
+       "y": 4,
+       "w": 13,
+       "h": 5.5,
+       "tone": "dark",
+       "label": "C"
+      },
+      {
+       "k": "rect",
+       "x": 86,
+       "y": 13,
+       "w": 13,
+       "h": 5,
+       "tone": "white",
+       "dash": true,
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 59,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 69,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 74,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 79,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 84,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 89,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 94,
+       "y": 24,
+       "w": 4.6,
+       "h": 5,
+       "tone": "light",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 74,
+       "y": 13,
+       "w": 4.6,
+       "h": 5,
+       "tone": "primary",
+       "round": false
+      },
+      {
+       "k": "line",
+       "x1": 76.3,
+       "y1": 23.4,
+       "x2": 76.3,
+       "y2": 18.6,
+       "arrow": true,
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 21,
+       "text": "first write",
+       "size": 13,
+       "align": "left",
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 76.5,
+       "y": 31.5,
+       "text": "image layers, stored once",
+       "size": 13
+      }
+     ],
+     "takeaway": "What a container writes to its own files is gone when it is gone"
+    },
+    {
+     "type": "draw",
+     "title": "Each view is chosen separately, so any can be shared",
+     "notes": "There is no single wall around a container. It has one table per kind of thing, and each can be private, shared within the pod, or simply the one of the node. Containers in a pod share the network, so they reach each other on localhost, and so does an attacker in a weak sidecar. By default the user table is that of the node. The last row turns this into a tool: nsenter joins only the network of a pod, so you can run tcpdump from the node although the image contains no tools. Two processes share a view when their links in /proc/PID/ns point to the same number.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 45.0,
+       "y": 1.3,
+       "text": "Network",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 60.5,
+       "y": 1.3,
+       "text": "Processes",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 76.0,
+       "y": 1.3,
+       "text": "Files",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 91.5,
+       "y": 1.3,
+       "text": "Users",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 5.6,
+       "text": "App container",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 38.0,
+       "y": 3.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "primary",
+       "round": false,
+       "label": "pod"
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 3.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 3.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 3.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 10.85,
+       "text": "Its sidecar",
+       "size": 14,
+       "align": "left",
+       "bold": false
+      },
+      {
+       "k": "rect",
+       "x": 38.0,
+       "y": 8.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "primary",
+       "round": false,
+       "label": "pod"
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 8.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 8.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 8.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 16.1,
+       "text": "App, hostUsers: false",
+       "size": 14,
+       "align": "left",
+       "bold": false
+      },
+      {
+       "k": "rect",
+       "x": 38.0,
+       "y": 13.9,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "primary",
+       "round": false,
+       "label": "pod"
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 13.9,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 13.9,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 13.9,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "primary",
+       "round": false,
+       "label": "pod"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 21.35,
+       "text": "Agent, hostNetwork: true",
+       "size": 14,
+       "align": "left",
+       "bold": false
+      },
+      {
+       "k": "rect",
+       "x": 38.0,
+       "y": 19.15,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 19.15,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 19.15,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 19.15,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 26.6,
+       "text": "Agent, hostPID: true",
+       "size": 14,
+       "align": "left",
+       "bold": false
+      },
+      {
+       "k": "rect",
+       "x": 38.0,
+       "y": 24.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "primary",
+       "round": false,
+       "label": "pod"
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 24.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 24.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "light",
+       "round": false,
+       "label": "own"
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 24.4,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 31.85,
+       "text": "tcpdump through nsenter",
+       "size": 14,
+       "align": "left",
+       "bold": false
+      },
+      {
+       "k": "rect",
+       "x": 38.0,
+       "y": 29.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "primary",
+       "round": false,
+       "label": "pod"
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 29.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 29.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 29.65,
+       "w": 14.5,
+       "h": 4.5,
+       "tone": "dark",
+       "round": false,
+       "label": "node"
+      }
+     ],
+     "takeaway": "By default root in a container is the same user as root on the node"
+    }
+   ]
+  },
+  {
+   "key": "checks",
+   "title": "Checks",
+   "rule": "A request needs a yes from every check",
+   "question": "Root in a container gets “not permitted”: who said no?",
+   "covers": [
+    "05 Capabilities & Privilege",
+    "06 LSM & Seccomp"
+   ],
+   "notes": "The third part is the red bar. A view hides things, but it does not forbid anything. Permission is decided by several separate checks, and each looks at a different side of the request: the call itself, the power of the caller, and the labels of caller and target. They do not know of each other. A yes from one never makes up for a no from another. So each can only make a container safer, and removing one leaves a hole of exactly its own shape.",
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Each check stops what the others let through",
+     "notes": "Secure computing mode (seccomp) acts first and sees only the number of the call and its raw values. Loading a module is on the default list of refused calls. It cannot read a file name, because that is only a pointer. Capabilities look at the power of the caller: changing a route needs one that containers lack. The last check is a Linux Security Module (LSM). Suppose two containers share a folder on the node and both run as root. Call and power are fine, but SELinux gives each container its own category pair, so the labels do not match. AppArmor does the same by path. In all cases the program sees only “permission denied” or “not permitted”.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 43,
+       "y": 1.5,
+       "text": "Which call?",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 1.5,
+       "text": "Which power?",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 1.5,
+       "text": "Which label?",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 41,
+       "y": 3.5,
+       "w": 4,
+       "h": 26.5,
+       "tone": "warn",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 59,
+       "y": 3.5,
+       "w": 4,
+       "h": 26.5,
+       "tone": "warn",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 77,
+       "y": 3.5,
+       "w": 4,
+       "h": 26.5,
+       "tone": "warn",
+       "round": false
+      },
+      {
+       "k": "text",
+       "x": 43,
+       "y": 32,
+       "text": "seccomp",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 32,
+       "text": "capabilities",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 32,
+       "text": "SELinux, AppArmor",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4.5,
+       "w": 29,
+       "h": 4.6,
+       "tone": "light",
+       "label": "Load a kernel module"
+      },
+      {
+       "k": "line",
+       "x1": 29.6,
+       "y1": 6.8,
+       "x2": 40.4,
+       "y2": 6.8,
+       "arrow": true,
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 43,
+       "y": 6.8,
+       "text": "✕",
+       "size": 18,
+       "tone": "white",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 11.0,
+       "w": 29,
+       "h": 4.6,
+       "tone": "light",
+       "label": "Change a network route"
+      },
+      {
+       "k": "line",
+       "x1": 29.6,
+       "y1": 13.3,
+       "x2": 40.4,
+       "y2": 13.3,
+       "arrow": true,
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 45.6,
+       "y1": 13.3,
+       "x2": 58.4,
+       "y2": 13.3,
+       "arrow": true,
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 13.3,
+       "text": "✕",
+       "size": 18,
+       "tone": "white",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 17.5,
+       "w": 29,
+       "h": 4.6,
+       "tone": "light",
+       "label": "Read a neighbour’s files"
+      },
+      {
+       "k": "line",
+       "x1": 29.6,
+       "y1": 19.8,
+       "x2": 40.4,
+       "y2": 19.8,
+       "arrow": true,
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 45.6,
+       "y1": 19.8,
+       "x2": 58.4,
+       "y2": 19.8,
+       "arrow": true,
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 63.6,
+       "y1": 19.8,
+       "x2": 76.4,
+       "y2": 19.8,
+       "arrow": true,
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 19.8,
+       "text": "✕",
+       "size": 18,
+       "tone": "white",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 24.0,
+       "w": 29,
+       "h": 4.6,
+       "tone": "dark",
+       "label": "Write its own log"
+      },
+      {
+       "k": "line",
+       "x1": 29.6,
+       "y1": 26.3,
+       "x2": 40.4,
+       "y2": 26.3,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 45.6,
+       "y1": 26.3,
+       "x2": 58.4,
+       "y2": 26.3,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 63.6,
+       "y1": 26.3,
+       "x2": 76.4,
+       "y2": 26.3,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 81.6,
+       "y1": 26.3,
+       "x2": 88.4,
+       "y2": 26.3,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 89,
+       "y": 3.5,
+       "w": 11,
+       "h": 26.5,
+       "tone": "muted",
+       "label": "Done"
+      }
+     ],
+     "takeaway": "Switch one check off, and its row runs through to the end"
+    },
+    {
+     "type": "draw",
+     "title": "Root is a ring of forty keys; most apps need none",
+     "notes": "The old rule was simple: root may do everything. Linux has split that power into about forty capabilities, and the kernel tests for the specific one. A runtime removes most of them even from a container that runs as root. Three are so broad that one is enough to take over the node: CAP_SYS_ADMIN mounts disks, CAP_SYS_MODULE loads code into the kernel, and CAP_SYS_PTRACE enters other processes when the container also sees those of the node. A privileged pod gets all keys, all devices, and no seccomp or LSM. Running as another user is not the same as dropping keys, so do both. An app that listens on port 8080 needs no key at all.",
+     "w": 100,
+     "h": 42,
+     "items": [
+      {
+       "k": "text",
+       "x": 15,
+       "y": 1.5,
+       "text": "privileged: true",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 4.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 8.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 11.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 15.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 18.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 22.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 25.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 4.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 8.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 11.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 15.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 18.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 22.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 25.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 4.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 8.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 11.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 15.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 18.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "warn",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 22.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "warn",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 25.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "warn",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 4.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 8.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 11.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 15.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 18.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 22.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 25.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 4.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 8.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 11.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 15.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 18.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 22.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 25.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "text",
+       "x": 15,
+       "y": 26,
+       "text": "all keys",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 15,
+       "y": 28.6,
+       "text": "and the other checks are off",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.5,
+       "text": "Default",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 36.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 39.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 46.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 50.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 57.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 60.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 36.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 39.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 46.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 50.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 57.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 60.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 36.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 39.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 46.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 50.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 57.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 60.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 36.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 39.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 46.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 50.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 57.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 60.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 36.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 39.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 43.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 46.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 50.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 53.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 57.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 60.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 26,
+       "text": "about 14 keys",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 28.6,
+       "text": "enough for most images",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 1.5,
+       "text": "drop ALL, add one",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 71.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 74.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 81.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 85.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 88.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 92.0,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 95.5,
+       "y": 4.0,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 71.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 74.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 81.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 85.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 88.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 92.0,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 95.5,
+       "y": 7.9,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 71.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 74.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 81.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 85.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 88.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 92.0,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 95.5,
+       "y": 11.8,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 71.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 74.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 81.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 85.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 88.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 92.0,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 95.5,
+       "y": 15.7,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 71.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 74.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 81.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 85.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 88.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 92.0,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 95.5,
+       "y": 19.6,
+       "w": 3.1,
+       "h": 3.4,
+       "tone": "white",
+       "round": false
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 26,
+       "text": "1 key",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 28.6,
+       "text": "only what the app needs",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 23,
+       "y": 31.4,
+       "w": 2.6,
+       "h": 2.6,
+       "tone": "warn",
+       "round": false
+      },
+      {
+       "k": "text",
+       "x": 26.8,
+       "y": 32.7,
+       "text": "enough to escape on its own: mount disks, load kernel code, enter other processes",
+       "size": 13,
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "type": "draw",
+     "title": "One setuid file can hand the power back",
+     "notes": "An ordinary user inside a container seems safe. But a file marked setuid-root runs as root, whoever starts it, and many images contain a few. The process then climbs back to the ceiling of the pod, called the bounding set: with default settings that is root with about fourteen capabilities. The setting allowPrivilegeEscalation: false sets a flag named no_new_privs. From then on no program can add power, for this process and all its children. The same flag is required before an ordinary process may install a seccomp filter. So three settings belong together: another user, all capabilities dropped, and no way back up. Heights are illustrative.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 32,
+       "x2": 18,
+       "y2": 1.5,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 32,
+       "x2": 99,
+       "y2": 32,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 2.8,
+       "text": "power",
+       "size": 13,
+       "align": "right",
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 6,
+       "x2": 97,
+       "y2": 6,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 6,
+       "text": "root on the node",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 14,
+       "x2": 97,
+       "y2": 14,
+       "tone": "warn",
+       "dash": true,
+       "width": 2.5
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 14,
+       "text": "ceiling of the pod",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 26,
+       "text": "ordinary user",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         18,
+         26
+        ],
+        [
+         52,
+         26
+        ],
+        [
+         52,
+         14.6
+        ],
+        [
+         94,
+         14.6
+        ]
+       ],
+       "tone": "dark",
+       "width": 4,
+       "dash": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         18,
+         26.7
+        ],
+        [
+         94,
+         26.7
+        ]
+       ],
+       "tone": "alt",
+       "width": 5
+      },
+      {
+       "k": "circle",
+       "cx": 52,
+       "cy": 26.4,
+       "r": 1.3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 23,
+       "text": "runs a setuid file",
+       "size": 14,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 17.2,
+       "text": "by default: root again",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 24,
+       "text": "allowPrivilegeEscalation: false",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 29.3,
+       "text": "power can only go down",
+       "size": 13,
+       "italic": true
+      }
+     ],
+     "takeaway": "Dropping power is only worth something if it cannot return"
+    }
+   ]
+  },
+  {
+   "key": "share",
+   "title": "Share",
+   "rule": "What can wait is slowed; what cannot is killed",
+   "question": "Why is one pod slow and the other one dead?",
+   "covers": [
+    "04 Cgroups",
+    "02 Memory",
+    "01 Processes & Scheduling"
+   ],
+   "notes": "The fourth part is the green box. A view hides the neighbours, but everyone still uses the same CPU and memory. Control groups, or cgroups, count what a group of processes uses and hold it to a budget. What happens at the edge of the budget follows from the resource. Time and disk operations can be given later, so the group waits. Memory cannot be taken back from a program, so something must die. Process slots are refused, which stops a fork bomb at the border of one container.",
+   "slides": [
+    {
+     "type": "draw",
+     "title": "A request is a place in the queue, a limit is a wall",
+     "notes": "The scheduler of the kernel keeps a score of how much CPU time each task has had and picks the one that is furthest behind. A weight makes the score of an important task rise more slowly, so it runs more often. A Kubernetes request becomes such a weight, in the file cpu.weight. It matters only when there is a queue: if B sleeps, A may use all four CPUs. A limit becomes cpu.max, and that is a hard wall. It holds even when the node has nothing else to do. The example assumes a node with 4 CPUs and weights of 1 and 3. How a request is converted into a weight depends on the version of the runtime.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 13,
+       "y": 30,
+       "text": "0",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 30,
+       "x2": 97,
+       "y2": 30,
+       "tone": "muted",
+       "width": 0.75
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 24,
+       "text": "1",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 24,
+       "x2": 97,
+       "y2": 24,
+       "tone": "muted",
+       "width": 0.75
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 18,
+       "text": "2",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 18,
+       "x2": 97,
+       "y2": 18,
+       "tone": "muted",
+       "width": 0.75
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 12,
+       "text": "3",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 12,
+       "x2": 97,
+       "y2": 12,
+       "tone": "muted",
+       "width": 0.75
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 6,
+       "text": "4",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 6,
+       "x2": 97,
+       "y2": 6,
+       "tone": "muted",
+       "width": 0.75
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 18,
+       "text": "CPUs",
+       "size": 13,
+       "align": "right",
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 2.6,
+       "text": "Both busy",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 32.6,
+       "text": "weights 1 to 3 decide",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 24,
+       "w": 16,
+       "h": 6,
+       "tone": "alt",
+       "round": false,
+       "label": "A"
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 6,
+       "w": 16,
+       "h": 18,
+       "tone": "dark",
+       "round": false,
+       "label": "B"
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 2.6,
+       "text": "B is idle",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 32.6,
+       "text": "A may take it all",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 48,
+       "y": 6,
+       "w": 16,
+       "h": 24,
+       "tone": "alt",
+       "round": false,
+       "label": "A"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 2.6,
+       "text": "B is idle, A has limit 2",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 32.6,
+       "text": "two CPUs stay unused",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 18,
+       "w": 16,
+       "h": 12,
+       "tone": "alt",
+       "round": false,
+       "label": "A"
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 6,
+       "w": 16,
+       "h": 12,
+       "tone": "white",
+       "dash": true,
+       "round": false,
+       "label": "unused"
+      }
+     ],
+     "takeaway": "If a pod is slow on a quiet node, look for a limit"
+    },
+    {
+     "type": "draw",
+     "title": "Half a CPU is full speed, then a full stop",
+     "notes": "A limit of half a CPU does not mean running at half speed. It means 50 milliseconds of CPU time in every period of 100. The work here needs 80 ms. Alone and without limit it is done after 80. With the limit it runs at full speed, uses its budget in 50 ms, stands still for 50 and finishes after 130. Four threads use the same budget in 12.5 ms and then all stand still for 87.5. They finish after 107.5 ms, where they would have needed 20 without a limit. The average use over a minute looks low, yet users notice the pauses. The sums assume that the work starts with a fresh budget.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 28.0,
+       "y1": 3.5,
+       "x2": 28.0,
+       "y2": 29.5,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 78.0,
+       "y1": 3.5,
+       "x2": 78.0,
+       "y2": 29.5,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 28.0,
+       "y": 1.8,
+       "text": "new budget",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 78.0,
+       "y": 1.8,
+       "text": "new budget",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 6.9,
+       "text": "No limit",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 9.3,
+       "text": "one thread",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 5.5,
+       "w": 40,
+       "h": 5,
+       "tone": "alt",
+       "round": false,
+       "label": "80 ms of work"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 14.9,
+       "text": "Limit: half a CPU",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 17.3,
+       "text": "one thread",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 13.5,
+       "w": 25,
+       "h": 5,
+       "tone": "alt",
+       "round": false,
+       "label": "50 ms"
+      },
+      {
+       "k": "rect",
+       "x": 53.0,
+       "y": 13.5,
+       "w": 25,
+       "h": 5,
+       "tone": "muted",
+       "round": false,
+       "label": "stopped"
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 13.5,
+       "w": 15,
+       "h": 5,
+       "tone": "alt",
+       "round": false,
+       "label": "30 ms"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 23.1,
+       "text": "Limit: half a CPU",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 25.5,
+       "text": "four threads",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 21.5,
+       "w": 6.25,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 21.5,
+       "w": 3.75,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 23.0,
+       "w": 6.25,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 23.0,
+       "w": 3.75,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 24.5,
+       "w": 6.25,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 24.5,
+       "w": 3.75,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 26.0,
+       "w": 6.25,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 78.0,
+       "y": 26.0,
+       "w": 3.75,
+       "h": 1.3,
+       "tone": "alt",
+       "round": false
+      },
+      {
+       "k": "rect",
+       "x": 34.25,
+       "y": 21.5,
+       "w": 43.75,
+       "h": 5.8,
+       "tone": "muted",
+       "round": false,
+       "label": "stopped"
+      },
+      {
+       "k": "line",
+       "x1": 28,
+       "y1": 30,
+       "x2": 99,
+       "y2": 30,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "text",
+       "x": 28.0,
+       "y": 32,
+       "text": "0",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 53.0,
+       "y": 32,
+       "text": "50",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 78.0,
+       "y": 32,
+       "text": "100 ms",
+       "size": 13
+      }
+     ],
+     "takeaway": "The average looks calm, while every busy moment ends in a pause"
+    },
+    {
+     "type": "draw",
+     "title": "Memory fails when it is used, not when asked for",
+     "notes": "The kernel grants more memory than it has, because programs rarely use all they ask for. A page is charged only when it is first touched. So the request for memory succeeds, and the failure comes later as a kill without warning. At memory.max the kernel first takes back file cache. If that is not enough, it sends SIGKILL, and Kubernetes reports OOMKilled with exit code 137. A lower line, memory.high, slows the group and makes it give back memory first. Kubernetes sets that line only if its Memory QoS feature is on. Files in a memory-backed emptyDir count too. When the whole node runs out, pods without requests go first. The curves are illustrative.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 32,
+       "x2": 12,
+       "y2": 1,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 32,
+       "x2": 98,
+       "y2": 32,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 2.2,
+       "text": "memory",
+       "size": 13,
+       "align": "right",
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 95,
+       "y": 34,
+       "text": "time",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 8,
+       "x2": 82,
+       "y2": 8,
+       "tone": "warn",
+       "dash": true,
+       "width": 2.5
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 8,
+       "text": "max: killed",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 13.5,
+       "x2": 82,
+       "y2": 13.5,
+       "tone": "alt",
+       "dash": true,
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 13.5,
+       "text": "high: slowed",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         12,
+         29
+        ],
+        [
+         18,
+         29
+        ],
+        [
+         18,
+         20
+        ],
+        [
+         24,
+         20
+        ],
+        [
+         24,
+         4
+        ],
+        [
+         82,
+         4
+        ]
+       ],
+       "tone": "muted",
+       "dash": true,
+       "width": 2.5
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 4,
+       "text": "asked for: granted",
+       "size": 14,
+       "align": "left"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         12,
+         30
+        ],
+        [
+         20,
+         28.5
+        ],
+        [
+         30,
+         23
+        ],
+        [
+         40,
+         15
+        ],
+        [
+         47,
+         8.6
+        ]
+       ],
+       "tone": "dark",
+       "width": 4
+      },
+      {
+       "k": "circle",
+       "cx": 47,
+       "cy": 8,
+       "r": 1.4,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 45.5,
+       "y": 5.9,
+       "text": "exit code 137",
+       "size": 13,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         40,
+         15
+        ],
+        [
+         44,
+         13.3
+        ],
+        [
+         50,
+         14.8
+        ],
+        [
+         56,
+         13.2
+        ],
+        [
+         62,
+         14.8
+        ],
+        [
+         68,
+         13.2
+        ],
+        [
+         74,
+         14.8
+        ],
+        [
+         80,
+         13.6
+        ]
+       ],
+       "tone": "alt",
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 26.5,
+       "text": "really used",
+       "size": 13,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 18,
+       "text": "cache given back in time",
+       "size": 13
+      }
+     ],
+     "takeaway": "No error message in the log is itself the clue"
+    }
+   ]
+  },
+  {
+   "key": "out",
+   "title": "Ways out",
+   "rule": "Whatever is shared with the node is a way out",
+   "question": "How does an attacker get from a container to the node?",
+   "covers": [
+    "11 Container Runtimes & Breakouts",
+    "03 Namespaces",
+    "05 Capabilities & Privilege",
+    "08 Filesystems & Storage"
+   ],
+   "notes": "The fifth part is the dashed arrow. Views, checks and shares restrain the container, not the services of the node. So an attacker looks for something that both can touch: a folder, a socket, the process list. The node service then does the work with full rights. The largest shared thing is the kernel itself, because it enforces every restraint. To judge a pod, do not count its settings. List what it shares with the node, and ask who acts on it.",
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The checks judge who asks, so attackers use a helper",
+     "notes": "Asked directly, the kernel refuses. The other rows break no check at all. A container with a writable folder of the node places a scheduled job or a login key there, and a service of the node uses it as root. A container with the runtime socket asks the daemon for a new container that has the whole disk mounted. A container that sees the processes of the node and may use ptrace puts code into one of them. Each time, the kernel sees a request from root on the node and finds it correct. An old escape worked the same way: in cgroup version 1 a container could name a script that the kernel itself ran as root. Version 2 has no such file.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 0.5,
+       "w": 15,
+       "h": 33.5,
+       "tone": "dark",
+       "label": "Container, few powers"
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 0.5,
+       "w": 12,
+       "h": 33.5,
+       "tone": "muted",
+       "label": "The whole node"
+      },
+      {
+       "k": "line",
+       "x1": 15.6,
+       "y1": 4.2,
+       "x2": 24.4,
+       "y2": 4.2,
+       "arrow": true,
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 25,
+       "y": 1.0,
+       "w": 23,
+       "h": 6.4,
+       "tone": "warn",
+       "label": "Checks: refused"
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 4.2,
+       "text": "as root on the node:",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 15.6,
+       "y1": 12.9,
+       "x2": 24.4,
+       "y2": 12.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 25,
+       "y": 9.7,
+       "w": 23,
+       "h": 6.4,
+       "tone": "white",
+       "dash": true,
+       "label": "Host folder"
+      },
+      {
+       "k": "line",
+       "x1": 48.6,
+       "y1": 12.9,
+       "x2": 54.4,
+       "y2": 12.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 55,
+       "y": 9.7,
+       "w": 26,
+       "h": 6.4,
+       "tone": "white",
+       "label": "cron runs the new file"
+      },
+      {
+       "k": "line",
+       "x1": 81.6,
+       "y1": 12.9,
+       "x2": 87.4,
+       "y2": 12.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 15.6,
+       "y1": 21.6,
+       "x2": 24.4,
+       "y2": 21.6,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 25,
+       "y": 18.4,
+       "w": 23,
+       "h": 6.4,
+       "tone": "white",
+       "dash": true,
+       "label": "Runtime socket"
+      },
+      {
+       "k": "line",
+       "x1": 48.6,
+       "y1": 21.6,
+       "x2": 54.4,
+       "y2": 21.6,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 55,
+       "y": 18.4,
+       "w": 26,
+       "h": 6.4,
+       "tone": "white",
+       "label": "daemon starts a container"
+      },
+      {
+       "k": "line",
+       "x1": 81.6,
+       "y1": 21.6,
+       "x2": 87.4,
+       "y2": 21.6,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 15.6,
+       "y1": 30.3,
+       "x2": 24.4,
+       "y2": 30.3,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 25,
+       "y": 27.1,
+       "w": 23,
+       "h": 6.4,
+       "tone": "white",
+       "dash": true,
+       "label": "Node processes, ptrace"
+      },
+      {
+       "k": "line",
+       "x1": 48.6,
+       "y1": 30.3,
+       "x2": 54.4,
+       "y2": 30.3,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 55,
+       "y": 27.1,
+       "w": 26,
+       "h": 6.4,
+       "tone": "white",
+       "label": "service runs injected code"
+      },
+      {
+       "k": "line",
+       "x1": 81.6,
+       "y1": 30.3,
+       "x2": 87.4,
+       "y2": 30.3,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3,
+       "dash": true
+      }
+     ],
+     "takeaway": "Give a container a key to a powerful servant, and it has the servant’s power"
+    },
+    {
+     "type": "draw",
+     "title": "A kernel bug passes every check, so add a kernel",
+     "notes": "All checks are code inside one kernel. A bug in that kernel, reached through a permitted call, passes them all at once. An ordinary container may use several hundred calls. For your own code that risk is usually acceptable, if you patch and keep the default seccomp profile. For code you do not trust, put a second kernel in between. gVisor catches the calls in a user-space kernel and passes on only a small set. Kata gives each pod a light virtual machine with its own kernel. An attacker now needs two bugs, not one. You choose per pod, with a RuntimeClass. The number of arrows is illustrative.",
+     "w": 100,
+     "h": 42,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 26.5,
+       "w": 100,
+       "h": 6.5,
+       "tone": "light",
+       "label": "The kernel of the node"
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 1.3,
+       "text": "Ordinary (runc)",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 3.2,
+       "w": 28,
+       "h": 5.3,
+       "tone": "dark",
+       "label": "App"
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 34.6,
+       "text": "fast",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 2,
+       "y1": 9,
+       "x2": 2,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 6,
+       "y1": 9,
+       "x2": 6,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 9,
+       "x2": 10,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 9,
+       "x2": 14,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 9,
+       "x2": 18,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 22,
+       "y1": 9,
+       "x2": 22,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 26,
+       "y1": 9,
+       "x2": 26,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.3,
+       "text": "gVisor",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 3.2,
+       "w": 28,
+       "h": 5.3,
+       "tone": "dark",
+       "label": "App"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 34.6,
+       "text": "slower calls, some gaps",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 38,
+       "y1": 9,
+       "x2": 38,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 42,
+       "y1": 9,
+       "x2": 42,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 46,
+       "y1": 9,
+       "x2": 46,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 9,
+       "x2": 50,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 54,
+       "y1": 9,
+       "x2": 54,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 9,
+       "x2": 58,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 9,
+       "x2": 62,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 14,
+       "w": 28,
+       "h": 6,
+       "tone": "warn",
+       "label": "kernel written as a program"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 20.6,
+       "x2": 50,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 1.3,
+       "text": "Kata",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 3.2,
+       "w": 28,
+       "h": 5.3,
+       "tone": "dark",
+       "label": "App"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 34.6,
+       "text": "slower start, more memory",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 74,
+       "y1": 9,
+       "x2": 74,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 78,
+       "y1": 9,
+       "x2": 78,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 82,
+       "y1": 9,
+       "x2": 82,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 86,
+       "y1": 9,
+       "x2": 86,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 90,
+       "y1": 9,
+       "x2": 90,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 94,
+       "y1": 9,
+       "x2": 94,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 98,
+       "y1": 9,
+       "x2": 98,
+       "y2": 13.4,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 14,
+       "w": 28,
+       "h": 6,
+       "tone": "warn",
+       "label": "own kernel in a small machine"
+      },
+      {
+       "k": "line",
+       "x1": 86,
+       "y1": 20.6,
+       "x2": 86,
+       "y2": 25.9,
+       "arrow": true,
+       "tone": "dark",
+       "width": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "watch",
+   "title": "Watch",
+   "rule": "Every request meets the kernel, so watch there",
+   "question": "How do you see what a container without tools is doing?",
+   "covers": [
+    "07 eBPF",
+    "09 Networking Internals",
+    "12 systemd & Tools",
+    "10 Syscalls, Signals & IPC"
+   ],
+   "notes": "The last part is the yellow line on the border. A program can hide its intentions and erase its logs, but to do anything it must ask the kernel. That is why strace, tcpdump, auditd and the newer security tools all collect their facts there, and why none needs to be inside the image. The modern way is extended Berkeley Packet Filter (eBPF): small programs that the kernel first verifies and then runs at chosen points. They need no change to the application and no kernel module.",
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Hook early to be fast, late to know more",
+     "notes": "An eBPF program is attached to a point where something happens. The earliest is the express data path (XDP), before the kernel has even made a packet buffer. It is very fast, but sees only bytes coming in. Traffic control (TC) comes later, sees whole packets and also works for outgoing ones. Netfilter, used by iptables and nftables, knows connections. Then the packet passes a virtual cable, a veth pair, into the network view of the pod. Only at the last hook does the kernel know which process is asking. Speed also depends on the lookup: old iptables rules are read one by one, while nftables sets and eBPF maps find a Service in about constant time. Heights are illustrative.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 30,
+       "x2": 99,
+       "y2": 30,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 53,
+       "y": 32.8,
+       "text": "way of an incoming packet",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 5,
+       "y1": 30,
+       "x2": 5,
+       "y2": 2,
+       "arrow": true,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "text",
+       "x": 6.5,
+       "y": 2.5,
+       "text": "what the hook knows",
+       "size": 13,
+       "align": "left",
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 10.0,
+       "y": 23.8,
+       "w": 17,
+       "h": 6,
+       "tone": "accent",
+       "round": false,
+       "label": "XDP"
+      },
+      {
+       "k": "text",
+       "x": 18.5,
+       "y": 19,
+       "text": "raw bytes",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 18.5,
+       "y": 21.6,
+       "text": "drop a flood",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 32.5,
+       "y": 18.8,
+       "w": 17,
+       "h": 11,
+       "tone": "accent",
+       "round": false,
+       "label": "TC"
+      },
+      {
+       "k": "text",
+       "x": 41.0,
+       "y": 14,
+       "text": "whole packet",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 41.0,
+       "y": 16.6,
+       "text": "steer, in and out",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 55.0,
+       "y": 13.8,
+       "w": 17,
+       "h": 16,
+       "tone": "accent",
+       "round": false,
+       "label": "netfilter"
+      },
+      {
+       "k": "text",
+       "x": 63.5,
+       "y": 9,
+       "text": "connection",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 63.5,
+       "y": 11.6,
+       "text": "filter, rewrite",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 77.5,
+       "y": 8.8,
+       "w": 17,
+       "h": 21,
+       "tone": "accent",
+       "round": false,
+       "label": "LSM hook"
+      },
+      {
+       "k": "text",
+       "x": 86.0,
+       "y": 4,
+       "text": "process, label",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 86.0,
+       "y": 6.6,
+       "text": "allow or refuse",
+       "size": 13
+      }
+     ],
+     "takeaway": "Drop floods at the door; judge intentions near the process"
+    },
+    {
+     "type": "draw",
+     "title": "An alert tells you, only the kernel can stop it",
+     "notes": "Both tools see the same event: a shell starts in a container that never needs one. Falco sends the event to a program outside the kernel, compares it with rules and raises an alert. By then the shell is running. Tetragon can decide in the kernel and kill the process at that moment. Blocking is stronger but less forgiving, because a wrong rule stops real work, so start with alerts. The rule has one blind spot. With io_uring, a program puts requests in shared memory instead of making one call each, so filters on calls, such as seccomp, cannot see them singly. Many platforms switch it off for that reason. Times are not to scale.",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 56.5,
+       "y1": 1,
+       "x2": 56.5,
+       "y2": 33,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 35,
+       "y": 1.5,
+       "text": "Alert: it has already run",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 1.5,
+       "text": "Enforce: it never gets further",
+       "size": 15,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 8,
+       "text": "attacker’s shell",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 18,
+       "text": "kernel hook",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 28,
+       "text": "watch program",
+       "size": 14,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 16,
+       "y1": 18,
+       "x2": 54,
+       "y2": 18,
+       "tone": "muted",
+       "dash": true,
+       "width": 1.5
+      },
+      {
+       "k": "line",
+       "x1": 16,
+       "y1": 28,
+       "x2": 54,
+       "y2": 28,
+       "tone": "muted",
+       "dash": true,
+       "width": 1.5
+      },
+      {
+       "k": "line",
+       "x1": 60,
+       "y1": 18,
+       "x2": 98,
+       "y2": 18,
+       "tone": "muted",
+       "dash": true,
+       "width": 1.5
+      },
+      {
+       "k": "line",
+       "x1": 60,
+       "y1": 28,
+       "x2": 98,
+       "y2": 28,
+       "tone": "muted",
+       "dash": true,
+       "width": 1.5
+      },
+      {
+       "k": "rect",
+       "x": 16,
+       "y": 5.5,
+       "w": 38,
+       "h": 5,
+       "tone": "dark",
+       "round": false,
+       "label": "runs on"
+      },
+      {
+       "k": "line",
+       "x1": 22,
+       "y1": 11,
+       "x2": 22,
+       "y2": 16.1,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "circle",
+       "cx": 22,
+       "cy": 18,
+       "r": 1.7,
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 23.6,
+       "y1": 19.6,
+       "x2": 31,
+       "y2": 25.3,
+       "arrow": true,
+       "tone": "accent",
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 31.5,
+       "y": 25.5,
+       "w": 13,
+       "h": 5,
+       "tone": "accent",
+       "label": "alert"
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 5.5,
+       "w": 7.6,
+       "h": 5,
+       "tone": "dark",
+       "round": false
+      },
+      {
+       "k": "line",
+       "x1": 65,
+       "y1": 11,
+       "x2": 65,
+       "y2": 16.1,
+       "arrow": true,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "circle",
+       "cx": 65,
+       "cy": 18,
+       "r": 1.7,
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 66.6,
+       "y1": 16.6,
+       "x2": 70,
+       "y2": 10.4,
+       "arrow": true,
+       "tone": "warn",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 71.5,
+       "y": 8,
+       "text": "✕ killed at once",
+       "size": 14,
+       "align": "left",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 66.6,
+       "y1": 19.6,
+       "x2": 74,
+       "y2": 25.3,
+       "arrow": true,
+       "tone": "accent",
+       "width": 3
+      },
+      {
+       "k": "rect",
+       "x": 74.5,
+       "y": 25.5,
+       "w": 13,
+       "h": 5,
+       "tone": "accent",
+       "label": "report"
+      }
+     ],
+     "takeaway": "Start by alerting, then block what never belongs there"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "One break-in meets all six rules",
+   "notes": "A flaw in a web shop lets an attacker start a shell, as the user of the app. Follow the hardened pod first. The shell is reported at once. It sees only its own processes. A setuid file in the image adds no power. A fork bomb stops at the process limit, so the neighbours notice nothing. No socket or folder of the node is mounted. When the pod is deleted, its first process dies and everything else with it. The careless pod runs the same image. There setuid gives root inside, the missing limit hurts the whole node, and a mounted runtime socket gives root on the node. Deleting that pod no longer helps. The image flaw was the same; six settings made the difference.",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "line",
+     "x1": 14,
+     "y1": 21,
+     "x2": 14,
+     "y2": 0.8,
+     "arrow": true,
+     "tone": "dark",
+     "width": 1.5
+    },
+    {
+     "k": "line",
+     "x1": 14,
+     "y1": 21,
+     "x2": 99,
+     "y2": 21,
+     "tone": "dark",
+     "width": 1.5
+    },
+    {
+     "k": "text",
+     "x": 13,
+     "y": 4.5,
+     "text": "root on node",
+     "size": 13,
+     "align": "right"
+    },
+    {
+     "k": "text",
+     "x": 13,
+     "y": 11,
+     "text": "root inside",
+     "size": 13,
+     "align": "right"
+    },
+    {
+     "k": "text",
+     "x": 13,
+     "y": 17.5,
+     "text": "app user",
+     "size": 13,
+     "align": "right"
+    },
+    {
+     "k": "poly",
+     "pts": [
+      [
+       15,
+       17.1
+      ],
+      [
+       47,
+       17.1
+      ],
+      [
+       47,
+       11
+      ],
+      [
+       75,
+       11
+      ],
+      [
+       75,
+       4.5
+      ],
+      [
+       98.5,
+       4.5
+      ]
+     ],
+     "tone": "dark",
+     "width": 4
+    },
+    {
+     "k": "poly",
+     "pts": [
+      [
+       15,
+       18.2
+      ],
+      [
+       89,
+       18.2
+      ]
+     ],
+     "tone": "alt",
+     "width": 5
+    },
+    {
+     "k": "circle",
+     "cx": 89,
+     "cy": 18.2,
+     "r": 1.3,
+     "tone": "alt"
+    },
+    {
+     "k": "text",
+     "x": 58,
+     "y": 8.9,
+     "text": "careless pod",
+     "size": 14,
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "text",
+     "x": 58,
+     "y": 15.8,
+     "text": "hardened pod",
+     "size": 14,
+     "bold": true,
+     "align": "left"
+    },
+    {
+     "k": "text",
+     "x": 91,
+     "y": 17.4,
+     "text": "gone",
+     "size": 13,
+     "align": "left"
+    },
+    {
+     "k": "text",
+     "x": 21.5,
+     "y": 23.2,
+     "text": "opens a shell",
+     "size": 13,
+     "italic": true
+    },
+    {
+     "k": "rect",
+     "x": 15,
+     "y": 25.2,
+     "w": 13,
+     "h": 4.3,
+     "tone": "accent",
+     "size": 14,
+     "label": "Watch"
+    },
+    {
+     "k": "text",
+     "x": 21.5,
+     "y": 31.5,
+     "text": "alert",
+     "size": 13
+    },
+    {
+     "k": "text",
+     "x": 35.5,
+     "y": 23.2,
+     "text": "looks around",
+     "size": 13,
+     "italic": true
+    },
+    {
+     "k": "rect",
+     "x": 29,
+     "y": 25.2,
+     "w": 13,
+     "h": 4.3,
+     "tone": "primary",
+     "size": 14,
+     "label": "View"
+    },
+    {
+     "k": "text",
+     "x": 35.5,
+     "y": 31.5,
+     "text": "sees itself",
+     "size": 13
+    },
+    {
+     "k": "text",
+     "x": 49.5,
+     "y": 23.2,
+     "text": "runs setuid file",
+     "size": 13,
+     "italic": true
+    },
+    {
+     "k": "rect",
+     "x": 43,
+     "y": 25.2,
+     "w": 13,
+     "h": 4.3,
+     "tone": "warn",
+     "size": 14,
+     "label": "Checks"
+    },
+    {
+     "k": "text",
+     "x": 49.5,
+     "y": 31.5,
+     "text": "no gain",
+     "size": 13
+    },
+    {
+     "k": "text",
+     "x": 63.5,
+     "y": 23.2,
+     "text": "fork bomb",
+     "size": 13,
+     "italic": true
+    },
+    {
+     "k": "rect",
+     "x": 57,
+     "y": 25.2,
+     "w": 13,
+     "h": 4.3,
+     "tone": "alt",
+     "size": 14,
+     "label": "Share"
+    },
+    {
+     "k": "text",
+     "x": 63.5,
+     "y": 31.5,
+     "text": "capped",
+     "size": 13
+    },
+    {
+     "k": "text",
+     "x": 77.5,
+     "y": 23.2,
+     "text": "seeks a socket",
+     "size": 13,
+     "italic": true
+    },
+    {
+     "k": "rect",
+     "x": 71,
+     "y": 25.2,
+     "w": 13,
+     "h": 4.3,
+     "tone": "white",
+     "size": 14,
+     "label": "Ways out"
+    },
+    {
+     "k": "text",
+     "x": 77.5,
+     "y": 31.5,
+     "text": "none shared",
+     "size": 13
+    },
+    {
+     "k": "text",
+     "x": 91.5,
+     "y": 23.2,
+     "text": "pod deleted",
+     "size": 13,
+     "italic": true
+    },
+    {
+     "k": "rect",
+     "x": 85,
+     "y": 25.2,
+     "w": 13,
+     "h": 4.3,
+     "tone": "dark",
+     "size": 14,
+     "label": "Process"
+    },
+    {
+     "k": "text",
+     "x": 91.5,
+     "y": 31.5,
+     "text": "all die",
+     "size": 13
+    }
+   ],
+   "takeaway": "The flaw was the same in both; only what the kernel was told differs"
+  },
+  {
+   "type": "table",
+   "title": "Every symptom points to one rule",
+   "takeaway": "Name the rule first, then choose the tool",
+   "header": [
+    "You see",
+    "Rule at work",
+    "Look at"
+   ],
+   "widths": [
+    3.9,
+    4.4,
+    3.8
+   ],
+   "rows": [
+    [
+     "**Pod needs 30 s to stop**",
+     "**Process**: 1 is deaf",
+     "who is process 1"
+    ],
+    [
+     "**No tools in the image**",
+     "**View**: borrow it",
+     "nsenter"
+    ],
+    [
+     "**“Operation not permitted”**",
+     "**Checks**: one said no",
+     "CapEff, then the log"
+    ],
+    [
+     "**Slow on a quiet node**",
+     "**Share**: budget used up",
+     "throttled time"
+    ],
+    [
+     "**Runtime socket in a pod**",
+     "**Ways out**: node root",
+     "remove it"
+    ]
+   ],
+   "notes": "Use the picture as a search plan. Read the symptom, name the rule, and the tool follows. The line CapEff in /proc/PID/status shows the powers a process has now, and strace shows which call failed. If the power is there, a label or the call filter refused. Exit code 137 means SIGKILL: after a long stop it is the end of the grace period, and with OOMKilled it is memory. One more puzzle follows from processes: a disk that df calls full while du finds little. A process still holds a deleted file open, and lsof shows which one. The last row is not a fault message, but it is the most urgent line in this table."
+  }
+ ],
+ "leftOut": {
+  "01 Processes & Scheduling: CFS and EEVDF, nice values, thread details": "the idea of weighted turns is on the CPU slide; the algorithm names change nothing in the picture",
+  "02 Memory: TLB, huge pages, page faults, stack and heap, mmap": "performance detail below the level of this picture",
+  "03 Namespaces: UTS, IPC, cgroup and time namespaces": "the same table idea again; four more names add no rule",
+  "04 Cgroups: systemd driver, delegation, version 1 support dates": "set-up detail and version facts; only the version 1 escape serves the whole",
+  "05 Capabilities & Privilege: inheritable and ambient sets, file capabilities": "specialist detail; ceiling and no way back up are kept",
+  "06 LSM & Seccomp: SELinux and AppArmor modes, tools and distributions": "product knowledge; both are one check in the picture",
+  "07 eBPF: CO-RE, bpftool, bpftrace, map types, CAP_BPF": "for people who write eBPF programs",
+  "08 Filesystems & Storage: inodes, links, journaling, /sys": "general file system knowledge that no rule here explains",
+  "09 Networking Internals: bridges and kube-proxy modes": "told in the Networking and Kubernetes decks; only the lookup cost is kept in the notes",
+  "10 Syscalls, Signals & IPC: mutexes, deadlock, pipes, epoll": "programming inside one process; a subject of its own",
+  "11 Container Runtimes & Breakouts: OCI, CRI, dockershim, image provenance": "standards and history; image trust acts before the kernel is involved",
+  "12 systemd & Tools: unit types, journald, perf, auditd": "administration of the node; the tools kept are in the symptom table"
+ }
+}

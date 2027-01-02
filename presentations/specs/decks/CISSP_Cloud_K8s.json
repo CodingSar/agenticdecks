@@ -1,0 +1,4668 @@
+{
+ "deck": "CISSP_Cloud_K8s",
+ "title": "Security for Cloud and Kubernetes",
+ "thesis": "Put a check on every path to what has value, and be ready for the day a check fails",
+ "model": {
+  "title": "Every road to value has a check, and checks can fail",
+  "w": 100,
+  "h": 35,
+  "takeaway": "Ask: what is it worth, who proves it, which path is open, and what if it works?",
+  "notes": "This is the whole subject in one drawing. In the middle are the things with value: data, systems and services. An owner, in yellow, decides what they are worth and how much risk is acceptable. People, programs and machines want to reach them. They bring a claim, signed by an issuer, and a check decides on it. The dashed red line is the danger: a way round the check. Copies lie outside the reach of the check, so only a key protects them. Any check can fail, and then it matters how quickly you notice, contain and restore. The eight exam domains all live somewhere in this picture.",
+  "items": [
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 11,
+    "w": 13,
+    "h": 12,
+    "tone": "muted",
+    "label": "People, code, machines",
+    "size": 14,
+    "part": [
+     "proof",
+     "check"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 17,
+    "y": 0,
+    "w": 13,
+    "h": 6,
+    "tone": "alt",
+    "label": "Issuer",
+    "size": 14,
+    "part": "proof"
+   },
+   {
+    "k": "line",
+    "x1": 23.5,
+    "y1": 6.5,
+    "x2": 23.5,
+    "y2": 12.5,
+    "tone": "alt",
+    "width": 3,
+    "arrow": true,
+    "part": "proof"
+   },
+   {
+    "k": "line",
+    "x1": 13.5,
+    "y1": 17,
+    "x2": 16.6,
+    "y2": 17,
+    "tone": "alt",
+    "width": 3,
+    "part": "proof"
+   },
+   {
+    "k": "rect",
+    "x": 17,
+    "y": 13,
+    "w": 13,
+    "h": 8,
+    "tone": "alt",
+    "label": "Signed claim",
+    "size": 14,
+    "part": "proof"
+   },
+   {
+    "k": "line",
+    "x1": 30.5,
+    "y1": 17,
+    "x2": 34.5,
+    "y2": 17,
+    "tone": "alt",
+    "width": 3,
+    "arrow": true,
+    "part": "proof"
+   },
+   {
+    "k": "rect",
+    "x": 35,
+    "y": 10,
+    "w": 7,
+    "h": 14,
+    "tone": "warn",
+    "label": "Check",
+    "size": 14,
+    "part": "check"
+   },
+   {
+    "k": "line",
+    "x1": 42.5,
+    "y1": 17,
+    "x2": 46.5,
+    "y2": 17,
+    "tone": "warn",
+    "width": 3,
+    "arrow": true,
+    "part": "check"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      6.5,
+      23.5
+     ],
+     [
+      6.5,
+      27
+     ],
+     [
+      48.5,
+      27
+     ],
+     [
+      48.5,
+      25.5
+     ]
+    ],
+    "tone": "warn",
+    "dash": true,
+    "width": 2.5,
+    "part": "check"
+   },
+   {
+    "k": "line",
+    "x1": 48.5,
+    "y1": 26.5,
+    "x2": 48.5,
+    "y2": 24.5,
+    "tone": "warn",
+    "width": 2.5,
+    "arrow": true,
+    "part": "check"
+   },
+   {
+    "k": "text",
+    "x": 26,
+    "y": 28.7,
+    "text": "a way round",
+    "size": 13,
+    "italic": true,
+    "tone": "warn",
+    "part": "check"
+   },
+   {
+    "k": "rect",
+    "x": 47,
+    "y": 0,
+    "w": 21,
+    "h": 6,
+    "tone": "accent",
+    "label": "Owner",
+    "size": 14,
+    "part": "worth"
+   },
+   {
+    "k": "line",
+    "x1": 57.5,
+    "y1": 6.5,
+    "x2": 57.5,
+    "y2": 9.6,
+    "tone": "accent",
+    "width": 3,
+    "arrow": true,
+    "part": "worth"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      46.5,
+      3
+     ],
+     [
+      38.5,
+      3
+     ],
+     [
+      38.5,
+      8
+     ]
+    ],
+    "tone": "accent",
+    "width": 3,
+    "part": "worth"
+   },
+   {
+    "k": "line",
+    "x1": 38.5,
+    "y1": 7,
+    "x2": 38.5,
+    "y2": 9.6,
+    "tone": "accent",
+    "width": 3,
+    "arrow": true,
+    "part": "worth"
+   },
+   {
+    "k": "text",
+    "x": 42.5,
+    "y": 1.3,
+    "text": "rules",
+    "size": 13,
+    "italic": true,
+    "part": "worth"
+   },
+   {
+    "k": "rect",
+    "x": 47,
+    "y": 10,
+    "w": 21,
+    "h": 14,
+    "tone": "light",
+    "part": [
+     "worth",
+     "check",
+     "key",
+     "fail"
+    ]
+   },
+   {
+    "k": "text",
+    "x": 57.5,
+    "y": 12.2,
+    "text": "What has value",
+    "size": 14,
+    "bold": true,
+    "part": [
+     "worth",
+     "check",
+     "key",
+     "fail"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 49,
+    "y": 14.5,
+    "w": 5,
+    "h": 3.8,
+    "tone": "white",
+    "part": [
+     "worth",
+     "check",
+     "fail"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 49,
+    "y": 19.1,
+    "w": 5,
+    "h": 3.8,
+    "tone": "dark",
+    "part": "fail"
+   },
+   {
+    "k": "rect",
+    "x": 55,
+    "y": 14.5,
+    "w": 5,
+    "h": 3.8,
+    "tone": "white",
+    "part": [
+     "worth",
+     "check",
+     "fail"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 55,
+    "y": 19.1,
+    "w": 5,
+    "h": 3.8,
+    "tone": "white",
+    "part": [
+     "worth",
+     "check",
+     "fail"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 61,
+    "y": 14.5,
+    "w": 5,
+    "h": 3.8,
+    "tone": "white",
+    "part": [
+     "worth",
+     "check",
+     "fail"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 61,
+    "y": 19.1,
+    "w": 5,
+    "h": 3.8,
+    "tone": "white",
+    "part": [
+     "worth",
+     "check",
+     "fail"
+    ]
+   },
+   {
+    "k": "line",
+    "x1": 68.5,
+    "y1": 17,
+    "x2": 79.5,
+    "y2": 17,
+    "tone": "primary",
+    "width": 3,
+    "arrow": true,
+    "part": "key"
+   },
+   {
+    "k": "text",
+    "x": 74,
+    "y": 15.2,
+    "text": "copies",
+    "size": 13,
+    "italic": true,
+    "part": "key"
+   },
+   {
+    "k": "circle",
+    "cx": 90,
+    "cy": 3.2,
+    "r": 3.2,
+    "tone": "primary",
+    "label": "Key",
+    "size": 14,
+    "part": "key"
+   },
+   {
+    "k": "line",
+    "x1": 90,
+    "y1": 6.8,
+    "x2": 90,
+    "y2": 9.6,
+    "tone": "primary",
+    "width": 3,
+    "arrow": true,
+    "part": "key"
+   },
+   {
+    "k": "rect",
+    "x": 80,
+    "y": 10,
+    "w": 20,
+    "h": 14,
+    "tone": "primary",
+    "label": "Disk, cable, backup, cloud",
+    "size": 14,
+    "part": "key"
+   },
+   {
+    "k": "rect",
+    "x": 50,
+    "y": 29,
+    "w": 12,
+    "h": 6,
+    "tone": "dark",
+    "label": "Notice",
+    "size": 14,
+    "part": "fail"
+   },
+   {
+    "k": "rect",
+    "x": 66,
+    "y": 29,
+    "w": 12,
+    "h": 6,
+    "tone": "dark",
+    "label": "Contain",
+    "size": 14,
+    "part": "fail"
+   },
+   {
+    "k": "rect",
+    "x": 82,
+    "y": 29,
+    "w": 12,
+    "h": 6,
+    "tone": "dark",
+    "label": "Restore",
+    "size": 14,
+    "part": "fail"
+   },
+   {
+    "k": "line",
+    "x1": 55,
+    "y1": 24.5,
+    "x2": 55,
+    "y2": 28.6,
+    "tone": "dark",
+    "width": 3,
+    "arrow": true,
+    "part": "fail"
+   },
+   {
+    "k": "line",
+    "x1": 62.3,
+    "y1": 32,
+    "x2": 65.7,
+    "y2": 32,
+    "tone": "dark",
+    "width": 3,
+    "arrow": true,
+    "part": "fail"
+   },
+   {
+    "k": "line",
+    "x1": 78.3,
+    "y1": 32,
+    "x2": 81.7,
+    "y2": 32,
+    "tone": "dark",
+    "width": 3,
+    "arrow": true,
+    "part": "fail"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      84,
+      28.7
+     ],
+     [
+      84,
+      26.5
+     ],
+     [
+      65,
+      26.5
+     ],
+     [
+      65,
+      25.5
+     ]
+    ],
+    "tone": "dark",
+    "width": 3,
+    "part": "fail"
+   },
+   {
+    "k": "line",
+    "x1": 65,
+    "y1": 26.3,
+    "x2": 65,
+    "y2": 24.5,
+    "tone": "dark",
+    "width": 3,
+    "arrow": true,
+    "part": "fail"
+   },
+   {
+    "k": "line",
+    "x1": 91,
+    "y1": 24.5,
+    "x2": 91,
+    "y2": 28.6,
+    "tone": "dark",
+    "width": 3,
+    "arrow": true,
+    "part": "fail"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "worth",
+   "title": "Worth",
+   "rule": "A control must save more than it costs",
+   "question": "How much security is enough?",
+   "covers": [
+    "01 Security & Risk Management",
+    "02 Asset Security"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "A €20,000 control that saves €45,000 is worth it",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 6,
+       "w": 12,
+       "h": 24,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 25.2,
+       "w": 12,
+       "h": 4.8,
+       "tone": "accent",
+       "label": "20%",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 10,
+       "y": 4,
+       "text": "Value",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 10,
+       "y": 14,
+       "text": "€500,000",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 17,
+       "y1": 27.6,
+       "x2": 26,
+       "y2": 27.6,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 21.5,
+       "y": 24,
+       "text": "one outage",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 27,
+       "y": 25.2,
+       "w": 12,
+       "h": 4.8,
+       "tone": "accent",
+       "label": "€100,000",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 40,
+       "y1": 27.6,
+       "x2": 49,
+       "y2": 27.6,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 44.5,
+       "y": 24,
+       "text": "every 2 years",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 50,
+       "y": 27.6,
+       "w": 12,
+       "h": 2.4,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 25.5,
+       "text": "€50,000 a year",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 27.6,
+       "x2": 70,
+       "y2": 6,
+       "tone": "muted",
+       "width": 1.25,
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 30,
+       "x2": 70,
+       "y2": 30,
+       "tone": "muted",
+       "width": 1.25,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 11,
+       "text": "10 × larger",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 6,
+       "w": 11,
+       "h": 24,
+       "tone": "accent",
+       "label": "€50,000",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 75.5,
+       "y": 4,
+       "text": "Without",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 85,
+       "y": 27.6,
+       "w": 11,
+       "h": 2.4,
+       "tone": "accent",
+       "label": "€5,000",
+       "size": 12
+      },
+      {
+       "k": "rect",
+       "x": 85,
+       "y": 18,
+       "w": 11,
+       "h": 9.6,
+       "tone": "muted",
+       "label": "€20,000 control",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 85,
+       "y": 6,
+       "w": 11,
+       "h": 12,
+       "tone": "white",
+       "label": "€25,000 saved",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 90.5,
+       "y": 4,
+       "text": "With",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 10,
+       "y": 32.3,
+       "text": "what you have",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 33,
+       "y": 32.3,
+       "text": "loss each time",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 32.3,
+       "text": "loss per year",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 32.3,
+       "text": "cost per year",
+       "size": 13
+      }
+     ],
+     "notes": "Risk becomes a price when you multiply three numbers. A cluster is worth €500,000. One outage costs a fifth of that, so the single loss expectancy is €100,000. It happens once in two years, so the annualised loss expectancy is €50,000 a year. A second cluster for high availability costs €20,000 a year and brings the expected loss down to €5,000. It removes €45,000 and so leaves a net gain of €25,000. Now the same formula forbids a control of €60,000, however good it is. The numbers are estimates. Where data is missing, teams use high, medium and low instead: faster, but more subjective.",
+     "takeaway": "Loss before − loss after − cost of the control must be above zero"
+    },
+    {
+     "type": "draw",
+     "title": "Four answers to a risk are four moves on one map",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 3.5,
+       "w": 84,
+       "h": 25.5,
+       "tone": "white",
+       "line": false
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         14.0,
+         3.5
+        ],
+        [
+         98.0,
+         29.0
+        ],
+        [
+         14.0,
+         29.0
+        ]
+       ],
+       "tone": "accent",
+       "closed": true,
+       "see": 70,
+       "line": false
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 29,
+       "x2": 99,
+       "y2": 29,
+       "tone": "dark",
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 29,
+       "x2": 14,
+       "y2": 2,
+       "tone": "dark",
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 14.0,
+       "y1": 3.5,
+       "x2": 98.0,
+       "y2": 29.0,
+       "tone": "accent",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 18.0,
+       "y": 31,
+       "text": "once in 100 years",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 42.0,
+       "y": 31,
+       "text": "10 years",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 70.0,
+       "y": 31,
+       "text": "every year",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 95.0,
+       "y": 31,
+       "text": "10 × a year",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 12.8,
+       "y": 29.0,
+       "text": "€1,000",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 12.8,
+       "y": 20.5,
+       "text": "€10,000",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 12.8,
+       "y": 12.0,
+       "text": "€100,000",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 12.8,
+       "y": 3.5,
+       "text": "€1 million",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 1,
+       "text": "loss each time",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 98,
+       "y": 33.3,
+       "text": "how often",
+       "size": 13,
+       "italic": true,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 59.97116012140852,
+       "y1": 12.0,
+       "x2": 35.071160121408525,
+       "y2": 12.0,
+       "tone": "dark",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 61.571160121408525,
+       "y1": 13.7,
+       "x2": 61.571160121408525,
+       "y2": 19.0,
+       "tone": "dark",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "circle",
+       "cx": 61.571160121408525,
+       "cy": 12.0,
+       "r": 1.3,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 33.571160121408525,
+       "cy": 12.0,
+       "r": 1.1,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 61.571160121408525,
+       "cy": 20.5,
+       "r": 1.1,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 51.571160121408525,
+       "y": 10.0,
+       "text": "Mitigate: make it rarer",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 63.571160121408525,
+       "y": 16.092631511037958,
+       "text": "Transfer: an insurer pays most of it",
+       "size": 14,
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "circle",
+       "cx": 83.35939513215055,
+       "cy": 6.058754963143841,
+       "r": 1.3,
+       "tone": "white",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 80.85939513215055,
+       "y": 6.058754963143841,
+       "text": "Avoid: stop doing it",
+       "size": 14,
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "circle",
+       "cx": 33.571160121408525,
+       "cy": 23.88249007371232,
+       "r": 1.1,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 35.77116012140853,
+       "y": 23.88249007371232,
+       "text": "Accept: small enough",
+       "size": 14,
+       "bold": true,
+       "align": "left"
+      }
+     ],
+     "notes": "Every risk is a point: how often it happens and what it costs each time. Along the yellow line the yearly loss is the same, here €10,000. Below it the owner is willing to live with the risk. Mitigation makes an event rarer or smaller. Transfer, by insurance or contract, lowers your bill but not the outage itself. Avoiding means that you stop the activity, so the point disappears. Acceptance is for what already lies below the line, and senior management signs for it. Ignoring a point above the line is not a fifth answer. The red point is the outage from the last slide; the other points are illustrative.",
+     "takeaway": "What remains below the line is a decision with a name under it"
+    },
+    {
+     "type": "table",
+     "title": "You can hand over the work, not the responsibility",
+     "header": [
+      "What is at stake",
+      "Stays responsible",
+      "Does the work"
+     ],
+     "widths": [
+      4,
+      4,
+      4
+     ],
+     "rows": [
+      [
+       "**Data and its label**",
+       "data owner",
+       "custodian, often the platform team"
+      ],
+      [
+       "**Personal data**",
+       "controller: decides why",
+       "processor: the cloud provider"
+      ],
+      [
+       "**Your workloads in the cloud**",
+       "you",
+       "provider, for the layers below"
+      ],
+      [
+       "**Cyber risk as a whole**",
+       "management body",
+       "security team"
+      ]
+     ],
+     "takeaway": "Finding a risk is diligence; acting on it is care, and you owe both",
+     "notes": "Value needs someone who can decide about it. The owner sets the classification when data is created, because the label steers every later step: storing, sharing and destroying. The custodian carries out the protection. The same split returns everywhere. Under the General Data Protection Regulation (GDPR) a cloud provider processes personal data for you, but you remain the controller. Under the European directive NIS2 the management body must approve measures, be trained and can be held liable. A firm that scans every month but never patches shows the gap. It did its due diligence, since it knew the risk, and failed in due care."
+    }
+   ],
+   "notes": "The first part is the yellow box. Before any technique comes a decision: what is this worth, and to whom? Confidentiality, integrity and availability are three ways in which value can be lost, by leaking, by alteration and by being out of reach. You cannot protect what you do not know you have, so an inventory with an owner and a label for each item comes first. From value follows the budget, the rules for the check, and the loss that remains and that somebody must accept."
+  },
+  {
+   "key": "proof",
+   "title": "Proof",
+   "rule": "Trust a signed claim, and let it expire soon",
+   "question": "How does a system know who or what it is dealing with?",
+   "covers": [
+    "03 Security Architecture & Engineering",
+    "05 Identity & Access Management",
+    "08 Software Development Security"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "One pattern stands behind every login",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 1,
+       "w": 18,
+       "h": 7,
+       "tone": "alt",
+       "label": "Issuer",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 25,
+       "w": 15,
+       "h": 7,
+       "tone": "muted",
+       "label": "Who asks",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 31,
+       "y": 25,
+       "w": 15,
+       "h": 7,
+       "tone": "warn",
+       "label": "Check",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 5,
+       "y1": 24.5,
+       "x2": 15.5,
+       "y2": 8.6,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 7.5,
+       "y": 14,
+       "text": "1 proves",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 7.5,
+       "y": 16,
+       "text": "itself once",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 20.5,
+       "y1": 8.6,
+       "x2": 10.5,
+       "y2": 24.5,
+       "tone": "alt",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 18,
+       "y": 18.5,
+       "text": "2 signed claim",
+       "size": 13,
+       "align": "left",
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 15.5,
+       "y1": 28.5,
+       "x2": 30.5,
+       "y2": 28.5,
+       "tone": "alt",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 23,
+       "y": 31,
+       "text": "3 shows claim",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 38.5,
+       "y1": 24.5,
+       "x2": 30,
+       "y2": 8.6,
+       "tone": "warn",
+       "width": 2,
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 14,
+       "text": "trusts",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 60.5,
+       "y": 1.5,
+       "text": "Who asks",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 1.5,
+       "text": "Issuer",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 93,
+       "y": 1.5,
+       "text": "Claim",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 4,
+       "w": 15,
+       "h": 5,
+       "tone": "muted",
+       "label": "Employee",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 69.5,
+       "y": 4,
+       "w": 17,
+       "h": 5,
+       "tone": "alt",
+       "label": "Identity provider",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 4,
+       "w": 12,
+       "h": 5,
+       "tone": "white",
+       "label": "ID token",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 10,
+       "w": 15,
+       "h": 5,
+       "tone": "muted",
+       "label": "Office computer",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 69.5,
+       "y": 10,
+       "w": 17,
+       "h": 5,
+       "tone": "alt",
+       "label": "Kerberos centre",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 10,
+       "w": 12,
+       "h": 5,
+       "tone": "white",
+       "label": "Ticket",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 16,
+       "w": 15,
+       "h": 5,
+       "tone": "muted",
+       "label": "Website",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 69.5,
+       "y": 16,
+       "w": 17,
+       "h": 5,
+       "tone": "alt",
+       "label": "Certificate authority",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 16,
+       "w": 12,
+       "h": 5,
+       "tone": "white",
+       "label": "Certificate",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 22,
+       "w": 15,
+       "h": 5,
+       "tone": "muted",
+       "label": "Container image",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 69.5,
+       "y": 22,
+       "w": 17,
+       "h": 5,
+       "tone": "alt",
+       "label": "Build pipeline",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 22,
+       "w": 12,
+       "h": 5,
+       "tone": "white",
+       "label": "Signature",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 28,
+       "w": 15,
+       "h": 5,
+       "tone": "muted",
+       "label": "Pod",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 69.5,
+       "y": 28,
+       "w": 17,
+       "h": 5,
+       "tone": "alt",
+       "label": "Cluster",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 28,
+       "w": 12,
+       "h": 5,
+       "tone": "white",
+       "label": "Short-lived token",
+       "size": 13
+      }
+     ],
+     "notes": "Most systems do not know you. They know an issuer that does. You prove yourself once to the issuer, receive a claim that nobody else can make, and show it to each check. A person gets an ID token from an identity provider through OpenID Connect (OIDC), and a container image gets a signature from its build pipeline. Kerberos seals its tickets with shared keys instead of signatures, but the roles are the same. This tells you where attackers go: to the issuer. The Kerberos key centre, the identity provider, the certificate authority and the pipeline each unlock everything that trusts them. It also explains why OAuth 2.0 alone is no login: its token says what a program may do, not who you are.",
+     "takeaway": "So the issuer is the prize: who owns it can be anyone"
+    },
+    {
+     "type": "draw",
+     "title": "A proof is as strong as the few who could make it",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0.0,
+       "y": 0.5,
+       "w": 31,
+       "h": 33.5,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 3.4,
+       "text": "Hash",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "k": "circle",
+       "cx": 5.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 12.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 19.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 26.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 5.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 12.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 19.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 26.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 22.5,
+       "text": "made by: anyone",
+       "size": 16,
+       "bold": true,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 28.5,
+       "text": "unchanged",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34.5,
+       "y": 0.5,
+       "w": 31,
+       "h": 33.5,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 50.0,
+       "y": 3.4,
+       "text": "Shared key (HMAC)",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "k": "circle",
+       "cx": 39.5,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 46.5,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 53.5,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 60.5,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 39.5,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 46.5,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 53.5,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 60.5,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "text",
+       "x": 50.0,
+       "y": 22.5,
+       "text": "made by: one of two",
+       "size": 16,
+       "bold": true,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 50.0,
+       "y": 28.5,
+       "text": "unchanged, from one of us",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 0.5,
+       "w": 31,
+       "h": 33.5,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 84.5,
+       "y": 3.4,
+       "text": "Signature",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "k": "circle",
+       "cx": 74.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 81.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 88.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 95.0,
+       "cy": 10,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 74.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 81.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 88.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "circle",
+       "cx": 95.0,
+       "cy": 17,
+       "r": 2.3,
+       "tone": "muted",
+       "see": 30
+      },
+      {
+       "k": "text",
+       "x": 84.5,
+       "y": 22.5,
+       "text": "made by: only her",
+       "size": 16,
+       "bold": true,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 84.5,
+       "y": 28.5,
+       "text": "unchanged, from her, undeniable",
+       "size": 14
+      }
+     ],
+     "notes": "To compare these three, ask one question: who could have made this proof? Anyone can compute a hash, so a hash only shows that data did not change, and only if you got the hash itself from a place you trust. A hash-based message authentication code (HMAC) needs a shared secret. The receiver knows that it came from the other side, but cannot convince a judge, because both could have made it. A digital signature needs a private key that one party holds. That gives non-repudiation: the signer cannot deny it later. This is why an image is pinned by its hash but trusted because of its signature.",
+     "takeaway": "Count the possible makers and you know what a proof is worth"
+    },
+    {
+     "type": "draw",
+     "title": "Standing rights pile up, borrowed rights expire",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 14.5,
+       "y": 7.5,
+       "text": "Standing rights",
+       "size": 14,
+       "bold": true,
+       "align": "right",
+       "w": 14
+      },
+      {
+       "k": "text",
+       "x": 14.5,
+       "y": 26.7,
+       "text": "Borrowed rights",
+       "size": 14,
+       "bold": true,
+       "align": "right",
+       "w": 14
+      },
+      {
+       "k": "rect",
+       "x": 17,
+       "y": 13,
+       "w": 20,
+       "h": 4.5,
+       "tone": "alt",
+       "label": "job 1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 37,
+       "y": 13,
+       "w": 46,
+       "h": 4.5,
+       "tone": "light",
+       "label": "kept",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 37,
+       "y": 8,
+       "w": 21,
+       "h": 4.5,
+       "tone": "alt",
+       "label": "job 2",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 8,
+       "w": 25,
+       "h": 4.5,
+       "tone": "light",
+       "label": "kept",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 3,
+       "w": 25,
+       "h": 4.5,
+       "tone": "alt",
+       "label": "job 3",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 17,
+       "y1": 18,
+       "x2": 83,
+       "y2": 18,
+       "tone": "dark",
+       "width": 1.5
+      },
+      {
+       "k": "line",
+       "x1": 17,
+       "y1": 29.5,
+       "x2": 83,
+       "y2": 29.5,
+       "tone": "dark",
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 32,
+       "text": "time",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "rect",
+       "x": 21,
+       "y": 25,
+       "w": 1.8,
+       "h": 4.3,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 25,
+       "w": 1.8,
+       "h": 4.3,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 44,
+       "y": 25,
+       "w": 1.8,
+       "h": 4.3,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 25,
+       "w": 1.8,
+       "h": 4.3,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 63,
+       "y": 25,
+       "w": 1.8,
+       "h": 4.3,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 71,
+       "y": 25,
+       "w": 1.8,
+       "h": 4.3,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 47,
+       "y": 22.7,
+       "text": "one hour, for one task",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "line",
+       "x1": 78,
+       "y1": 1,
+       "x2": 78,
+       "y2": 31,
+       "tone": "warn",
+       "width": 2.5,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 33.2,
+       "text": "login stolen here",
+       "size": 13,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 10,
+       "text": "thief gets three jobs",
+       "size": 14,
+       "align": "left",
+       "w": 14,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 26.5,
+       "text": "thief gets nothing",
+       "size": 14,
+       "align": "left",
+       "w": 14,
+       "bold": true
+      }
+     ],
+     "notes": "People change jobs. New rights are added at once, because work stops without them. Nobody complains about old rights, so they stay. This is privilege creep, and periodic reviews only trim it afterwards. Just-in-time access turns the default round: rights are requested, recorded and expire by themselves. The same idea protects machines. A static cloud key in a Kubernetes Secret works until someone notices the theft. With workload identity federation a pod exchanges a short-lived token, so there is little to steal. Certificates that live for hours make revocation lists almost unnecessary. The price is automation: if renewal fails, everything stops. Keep one sealed emergency account for the day the issuer is down.",
+     "takeaway": "A short life does for free what a review must do by hand"
+    }
+   ],
+   "notes": "The second part is the teal line. A network address or a name proves nothing, so each request carries a claim that can be verified. People prove themselves by something they know, have or are. Two of the same kind, such as a password and a security question, count as one. Programs, machines and software packages need the same treatment: an identity of their own and a signature. Ask two things of any claim: who signed it, and when does it stop working?"
+  },
+  {
+   "key": "check",
+   "title": "Check",
+   "rule": "One way round a check cancels the check",
+   "question": "Why do strong locks still fail to stop attackers?",
+   "covers": [
+    "03 Security Architecture & Engineering",
+    "04 Communication & Network Security",
+    "06 Security Assessment & Testing",
+    "08 Software Development Security"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The attacker takes the door that nobody guards",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4,
+       "w": 13,
+       "h": 30,
+       "tone": "muted",
+       "label": "Attacker",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 84,
+       "y": 4,
+       "w": 16,
+       "h": 30,
+       "tone": "light",
+       "label": "The state of the cluster",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 1.3,
+       "text": "Path",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 63,
+       "y": 1.3,
+       "text": "What stands there",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 5.6,
+       "text": "the front door",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 13.6,
+       "y1": 7.5,
+       "x2": 46.4,
+       "y2": 7.5,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 47,
+       "y": 4.5,
+       "w": 32,
+       "h": 6,
+       "tone": "warn",
+       "label": "API server: who, may, safe?",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 13.4,
+       "text": "straight to the database",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 13.6,
+       "y1": 15.3,
+       "x2": 46.4,
+       "y2": 15.3,
+       "tone": "warn",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 79.4,
+       "y1": 15.3,
+       "x2": 83.5,
+       "y2": 15.3,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 47,
+       "y": 12.8,
+       "w": 32,
+       "h": 5,
+       "tone": "white",
+       "label": "nothing",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 21.200000000000003,
+       "text": "log in on a machine",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 13.6,
+       "y1": 23.1,
+       "x2": 46.4,
+       "y2": 23.1,
+       "tone": "warn",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 79.4,
+       "y1": 23.1,
+       "x2": 83.5,
+       "y2": 23.1,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 47,
+       "y": 20.6,
+       "w": 32,
+       "h": 5,
+       "tone": "white",
+       "label": "nothing",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 29.0,
+       "text": "safety check is down",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 13.6,
+       "y1": 30.9,
+       "x2": 46.4,
+       "y2": 30.9,
+       "tone": "warn",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 79.4,
+       "y1": 30.9,
+       "x2": 83.5,
+       "y2": 30.9,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 47,
+       "y": 28.4,
+       "w": 32,
+       "h": 5,
+       "tone": "white",
+       "label": "set to let all through",
+       "size": 14,
+       "dash": true
+      }
+     ],
+     "notes": "A reference monitor is the ideal check: every access passes it, nobody can alter it, and it is small enough to verify. The Kubernetes API server comes close, with authentication, authorisation and admission in a row. But it protects only the traffic that comes its way. Direct access to the etcd database, a login on a node, or an admission webhook set to Ignore that is down at the moment all lead to the same place. Failing closed is safer, but then legitimate releases also stop, so run that check in several copies. GitOps uses the same rule for change: the only way to production is a reviewed request, and drift detection looks for side doors.",
+     "takeaway": "A good check is always asked, cannot be altered and is small enough to verify"
+    },
+    {
+     "type": "draw",
+     "title": "A trusted program can be talked into doing harm",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 3.5,
+       "w": 5,
+       "h": 30.5,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 30.5,
+       "y": 1.4,
+       "text": "Login: fine",
+       "size": 14,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 1.4,
+       "text": "The request",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 46.5,
+       "y": 1.4,
+       "text": "Trusted program",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 69.5,
+       "y": 1.4,
+       "text": "Missing check",
+       "size": 14,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 92,
+       "y": 1.4,
+       "text": "Result",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 5.0,
+       "w": 24,
+       "h": 7,
+       "tone": "muted",
+       "label": "“Show order 124”",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 8.5,
+       "x2": 27.7,
+       "y2": 8.5,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 33.4,
+       "y1": 8.5,
+       "x2": 37.6,
+       "y2": 8.5,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 5.0,
+       "w": 17,
+       "h": 7,
+       "tone": "white",
+       "label": "Order service",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 55.5,
+       "y1": 8.5,
+       "x2": 84,
+       "y2": 8.5,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 59,
+       "y": 5.0,
+       "w": 21,
+       "h": 7,
+       "tone": "white",
+       "label": "Is it your order?",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 5.0,
+       "w": 15.5,
+       "h": 7,
+       "tone": "light",
+       "label": "A stranger’s order",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 15.2,
+       "w": 24,
+       "h": 7,
+       "tone": "muted",
+       "label": "“Fetch this address”",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 18.7,
+       "x2": 27.7,
+       "y2": 18.7,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 33.4,
+       "y1": 18.7,
+       "x2": 37.6,
+       "y2": 18.7,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 15.2,
+       "w": 17,
+       "h": 7,
+       "tone": "white",
+       "label": "Web server",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 55.5,
+       "y1": 18.7,
+       "x2": 84,
+       "y2": 18.7,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 59,
+       "y": 15.2,
+       "w": 21,
+       "h": 7,
+       "tone": "white",
+       "label": "Is that address allowed?",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 15.2,
+       "w": 15.5,
+       "h": 7,
+       "tone": "light",
+       "label": "Cloud keys leak",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 25.4,
+       "w": 24,
+       "h": 7,
+       "tone": "muted",
+       "label": "“Name: x' OR 1=1”",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 28.9,
+       "x2": 27.7,
+       "y2": 28.9,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 33.4,
+       "y1": 28.9,
+       "x2": 37.6,
+       "y2": 28.9,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 25.4,
+       "w": 17,
+       "h": 7,
+       "tone": "white",
+       "label": "Database",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 55.5,
+       "y1": 28.9,
+       "x2": 84,
+       "y2": 28.9,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 59,
+       "y": 25.4,
+       "w": 21,
+       "h": 7,
+       "tone": "white",
+       "label": "Data or command?",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 25.4,
+       "w": 15.5,
+       "h": 7,
+       "tone": "light",
+       "label": "Every row",
+       "size": 14
+      }
+     ],
+     "notes": "Three famous web flaws have one cause: a program with rights acts for someone without them. In broken object level authorisation the caller is a real customer, but nobody asks whether order 124 is hers. A gateway cannot see that; only the service knows the owner. In server-side request forgery the server fetches an internal address, such as the metadata service that hands out cloud credentials. In injection the database takes input for a command. Filters can be fooled, so use parameterised queries, which keep code and data apart. A check must therefore sit next to the object, and use what it knows: whose it is, and in which context it is asked for.",
+     "takeaway": "Who you are is checked at the door; what you may touch, at the thing itself"
+    },
+    {
+     "type": "draw",
+     "title": "Secrets may only flow up, trust may only flow down",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 20,
+       "y": 1.5,
+       "text": "Keep secrets in",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 5,
+       "w": 20,
+       "h": 7,
+       "tone": "primary",
+       "label": "Secret",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 15,
+       "w": 20,
+       "h": 7,
+       "tone": "light",
+       "label": "Internal",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 25,
+       "w": 20,
+       "h": 7,
+       "tone": "white",
+       "label": "Public",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 5,
+       "y1": 32,
+       "x2": 5,
+       "y2": 5,
+       "tone": "alt",
+       "width": 5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 35,
+       "y1": 5,
+       "x2": 35,
+       "y2": 32,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 35,
+       "y": 18.5,
+       "text": "×",
+       "size": 34,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 5,
+       "y": 34,
+       "text": "allowed",
+       "size": 13,
+       "tone": "alt",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 35,
+       "y": 34,
+       "text": "forbidden",
+       "size": 13,
+       "tone": "warn",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 10,
+       "text": "no reading up",
+       "size": 13,
+       "align": "left",
+       "w": 9
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 26,
+       "text": "no writing down",
+       "size": 13,
+       "align": "left",
+       "w": 9
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 1.5,
+       "text": "Keep dirt out",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 63,
+       "y": 5,
+       "w": 20,
+       "h": 7,
+       "tone": "primary",
+       "label": "Production",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 63,
+       "y": 15,
+       "w": 20,
+       "h": 7,
+       "tone": "light",
+       "label": "Test",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 63,
+       "y": 25,
+       "w": 20,
+       "h": 7,
+       "tone": "white",
+       "label": "Internet",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 5,
+       "x2": 58,
+       "y2": 32,
+       "tone": "alt",
+       "width": 5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 88,
+       "y1": 32,
+       "x2": 88,
+       "y2": 5,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 88,
+       "y": 18.5,
+       "text": "×",
+       "size": 34,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 58,
+       "y": 34,
+       "text": "allowed",
+       "size": 13,
+       "tone": "alt",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 88,
+       "y": 34,
+       "text": "forbidden",
+       "size": 13,
+       "tone": "warn",
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 90.5,
+       "y": 10,
+       "text": "no reading down",
+       "size": 13,
+       "align": "left",
+       "w": 9
+      },
+      {
+       "k": "text",
+       "x": 90.5,
+       "y": 26,
+       "text": "no writing up",
+       "size": 13,
+       "align": "left",
+       "w": 9
+      }
+     ],
+     "notes": "Some checks follow the flow of information, not one request. The Bell-LaPadula model protects secrets: nobody reads above their level, and nobody writes to a lower one. Both rules forbid the same thing, a flow downwards. The second rule surprises people, because it also limits a cleared user who copies a secret into a public file. The Biba model protects integrity and turns the picture upside down. Production must not pull images from unknown sources, and a test pipeline must not push into the production registry. Ask first what you fear, a leak or contamination, and the forbidden direction follows. A system that needs both needs both checks.",
+     "takeaway": "Two models, four rules, one question: in which direction is the harm?"
+    },
+    {
+     "type": "draw",
+     "title": "A check tested once may have been off ever since",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 16.5,
+       "y": 6,
+       "text": "check on",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 16.5,
+       "y": 12,
+       "text": "off",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 15,
+       "x2": 99,
+       "y2": 15,
+       "tone": "dark",
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 51.0,
+       "y": 3.5,
+       "w": 16.5,
+       "h": 27,
+       "tone": "warn",
+       "see": 80,
+       "line": false
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         18,
+         6
+        ],
+        [
+         51.0,
+         6
+        ],
+        [
+         51.0,
+         12
+        ],
+        [
+         67.5,
+         12
+        ],
+        [
+         67.5,
+         6
+        ],
+        [
+         97.2,
+         6
+        ]
+       ],
+       "tone": "dark",
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 59.25,
+       "y": 1.6,
+       "text": "switched off",
+       "size": 14,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 16.5,
+       "y": 19,
+       "text": "Type I report",
+       "size": 13,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "circle",
+       "cx": 37.8,
+       "cy": 19,
+       "r": 1.1,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 39.8,
+       "y": 19,
+       "text": "fine",
+       "size": 13,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 16.5,
+       "y": 24,
+       "text": "Type II report",
+       "size": 13,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 18,
+       "y": 22.6,
+       "w": 79.19999999999999,
+       "h": 2.8,
+       "tone": "alt",
+       "label": "12 months: gap found",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 16.5,
+       "y": 29,
+       "text": "Test every build",
+       "size": 13,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "circle",
+       "cx": 19.98,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 23.28,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 26.58,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 29.88,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 33.18,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 36.48,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 39.78,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 43.08,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 46.379999999999995,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 49.67999999999999,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 52.98,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 56.279999999999994,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 59.58,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 62.879999999999995,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 66.18,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 69.47999999999999,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 72.78,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 76.08,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 79.38,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 82.68,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 85.98,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 89.28,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 92.58,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 95.88,
+       "cy": 29,
+       "r": 0.8,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 20.5,
+       "y": 33,
+       "text": "January",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 94.19999999999999,
+       "y": 33,
+       "text": "December",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 59.25,
+       "y": 33,
+       "text": "found the same day",
+       "size": 13,
+       "bold": true,
+       "tone": "warn"
+      }
+     ],
+     "notes": "A check that is switched off looks exactly like a check that has nothing to do. So you need evidence over time. A Service Organisation Control (SOC) 2 report of Type I describes the design on one day, like a photo of the guard. Type II tests the working over six to twelve months, and is what you ask from a cloud provider that you cannot audit yourself. In your own pipeline you can do better. A misuse-case test tries the forbidden thing at each build, such as deploying an unsigned image, and fails if it succeeds. A penetration test adds what scanners miss: how small gaps combine into a path. The months are illustrative.",
+     "takeaway": "Only a check that said no today is known to work today"
+    }
+   ],
+   "notes": "The third part is the red gate, and above all the dashed line below it. A proven identity still has to be allowed to do this, to this object, now. The theory calls this complete mediation: every access is checked, every time. Attackers seldom break a good check. They look for a path that avoids it, a program that carries them past it, or a day when it is switched off. That is also why a login to a private network is not enough. Once inside, nobody asks again."
+  },
+  {
+   "key": "key",
+   "title": "Key",
+   "rule": "Encryption moves the problem from data to the key",
+   "question": "How do you protect data on machines that are not yours?",
+   "covers": [
+    "02 Asset Security",
+    "03 Security Architecture & Engineering"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Destroy one key and every locked copy is gone",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 8,
+       "w": 22,
+       "h": 18,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 11,
+       "text": "Key vault",
+       "size": 16,
+       "bold": true
+      },
+      {
+       "k": "circle",
+       "cx": 11,
+       "cy": 18.5,
+       "r": 4.6,
+       "tone": "primary",
+       "label": "Master key",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 22.5,
+       "y1": 17,
+       "x2": 34.5,
+       "y2": 4.0,
+       "tone": "primary",
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 1.0,
+       "w": 15,
+       "h": 6,
+       "tone": "primary",
+       "label": "Data key",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 50.5,
+       "y1": 4.0,
+       "x2": 57.5,
+       "y2": 4.0,
+       "tone": "primary",
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 1.0,
+       "w": 18,
+       "h": 6,
+       "tone": "light",
+       "label": "Disk",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 4.0,
+       "text": "unreadable",
+       "size": 16,
+       "align": "left",
+       "bold": true,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 22.5,
+       "y1": 17,
+       "x2": 34.5,
+       "y2": 12.3,
+       "tone": "primary",
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 9.3,
+       "w": 15,
+       "h": 6,
+       "tone": "primary",
+       "label": "Data key",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 50.5,
+       "y1": 12.3,
+       "x2": 57.5,
+       "y2": 12.3,
+       "tone": "primary",
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 9.3,
+       "w": 18,
+       "h": 6,
+       "tone": "light",
+       "label": "Backup",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 12.3,
+       "text": "unreadable",
+       "size": 16,
+       "align": "left",
+       "bold": true,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 22.5,
+       "y1": 17,
+       "x2": 34.5,
+       "y2": 20.6,
+       "tone": "primary",
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 17.6,
+       "w": 15,
+       "h": 6,
+       "tone": "primary",
+       "label": "Data key",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 50.5,
+       "y1": 20.6,
+       "x2": 57.5,
+       "y2": 20.6,
+       "tone": "primary",
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 17.6,
+       "w": 18,
+       "h": 6,
+       "tone": "light",
+       "label": "Snapshot",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 20.6,
+       "text": "unreadable",
+       "size": 16,
+       "align": "left",
+       "bold": true,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 28.2,
+       "w": 18,
+       "h": 6,
+       "tone": "white",
+       "label": "Forgotten export",
+       "size": 14,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 31.2,
+       "text": "still readable",
+       "size": 16,
+       "align": "left",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 30,
+       "text": "destroy this",
+       "size": 16,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 11,
+       "y1": 28.5,
+       "x2": 11,
+       "y2": 26.5,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      }
+     ],
+     "notes": "Cloud storage locks data in two steps, called envelope encryption. A data key encrypts the data nearby. A master key, which never leaves the vault, encrypts only the data keys. So large data never travels to the vault, and changing the master key means wrapping some small keys again. It also solves a problem that has no physical answer: you cannot shred a provider’s disks. Destroy the master key, and disk, backup and snapshot become noise together. Two things break this. One is another copy of a key, in a backup or next to the data. The other is a copy that was never encrypted. So encrypt from the first day.",
+     "takeaway": "You cannot shred a cloud disk, but you can destroy its key"
+    },
+    {
+     "type": "chart",
+     "chart": "function",
+     "title": "Shared keys grow with the square of the group",
+     "x": {
+      "from": 0,
+      "to": 1000,
+      "n": 41
+     },
+     "series": [
+      {
+       "name": "One shared key per pair",
+       "expr": "x*(x-1)/2/1000",
+       "tone": "warn"
+      },
+      {
+       "name": "One key pair per person",
+       "expr": "2*x/1000",
+       "tone": "primary"
+      }
+     ],
+     "xTitle": "People who want to talk in private",
+     "yTitle": "Keys needed, thousands",
+     "yMin": 0,
+     "yMax": 500,
+     "yStep": 100,
+     "xStep": 200,
+     "side": {
+      "title": "So use both kinds",
+      "points": [
+       "**Shared key**: fast, hard to hand out",
+       "**Key pair**: slow, half of it may be public",
+       "**Together**: the pair agrees on a shared key, which carries the data"
+      ]
+     },
+     "notes": "If the key is the thing to protect, then handing out keys becomes the work. With shared keys every pair of people needs its own, which makes n(n−1)/2 keys: 499,500 for a thousand people. With a public and a private half, each person needs one pair, so 2,000 keys in total. But such mathematics is slow and handles only small messages. Transport Layer Security (TLS) therefore combines them. The slow kind agrees on a fresh key, and a fast shared-key cipher carries the traffic. A certificate still has to prove whose public key it is, which brings back the issuer from part two."
+    },
+    {
+     "type": "draw",
+     "title": "Where data lies matters less than who can open it",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4,
+       "w": 15,
+       "h": 30,
+       "tone": "muted",
+       "label": "Order from a foreign court",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 15.5,
+       "y1": 10.5,
+       "x2": 20.5,
+       "y2": 10.5,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 21,
+       "y": 4,
+       "w": 20,
+       "h": 13,
+       "tone": "white",
+       "label": "Provider, under that law",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 41.5,
+       "y1": 10.5,
+       "x2": 47.5,
+       "y2": 10.5,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 48,
+       "y": 4,
+       "w": 27,
+       "h": 13,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 61.5,
+       "y": 6.3,
+       "text": "Disk in the EU",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 9,
+       "w": 21,
+       "h": 6,
+       "tone": "primary",
+       "label": "Locked data",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 75.5,
+       "y1": 10.5,
+       "x2": 81.5,
+       "y2": 10.5,
+       "tone": "warn",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 4,
+       "w": 18,
+       "h": 13,
+       "tone": "warn",
+       "label": "Readable",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 61.5,
+       "y": 2.3,
+       "text": "Provider has the key",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 15.5,
+       "y1": 27.5,
+       "x2": 20.5,
+       "y2": 27.5,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 21,
+       "y": 21,
+       "w": 20,
+       "h": 13,
+       "tone": "white",
+       "label": "Provider, under that law",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 41.5,
+       "y1": 27.5,
+       "x2": 47.5,
+       "y2": 27.5,
+       "tone": "muted",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 48,
+       "y": 21,
+       "w": 27,
+       "h": 13,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 61.5,
+       "y": 23.3,
+       "text": "Disk in the EU",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 26,
+       "w": 21,
+       "h": 6,
+       "tone": "primary",
+       "label": "Locked data",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 75.5,
+       "y1": 27.5,
+       "x2": 81.5,
+       "y2": 27.5,
+       "tone": "primary",
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 21,
+       "w": 18,
+       "h": 13,
+       "tone": "primary",
+       "label": "Unreadable",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 61.5,
+       "y": 19.3,
+       "text": "Only you have the key",
+       "size": 14,
+       "bold": true
+      }
+     ],
+     "notes": "Data residency is about place: the disk stands in the European Union. Sovereignty is about power: whose law can force it open. They are often confused. A provider from the United States can be ordered under the CLOUD Act to hand over data, also when it is stored in Europe. So the right region satisfies residency and still does not guarantee sovereignty. The key changes the outcome, if you alone hold it outside the provider. There is a limit. To work with data, a computer must decrypt it in memory, and that memory belongs to the provider. Confidential computing protects data in use there, but otherwise only another provider solves it.",
+     "takeaway": "The exception is data in use: it is open in the provider’s memory"
+    }
+   ],
+   "notes": "The fourth part lies to the right, beyond the reach of the check. Data is copied to disks, cables, backups and the computers of a provider, and there nobody asks for your rights. Encryption is the one protection that travels with the data. It does not remove the problem; it makes it smaller. Instead of guarding a million files you guard one key. So with each encrypted system ask where the key is, who can use it, and how many copies there are. A secret that was ever in Git must be replaced, not deleted."
+  },
+  {
+   "key": "fail",
+   "title": "Failure",
+   "rule": "Checks fail: limit how far it spreads and how long",
+   "question": "What helps when prevention has failed?",
+   "covers": [
+    "01 Security & Risk Management",
+    "04 Communication & Network Security",
+    "07 Security Operations"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Three equal locks fail together, three different ones don’t",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 22,
+       "y": 1.5,
+       "text": "Three of the same",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 5,
+       "w": 3.5,
+       "h": 4,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 13,
+       "w": 3.5,
+       "h": 13,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 5,
+       "w": 3.5,
+       "h": 4,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 13,
+       "w": 3.5,
+       "h": 13,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 5,
+       "w": 3.5,
+       "h": 4,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 13,
+       "w": 3.5,
+       "h": 13,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 5,
+       "w": 7,
+       "h": 21,
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 1,
+       "y1": 11,
+       "x2": 37.5,
+       "y2": 11,
+       "tone": "dark",
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 22,
+       "y": 29.5,
+       "text": "1 in 10 gets through",
+       "size": 18,
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "Three different ones",
+       "size": 18,
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 5,
+       "w": 3.5,
+       "h": 4,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 13,
+       "w": 3.5,
+       "h": 13,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 73,
+       "y": 5,
+       "w": 3.5,
+       "h": 12,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 73,
+       "y": 21,
+       "w": 3.5,
+       "h": 5,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 5,
+       "w": 3.5,
+       "h": 8.8,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 17.8,
+       "w": 3.5,
+       "h": 8.2,
+       "tone": "primary"
+      },
+      {
+       "k": "rect",
+       "x": 92,
+       "y": 5,
+       "w": 7,
+       "h": 21,
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 55,
+       "y1": 11,
+       "x2": 72.5,
+       "y2": 11,
+       "tone": "dark",
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 29.5,
+       "text": "1 in 1,000 gets through",
+       "size": 18,
+       "bold": true,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 22,
+       "y": 33,
+       "text": "one shared hole",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 33,
+       "text": "holes do not line up",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 41.5,
+       "y": 15.5,
+       "text": "value",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 95.5,
+       "y": 15.5,
+       "text": "value",
+       "size": 13,
+       "italic": true
+      }
+     ],
+     "notes": "Defence in depth is often explained as a castle with many walls. The number of walls is not what helps. Suppose that each layer misses one attack in ten, an illustrative number. If the layers fail for different reasons, all three miss at the same time only once in a thousand. Three firewalls from one supplier with the same rules share their flaws, so the second and third add almost nothing. Choose layers that differ in kind: a network rule, a limited identity, encryption, and an alarm. The same test applies to people, when author and reviewer must differ, and to backups, when one copy is kept elsewhere.",
+     "takeaway": "Before you add a layer, ask what would break it and the previous one together"
+    },
+    {
+     "type": "draw",
+     "title": "Damage is how far it spreads times how long it runs",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "poly",
+       "pts": [
+        [
+         14.0,
+         29.0
+        ],
+        [
+         14.0,
+         28.84
+        ],
+        [
+         15.6,
+         28.79
+        ],
+        [
+         17.2,
+         28.74
+        ],
+        [
+         18.8,
+         28.66
+        ],
+        [
+         20.4,
+         28.57
+        ],
+        [
+         22.0,
+         28.45
+        ],
+        [
+         23.6,
+         28.3
+        ],
+        [
+         25.2,
+         28.1
+        ],
+        [
+         26.8,
+         27.86
+        ],
+        [
+         28.4,
+         27.56
+        ],
+        [
+         30.0,
+         27.18
+        ],
+        [
+         31.6,
+         26.71
+        ],
+        [
+         33.2,
+         26.14
+        ],
+        [
+         34.8,
+         25.45
+        ],
+        [
+         36.4,
+         24.62
+        ],
+        [
+         38.0,
+         23.66
+        ],
+        [
+         39.6,
+         22.55
+        ],
+        [
+         41.2,
+         21.3
+        ],
+        [
+         42.8,
+         19.94
+        ],
+        [
+         44.4,
+         18.49
+        ],
+        [
+         46.0,
+         17.0
+        ],
+        [
+         47.6,
+         15.51
+        ],
+        [
+         49.2,
+         14.06
+        ],
+        [
+         50.8,
+         12.7
+        ],
+        [
+         52.4,
+         11.45
+        ],
+        [
+         54.0,
+         10.34
+        ],
+        [
+         55.6,
+         9.38
+        ],
+        [
+         57.2,
+         8.55
+        ],
+        [
+         58.8,
+         7.86
+        ],
+        [
+         60.4,
+         7.29
+        ],
+        [
+         62.0,
+         6.82
+        ],
+        [
+         63.6,
+         6.44
+        ],
+        [
+         65.2,
+         6.14
+        ],
+        [
+         66.8,
+         5.9
+        ],
+        [
+         68.4,
+         5.7
+        ],
+        [
+         70.0,
+         5.55
+        ],
+        [
+         71.6,
+         5.43
+        ],
+        [
+         73.2,
+         5.34
+        ],
+        [
+         74.8,
+         5.26
+        ],
+        [
+         76.4,
+         5.21
+        ],
+        [
+         78.0,
+         5.16
+        ],
+        [
+         78.0,
+         29.0
+        ]
+       ],
+       "tone": "muted",
+       "closed": true,
+       "see": 55,
+       "line": false
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         14.0,
+         28.84
+        ],
+        [
+         15.6,
+         28.79
+        ],
+        [
+         17.2,
+         28.74
+        ],
+        [
+         18.8,
+         28.66
+        ],
+        [
+         20.4,
+         28.57
+        ],
+        [
+         22.0,
+         28.45
+        ],
+        [
+         23.6,
+         28.3
+        ],
+        [
+         25.2,
+         28.1
+        ],
+        [
+         26.8,
+         27.86
+        ],
+        [
+         28.4,
+         27.56
+        ],
+        [
+         30.0,
+         27.18
+        ],
+        [
+         31.6,
+         26.71
+        ],
+        [
+         33.2,
+         26.14
+        ],
+        [
+         34.8,
+         25.45
+        ],
+        [
+         36.4,
+         24.62
+        ],
+        [
+         38.0,
+         23.66
+        ],
+        [
+         39.6,
+         22.55
+        ],
+        [
+         41.2,
+         21.3
+        ],
+        [
+         42.8,
+         19.94
+        ],
+        [
+         44.4,
+         18.49
+        ],
+        [
+         46.0,
+         17.0
+        ],
+        [
+         47.6,
+         15.51
+        ],
+        [
+         49.2,
+         14.06
+        ],
+        [
+         50.8,
+         12.7
+        ],
+        [
+         52.4,
+         11.45
+        ],
+        [
+         54.0,
+         10.34
+        ],
+        [
+         55.6,
+         9.38
+        ],
+        [
+         57.2,
+         8.55
+        ],
+        [
+         58.8,
+         7.86
+        ],
+        [
+         60.4,
+         7.29
+        ],
+        [
+         62.0,
+         6.82
+        ],
+        [
+         63.6,
+         6.44
+        ],
+        [
+         65.2,
+         6.14
+        ],
+        [
+         66.8,
+         5.9
+        ],
+        [
+         68.4,
+         5.7
+        ],
+        [
+         70.0,
+         5.55
+        ],
+        [
+         71.6,
+         5.43
+        ],
+        [
+         73.2,
+         5.34
+        ],
+        [
+         74.8,
+         5.26
+        ],
+        [
+         76.4,
+         5.21
+        ],
+        [
+         78.0,
+         5.16
+        ],
+        [
+         78.0,
+         29.0
+        ]
+       ],
+       "tone": "muted",
+       "width": 2.5
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         14.0,
+         29.0
+        ],
+        [
+         14.0,
+         28.84
+        ],
+        [
+         15.6,
+         28.79
+        ],
+        [
+         17.2,
+         28.74
+        ],
+        [
+         18.8,
+         28.66
+        ],
+        [
+         20.4,
+         28.57
+        ],
+        [
+         22.0,
+         28.45
+        ],
+        [
+         23.6,
+         28.3
+        ],
+        [
+         25.2,
+         28.1
+        ],
+        [
+         26.8,
+         27.86
+        ],
+        [
+         28.4,
+         27.56
+        ],
+        [
+         30.0,
+         27.18
+        ],
+        [
+         31.6,
+         26.71
+        ],
+        [
+         33.2,
+         26.14
+        ],
+        [
+         34.8,
+         26.12
+        ],
+        [
+         36.4,
+         26.12
+        ],
+        [
+         36.4,
+         29.0
+        ]
+       ],
+       "tone": "dark",
+       "closed": true
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 29,
+       "x2": 99,
+       "y2": 29,
+       "tone": "dark",
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 29,
+       "x2": 14,
+       "y2": 3,
+       "tone": "dark",
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 12.8,
+       "y": 4.2,
+       "text": "every system",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 12.8,
+       "y": 26.12,
+       "text": "one segment",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 12.8,
+       "y": 29,
+       "text": "none",
+       "size": 13,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 97,
+       "y": 31.3,
+       "text": "time",
+       "size": 13,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 14.0,
+       "y": 31.3,
+       "text": "break-in",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 36.400000000000006,
+       "y": 31.3,
+       "text": "contained",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 78.0,
+       "y": 31.3,
+       "text": "contained late",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 62.0,
+       "y": 18,
+       "text": "open network, late alarm",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 81,
+       "y": 7.5,
+       "text": "Two levers",
+       "size": 16,
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 81,
+       "y": 12.5,
+       "text": "Segments lower the ceiling",
+       "size": 14,
+       "align": "left",
+       "w": 18
+      },
+      {
+       "k": "text",
+       "x": 81,
+       "y": 19,
+       "text": "Early notice cuts the time",
+       "size": 14,
+       "align": "left",
+       "w": 18
+      }
+     ],
+     "notes": "Once an attacker is inside, loss is an area: reach multiplied by time. In a flat network the first hijacked pod can talk to every other, so the curve climbs until someone stops it. Two levers shrink the area. Segmentation lowers the ceiling: a default-deny network policy per workload, few rights for each identity, and separate machines for tenants you do not trust, since containers share one kernel. Detection cuts the time: logs that are correlated, alarms that start a playbook, and people who hunt for what raised no alarm. The mean times to detect and to contain measure this. Zero trust is the same idea as a habit: assume the breach has happened. The curve is illustrative.",
+     "takeaway": "The same break-in, a small fraction of the harm"
+    },
+    {
+     "type": "draw",
+     "title": "A failure costs time in both directions",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 4,
+       "y1": 20,
+       "x2": 99,
+       "y2": 20,
+       "tone": "dark",
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 6.0,
+       "y": 15,
+       "w": 55.199999999999996,
+       "h": 5,
+       "tone": "warn",
+       "label": "12 hours of work lost",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 61.199999999999996,
+       "y": 15,
+       "w": 18.4,
+       "h": 5,
+       "tone": "dark",
+       "label": "Restore: 4 h",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 79.6,
+       "y": 15,
+       "w": 9.2,
+       "h": 5,
+       "tone": "muted",
+       "label": "Redo: 2 h",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 6.0,
+       "y1": 14,
+       "x2": 6.0,
+       "y2": 21.5,
+       "tone": "dark",
+       "width": 2
+      },
+      {
+       "k": "line",
+       "x1": 61.199999999999996,
+       "y1": 8,
+       "x2": 61.199999999999996,
+       "y2": 21.5,
+       "tone": "warn",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 6.0,
+       "y": 23.5,
+       "text": "02:00 backup",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 61.199999999999996,
+       "y": 23.5,
+       "text": "14:00 failure",
+       "size": 13,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 88.8,
+       "y": 23.5,
+       "text": "20:00 normal",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 61.199999999999996,
+       "y": 8,
+       "w": 23.0,
+       "h": 4,
+       "tone": "accent",
+       "label": "Business can bear 5 h",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 84.19999999999999,
+       "y1": 8,
+       "x2": 84.19999999999999,
+       "y2": 15,
+       "tone": "accent",
+       "width": 2.5,
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 60.199999999999996,
+       "y1": 28,
+       "x2": 6.0,
+       "y2": 28,
+       "tone": "warn",
+       "width": 2.5,
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "text",
+       "x": 33.599999999999994,
+       "y": 30.6,
+       "text": "how much may we lose?  Back up more often",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "line",
+       "x1": 62.199999999999996,
+       "y1": 28,
+       "x2": 88.8,
+       "y2": 28,
+       "tone": "dark",
+       "width": 2.5,
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "text",
+       "x": 75.69999999999999,
+       "y": 30.6,
+       "text": "how long may it take?  Restore faster",
+       "size": 14,
+       "bold": true
+      },
+      {
+       "k": "text",
+       "x": 89.69999999999999,
+       "y": 10,
+       "text": "1 h too late",
+       "size": 14,
+       "bold": true,
+       "tone": "warn",
+       "align": "left"
+      }
+     ],
+     "notes": "Look at the moment of failure in two directions. Backwards you lose the work since the last backup. The most you accept is the recovery point objective (RPO). With a nightly backup this can reach 24 hours; here it is twelve. Forwards you wait for the restore, limited by the recovery time objective (RTO), and then for the work that must be redone. Together these must fit within the maximum tolerable downtime, which a business impact analysis sets. Here 4 + 2 = 6 hours, and the business can bear 5. So this plan fails on paper, before anything has burned down. More frequent copies fix the left side; only a readier second site or faster restore fixes the right.",
+     "takeaway": "The business sets both limits, and the design has to follow"
+    },
+    {
+     "type": "draw",
+     "title": "Delete the infected pod and the witness is gone",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 17,
+       "y": 1,
+       "w": 15,
+       "h": 6,
+       "tone": "dark",
+       "label": "Isolate",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 33.5,
+       "y": 1,
+       "w": 15,
+       "h": 6,
+       "tone": "dark",
+       "label": "Copy memory",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 50,
+       "y": 1,
+       "w": 15,
+       "h": 6,
+       "tone": "dark",
+       "label": "Copy disk",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 66.5,
+       "y": 1,
+       "w": 15,
+       "h": 6,
+       "tone": "warn",
+       "label": "Remove pod",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 83,
+       "y": 1,
+       "w": 15,
+       "h": 6,
+       "tone": "dark",
+       "label": "Fix cause",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 32.1,
+       "y1": 4,
+       "x2": 33.4,
+       "y2": 4,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 48.6,
+       "y1": 4,
+       "x2": 49.9,
+       "y2": 4,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 65.1,
+       "y1": 4,
+       "x2": 66.4,
+       "y2": 4,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 81.6,
+       "y1": 4,
+       "x2": 82.9,
+       "y2": 4,
+       "tone": "dark",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 12.8,
+       "text": "Memory",
+       "size": 14,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 17,
+       "y": 11.0,
+       "w": 57.0,
+       "h": 3.6,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 18.1,
+       "text": "Pod files",
+       "size": 14,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 17,
+       "y": 16.3,
+       "w": 57.0,
+       "h": 3.6,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 23.400000000000002,
+       "text": "Node disk",
+       "size": 14,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 17,
+       "y": 21.6,
+       "w": 73.5,
+       "h": 3.6,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 15.5,
+       "y": 28.7,
+       "text": "Central logs",
+       "size": 14,
+       "align": "right",
+       "bold": true
+      },
+      {
+       "k": "rect",
+       "x": 17,
+       "y": 26.9,
+       "w": 81,
+       "h": 3.6,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 75.5,
+       "y": 12.8,
+       "text": "gone",
+       "size": 14,
+       "align": "left",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 75.5,
+       "y": 18.1,
+       "text": "gone",
+       "size": 14,
+       "align": "left",
+       "bold": true,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 46,
+       "y": 12.8,
+       "text": "evidence exists",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 74.0,
+       "y1": 7.5,
+       "x2": 74.0,
+       "y2": 32,
+       "tone": "warn",
+       "width": 2.5,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 57,
+       "y": 33,
+       "text": "what was not copied before this line is lost",
+       "size": 13,
+       "italic": true
+      }
+     ],
+     "notes": "The first reflex is to delete the infected pod, and a fresh copy starts at once. The attacker’s way in is then still open, and you no longer know what it was. So contain first: cut its network while it keeps running. That stops the spread at once and buys time. Then collect evidence, most fleeting first: memory, then disk. Logs that were sent elsewhere survive anyway. Hash each item and write down who handled it, or it will not count in court. Only then remove the pod, repair the cause and rebuild from a clean source. Finish by asking which earlier check should have stopped it. The spacing of the steps is illustrative.",
+     "takeaway": "Stop the spread, save the evidence, clean up, then fix the cause"
+    }
+   ],
+   "notes": "The last part is the dark row. However good the first four parts are, one day something gets through. What happens next was mostly decided earlier, by the walls inside the system, the alarms, the backups and the practice. Availability shows it in a formula: uptime divided by uptime plus repair time. You can fail less often or recover faster, and the second is often cheaper. Practise it from a talk around the table up to a real switch-over, in that order, because a full test of a bad plan is itself an outage."
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "One attack, and five rules that decide how it ends",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 0.0,
+     "y": 1,
+     "w": 16.5,
+     "h": 8,
+     "tone": "muted",
+     "label": "Web server is tricked",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0.0,
+     "y": 13.5,
+     "w": 16.5,
+     "h": 5.5,
+     "tone": "warn",
+     "label": "Check",
+     "size": 16
+    },
+    {
+     "k": "line",
+     "x1": 8.2,
+     "y1": 9.4,
+     "x2": 8.2,
+     "y2": 13.1,
+     "tone": "muted",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 0.0,
+     "y": 19,
+     "w": 16.5,
+     "h": 11,
+     "tone": "white",
+     "label": "Call to the cloud keys is refused",
+     "size": 14
+    },
+    {
+     "k": "line",
+     "x1": 16.9,
+     "y1": 5,
+     "x2": 20.3,
+     "y2": 5,
+     "tone": "warn",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 20.7,
+     "y": 1,
+     "w": 16.5,
+     "h": 8,
+     "tone": "muted",
+     "label": "Token is stolen",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 20.7,
+     "y": 13.5,
+     "w": 16.5,
+     "h": 5.5,
+     "tone": "alt",
+     "label": "Proof",
+     "size": 16
+    },
+    {
+     "k": "line",
+     "x1": 28.9,
+     "y1": 9.4,
+     "x2": 28.9,
+     "y2": 13.1,
+     "tone": "muted",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 20.7,
+     "y": 19,
+     "w": 16.5,
+     "h": 11,
+     "tone": "white",
+     "label": "It is dead within the hour",
+     "size": 14
+    },
+    {
+     "k": "line",
+     "x1": 37.599999999999994,
+     "y1": 5,
+     "x2": 41.0,
+     "y2": 5,
+     "tone": "warn",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 41.4,
+     "y": 1,
+     "w": 16.5,
+     "h": 8,
+     "tone": "muted",
+     "label": "Backup is copied",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 41.4,
+     "y": 13.5,
+     "w": 16.5,
+     "h": 5.5,
+     "tone": "primary",
+     "label": "Key",
+     "size": 16
+    },
+    {
+     "k": "line",
+     "x1": 49.599999999999994,
+     "y1": 9.4,
+     "x2": 49.599999999999994,
+     "y2": 13.1,
+     "tone": "muted",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 41.4,
+     "y": 19,
+     "w": 16.5,
+     "h": 11,
+     "tone": "white",
+     "label": "It cannot be read",
+     "size": 14
+    },
+    {
+     "k": "line",
+     "x1": 58.3,
+     "y1": 5,
+     "x2": 61.7,
+     "y2": 5,
+     "tone": "warn",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 62.099999999999994,
+     "y": 1,
+     "w": 16.5,
+     "h": 8,
+     "tone": "muted",
+     "label": "Data is wiped",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 62.099999999999994,
+     "y": 13.5,
+     "w": 16.5,
+     "h": 5.5,
+     "tone": "dark",
+     "label": "Failure",
+     "size": 16
+    },
+    {
+     "k": "line",
+     "x1": 70.3,
+     "y1": 9.4,
+     "x2": 70.3,
+     "y2": 13.1,
+     "tone": "muted",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 62.099999999999994,
+     "y": 19,
+     "w": 16.5,
+     "h": 11,
+     "tone": "white",
+     "label": "Isolated, then restored in time",
+     "size": 14
+    },
+    {
+     "k": "line",
+     "x1": 79.0,
+     "y1": 5,
+     "x2": 82.39999999999999,
+     "y2": 5,
+     "tone": "warn",
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "rect",
+     "x": 82.8,
+     "y": 1,
+     "w": 17.2,
+     "h": 8,
+     "tone": "warn",
+     "label": "Full loss",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 82.8,
+     "y": 13.5,
+     "w": 17.2,
+     "h": 5.5,
+     "tone": "accent",
+     "label": "Worth",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 82.8,
+     "y": 19,
+     "w": 17.2,
+     "h": 11,
+     "tone": "white",
+     "label": "The owner chose what to pay for",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 33,
+     "text": "The top row is the attacker’s road; each box below is a place where it can end",
+     "size": 13,
+     "italic": true
+    }
+   ],
+   "notes": "A web shop has a flaw that lets a visitor make the server fetch any address. He asks for the address that hands out cloud keys. If an outgoing network rule blocks it, the story ends here. If not, he holds a token, which soon expires and opens little. If it opens too much, he copies a backup, useless without its key. If he wipes the data, the team isolates, saves evidence and restores within the agreed time. A European firm under NIS2 warns the authority within 24 hours, reports within 72 and closes within a month. Each layer is different, so he must beat all four. Which ones exist was decided earlier, when the owner weighed cost against loss.",
+   "takeaway": "The attacker needs every step; you need one check that holds, or a plan"
+  }
+ ],
+ "leftOut": {
+  "01 Security & Risk Management: policy documents, control categories and STRIDE": "lists of names for sorting; the picture shows what each control does without them",
+  "02 Asset Security: disk wiping methods, scoping of baselines and data loss prevention": "practice detail; destroying the key holds the idea that matters in the cloud",
+  "03 Security Architecture & Engineering: Brewer-Nash, hardware modules and boot checks": "special cases of a check and of a signed claim; they add no new rule",
+  "04 Communication & Network Security: network layers, firewall types, VPN and DNS": "its own subject; better told in the Networking deck",
+  "05 Identity & Access Management: names of access control models": "a vocabulary of who sets the rules; the notes use the idea without the names",
+  "06 Security Assessment & Testing: report and audit types, scanner types": "exam classification; evidence over time holds the central idea",
+  "07 Security Operations: RAID, backup types, recovery sites, patch and change management": "ways to reach the recovery limits; trade-offs follow from the two clocks",
+  "08 Software Development Security: maturity models and development methods": "frameworks that describe organisations and predict nothing in the picture"
+ }
+}

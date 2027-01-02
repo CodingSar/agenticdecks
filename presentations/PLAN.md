@@ -37,4 +37,4 @@ Writers follow `BRIEF-MODEL.md`, which builds on `BRIEF.md` and `BRIEF-DECKS.md`
 | Computer Science | 16 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15) | 16 |
 | Mathematics | 16 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15) | 16 |
 | Medicine | 16 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15) | 16 |
-| Anki decks | 5 (Identity_and_Zero_Trust, Kubernetes, Networking, SRE_and_Observability, Team_Topologies) | 41 |
+| Anki decks | 11 (AZ-305_Solutions_Architect_Expert, CISSP_Cloud_K8s, Cloud_Architecture, Distributed_Systems_and_Data, Identity_and_Zero_Trust, Kubernetes, Linux_Internals_for_K8s_Security, Networking, Platform_Engineering, SRE_and_Observability, Team_Topologies) | 41 |
