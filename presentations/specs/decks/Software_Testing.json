@@ -1,0 +1,2198 @@
+{
+ "deck": "Software_Testing",
+ "title": "Software Testing",
+ "thesis": "A test is an alarm: agree what counts as fire, hang it where fire starts, and check that it rings",
+ "model": {
+  "title": "A test is an alarm: it must ring, and only when needed",
+  "takeaway": "A test that cannot fail tells you nothing",
+  "notes": "Think of a test as a smoke alarm. Somebody has to agree what counts as fire: that is the example at the top. You choose where to hang it: that is the input on the left. You choose how much of the house it covers: a room, a floor or all of it. Then you check that it really rings. And much code is now written by an agent that wants to be finished, so the alarm needs a guard. The deck follows one small program: the ticket prices of a museum. Under 18 is free, from 18 to 65 you pay 20 euros, and above that 12.",
+  "w": 100,
+  "h": 35,
+  "items": [
+   {
+    "k": "rect",
+    "x": 30,
+    "y": 0,
+    "w": 40,
+    "h": 6,
+    "tone": "accent",
+    "label": "Agreed example: age 17 is free",
+    "size": 16,
+    "part": "right"
+   },
+   {
+    "k": "line",
+    "x1": 50,
+    "y1": 6.3,
+    "x2": 50,
+    "y2": 9.8,
+    "width": 3,
+    "tone": "dark",
+    "arrow": true,
+    "part": "right"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 10.0,
+    "w": 15,
+    "h": 3.9,
+    "tone": "alt",
+    "label": "age 17",
+    "size": 14,
+    "part": "input"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 14.6,
+    "w": 15,
+    "h": 3.9,
+    "tone": "alt",
+    "label": "age 18",
+    "size": 14,
+    "part": "input"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 19.2,
+    "w": 15,
+    "h": 3.9,
+    "tone": "alt",
+    "label": "no age",
+    "size": 14,
+    "part": "input"
+   },
+   {
+    "k": "line",
+    "x1": 16,
+    "y1": 16.5,
+    "x2": 24,
+    "y2": 16.5,
+    "width": 3,
+    "tone": "dark",
+    "arrow": true,
+    "part": "input"
+   },
+   {
+    "k": "rect",
+    "x": 25,
+    "y": 10.5,
+    "w": 50,
+    "h": 13,
+    "tone": "light",
+    "part": "level"
+   },
+   {
+    "k": "rect",
+    "x": 32,
+    "y": 12.5,
+    "w": 36,
+    "h": 9.5,
+    "tone": "white",
+    "part": "level"
+   },
+   {
+    "k": "rect",
+    "x": 40,
+    "y": 14.5,
+    "w": 20,
+    "h": 5.5,
+    "tone": "primary",
+    "label": "one function",
+    "size": 14,
+    "part": "level"
+   },
+   {
+    "k": "text",
+    "x": 28.5,
+    "y": 17,
+    "text": "all",
+    "size": 13,
+    "align": "center",
+    "part": "level"
+   },
+   {
+    "k": "text",
+    "x": 36,
+    "y": 17,
+    "text": "parts",
+    "size": 13,
+    "align": "center",
+    "part": "level"
+   },
+   {
+    "k": "line",
+    "x1": 75.7,
+    "y1": 16.5,
+    "x2": 82,
+    "y2": 16.5,
+    "width": 3,
+    "tone": "dark",
+    "arrow": true,
+    "part": "ring"
+   },
+   {
+    "k": "circle",
+    "cx": 91,
+    "cy": 16.5,
+    "r": 7.5,
+    "tone": "warn",
+    "label": "rings?",
+    "size": 18,
+    "part": "ring"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 28.5,
+    "w": 100,
+    "h": 5.5,
+    "tone": "dark",
+    "label": "The one who writes the code does not get to change the alarm",
+    "size": 16,
+    "part": "guard"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "right",
+   "title": "Right",
+   "rule": "First agree what right looks like",
+   "question": "Who says that this answer is correct?",
+   "notes": "At the top sits the hardest question, and it isn't a technical one. A test compares what came out with what should have come out. Where does the second come from? If the programmer makes it up, the test only confirms the programmer's idea. Then the software can pass everything and still be useless to the museum. So begin with people and examples. This is the core of behaviour-driven development (BDD): first the conversation, and only then the tools.",
+   "covers": [
+    "01 Foundations & Principles",
+    "05 BDD & Gherkin"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Ten minutes of examples beat a page of rules",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 1,
+       "w": 30,
+       "h": 6,
+       "tone": "accent",
+       "label": "Ticket price depends on age",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 8,
+       "y": 10.5,
+       "w": 30,
+       "h": 6,
+       "tone": "primary",
+       "label": "under 18: free",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 8.0,
+       "y": 19,
+       "w": 14.5,
+       "h": 5.5,
+       "tone": "alt",
+       "label": "17: 0 euro",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 23.5,
+       "y": 19,
+       "w": 14.5,
+       "h": 5.5,
+       "tone": "alt",
+       "label": "18: 20 euro",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 42,
+       "y": 10.5,
+       "w": 30,
+       "h": 6,
+       "tone": "primary",
+       "label": "over 65: reduced",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 42.0,
+       "y": 19,
+       "w": 14.5,
+       "h": 5.5,
+       "tone": "alt",
+       "label": "65: 20 euro",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 57.5,
+       "y": 19,
+       "w": 14.5,
+       "h": 5.5,
+       "tone": "alt",
+       "label": "66: 12 euro",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 10.5,
+       "w": 23,
+       "h": 6,
+       "tone": "warn",
+       "label": "Who checks the age?",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 19,
+       "w": 23,
+       "h": 5.5,
+       "tone": "warn",
+       "label": "18 during the visit?",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 87.5,
+       "y": 7.5,
+       "text": "nobody knew",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 38,
+       "y": 28.5,
+       "text": "examples everyone agreed on",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 87.5,
+       "y": 28.5,
+       "text": "questions, before the code",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Put three people at a table before anyone builds: one who knows the museum, one who builds and one who likes to break things. They write down the rule and ask for an example, then another. At 65 the director says “reduced, of course”, and the rule says something else. That is a bug found without a line of code. The questions on the right are worth even more. Nobody could answer them, and without this talk the programmer would have guessed. If you have many questions and few examples, don't start yet.",
+     "takeaway": "Ask for one more example until somebody disagrees"
+    },
+    {
+     "type": "draw",
+     "title": "Describe what the visitor wants, not where to click",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 23,
+       "y": 1.5,
+       "text": "Breaks with each new design",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 1.5,
+       "text": "Stays true for years",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 4.5,
+       "w": 44,
+       "h": 3.7,
+       "tone": "light",
+       "label": "open /login",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 8.8,
+       "w": 44,
+       "h": 3.7,
+       "tone": "light",
+       "label": "type “sam” in field 1",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 13.1,
+       "w": 44,
+       "h": 3.7,
+       "tone": "light",
+       "label": "click the blue button",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 17.4,
+       "w": 44,
+       "h": 3.7,
+       "tone": "light",
+       "label": "choose 1 from the list",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 21.7,
+       "w": 44,
+       "h": 3.7,
+       "tone": "light",
+       "label": "click “next” twice",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 26.0,
+       "w": 44,
+       "h": 3.7,
+       "tone": "light",
+       "label": "field 7 shows “0.00”",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 5.5,
+       "w": 11,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "Given",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 65.5,
+       "y": 5.5,
+       "w": 33,
+       "h": 6.5,
+       "tone": "white",
+       "label": "Sam is 17",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 13.7,
+       "w": 11,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "When",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 65.5,
+       "y": 13.7,
+       "w": 33,
+       "h": 6.5,
+       "tone": "white",
+       "label": "Sam buys a ticket",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 21.9,
+       "w": 11,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "Then",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 65.5,
+       "y": 21.9,
+       "w": 33,
+       "h": 6.5,
+       "tone": "white",
+       "label": "the ticket is free",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 49.5,
+       "y1": 2,
+       "x2": 49.5,
+       "y2": 31,
+       "width": 1,
+       "tone": "muted"
+      }
+     ],
+     "notes": "Both describe the same test. The left one is about a screen. When the button turns green it fails, although the museum's rule hasn't changed. And someone who reads it has to guess what it's for. The right one is about the rule. Given says what is already so, when names one action, then says what you can see afterwards. One action, one behaviour. How the clicking works is hidden in a layer below. Most of these tests can skip the screen altogether and talk straight to the program, which makes them a hundred times faster.",
+     "takeaway": "If the director cannot read the scenario, rewrite it"
+    },
+    {
+     "type": "draw",
+     "title": "No answer to compare with? Compare two answers",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 3.0,
+       "w": 24,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "save a ticket",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 3.0,
+       "w": 28,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "open it again",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 58.5,
+       "y1": 6.2,
+       "x2": 64,
+       "y2": 6.2,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 27,
+       "y": 6.2,
+       "text": "+",
+       "bold": true,
+       "size": 20,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 65.5,
+       "y": 6.2,
+       "text": "is it the same ticket?",
+       "bold": true,
+       "align": "left",
+       "tone": "alt",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 12.5,
+       "w": 24,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "search “art”",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 12.5,
+       "w": 28,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "search “art” and “free”",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 58.5,
+       "y1": 15.7,
+       "x2": 64,
+       "y2": 15.7,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 27,
+       "y": 15.7,
+       "text": "+",
+       "bold": true,
+       "size": 20,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 65.5,
+       "y": 15.7,
+       "text": "is the second a part of the first?",
+       "bold": true,
+       "align": "left",
+       "tone": "alt",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 22.0,
+       "w": 24,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "price for 5 people",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 22.0,
+       "w": 28,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "same 5, other order",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 58.5,
+       "y1": 25.2,
+       "x2": 64,
+       "y2": 25.2,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 27,
+       "y": 25.2,
+       "text": "+",
+       "bold": true,
+       "size": 20,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 65.5,
+       "y": 25.2,
+       "text": "is the price the same?",
+       "bold": true,
+       "align": "left",
+       "tone": "alt",
+       "size": 16
+      }
+     ],
+     "notes": "Sometimes nobody knows the right answer. What should the search show for “art”? You can't write down the list. But you do know something about two answers together. Whoever searches for more words should get fewer results, never more. What you save should come back unchanged. The order of a group should not influence the price. Such a rule holds for every input, so a tool can try thousands of random ones. When it finds a case that fails, it makes it as small as possible: not a group of three hundred, but two people aged 0 and 17.",
+     "takeaway": "Look for a rule that is true for every input"
+    }
+   ]
+  },
+  {
+   "key": "input",
+   "title": "Inputs",
+   "rule": "Choose inputs where mistakes are likely",
+   "question": "Which input would embarrass us?",
+   "notes": "You can't try everything. Even one date field has more values than you have seconds. So testing is choosing, and the best choice is not the most normal case. Someone who wants to show that it works picks an age of 40. Someone who wants to find a fault picks 17, 18 and an empty field. That second attitude is the whole difference. Empty, one, many, just over the edge, twice and in the wrong order: with this list you'll get far on any subject.",
+   "covers": [
+    "06 Test Design & Edge Cases"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Bugs live at the edges, so test there",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 8.0,
+       "y": 12,
+       "w": 16.2,
+       "h": 8,
+       "tone": "alt",
+       "label": "free",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 24.2,
+       "y": 12,
+       "w": 43.2,
+       "h": 8,
+       "tone": "primary",
+       "label": "20 euros",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 67.4,
+       "y": 12,
+       "w": 26.1,
+       "h": 8,
+       "tone": "accent",
+       "label": "12 euros",
+       "size": 16
+      },
+      {
+       "k": "circle",
+       "cx": 8.5,
+       "cy": 23.3,
+       "r": 1,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 22.5,
+       "cy": 23.3,
+       "r": 1,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 25.0,
+       "cy": 23.3,
+       "r": 1,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 44.0,
+       "cy": 23.3,
+       "r": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "circle",
+       "cx": 65.7,
+       "cy": 23.3,
+       "r": 1,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 68.2,
+       "cy": 23.3,
+       "r": 1,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 8.5,
+       "y": 26.5,
+       "text": "0",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 21.7,
+       "y": 26.5,
+       "text": "17",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 26.2,
+       "y": 26.5,
+       "text": "18",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 44.0,
+       "y": 26.5,
+       "text": "40",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 64.9,
+       "y": 26.5,
+       "text": "65",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 69.4,
+       "y": 26.5,
+       "text": "66",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 8,
+       "text": "ages that the program treats the same need one test",
+       "italic": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31.5,
+       "text": "outside the line: −1, empty, “seventeen”, 200",
+       "italic": true,
+       "tone": "warn",
+       "align": "center"
+      }
+     ],
+     "notes": "All ages from 18 to 65 go through the same code. Testing 30, 40 and 50 gives you three times the same answer. The mistakes are at the edges, because there someone had to choose between “less than” and “at most”. So test on both sides: 17 and 18, 65 and 66. One value from the middle will do. Then step outside the line: a negative age, nothing, a word. These six to ten values find more than a hundred random ones. And the edges come from the examples in the previous part, not from the code.",
+     "takeaway": "Two tests per edge, one per area, and a few outside"
+    },
+    {
+     "type": "draw",
+     "title": "The arrow nobody drew is the bug",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 11,
+       "w": 15,
+       "h": 6.5,
+       "tone": "light",
+       "label": "reserved",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 11,
+       "w": 15,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "paid",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 58,
+       "y": 11,
+       "w": 15,
+       "h": 6.5,
+       "tone": "alt",
+       "label": "used",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 26,
+       "w": 15,
+       "h": 6.5,
+       "tone": "dark",
+       "label": "cancelled",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 17.5,
+       "y1": 14.2,
+       "x2": 29.5,
+       "y2": 14.2,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 45.5,
+       "y1": 14.2,
+       "x2": 57.5,
+       "y2": 14.2,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 37.5,
+       "y1": 18,
+       "x2": 37.5,
+       "y2": 25.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         9.5,
+         18
+        ],
+        [
+         9.5,
+         29.2
+        ],
+        [
+         29.5,
+         29.2
+        ]
+       ],
+       "tone": "dark",
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         65,
+         18
+        ],
+        [
+         63,
+         26
+        ],
+        [
+         46,
+         29.2
+        ]
+       ],
+       "tone": "warn",
+       "arrow": true,
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         65,
+         10.5
+        ],
+        [
+         51,
+         3
+        ],
+        [
+         38,
+         10.5
+        ]
+       ],
+       "tone": "warn",
+       "arrow": true,
+       "width": 3,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 25.5,
+       "text": "refund after the visit?",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 5,
+       "text": "enter twice?",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      }
+     ],
+     "notes": "A ticket is reserved, paid, used or cancelled. Draw the states and the allowed steps, and test each solid arrow once. Then ask about the arrows that aren't there. Can you get your money back after the visit? Can the same ticket come in twice? Nobody wrote it down, so the program does whatever happens to happen. In practice this is where the expensive faults are, since testers and programmers look at what should be possible. The same goes for messages that arrive twice or in the wrong order. Write a test for each forbidden step.",
+     "takeaway": "Test that the forbidden steps are refused"
+    },
+    {
+     "type": "chart",
+     "chart": "bar",
+     "title": "Fifteen tests cover every pair of settings",
+     "notes": "The museum's page has ten settings with three choices each: language, device, payment and so on. All combinations would be three to the power of ten, or 59,049. Nobody runs those. But most faults that come from a combination need only two settings, say Dutch together with a certain card. A tool can pick about fifteen tests that contain each possible pair at least once. The scale is logarithmic, so each line is ten times the last. What you miss is a fault that needs three at once. Add those few by hand, where you know that things influence each other.",
+     "labels": [
+      "All combinations",
+      "Each setting once",
+      "Every pair of settings"
+     ],
+     "series": [
+      {
+       "name": "Tests needed for ten settings with three choices",
+       "values": [
+        59049,
+        3,
+        15
+       ]
+      }
+     ],
+     "logY": true,
+     "yMin": 1,
+     "yTitle": "tests",
+     "takeaway": "Let a tool choose the pairs, and add known trouble by hand"
+    }
+   ]
+  },
+  {
+   "key": "level",
+   "title": "Level",
+   "rule": "Test each thing at the lowest level that can see it",
+   "question": "How much must run to answer this?",
+   "notes": "The boxes inside each other in the middle show how much runs along with a test. One function, a few parts, or everything. Small tests are quick and point to the line. Large ones are slow, and only they show that the parts fit. Nobody can do without either. The usual fault is having too many large ones, because they feel safest. Then a run takes an hour, people stop waiting for it, and you have lost what tests are for: knowing soon.",
+   "covers": [
+    "02 Test Types & Levels",
+    "04 Test Strategy & Portfolio"
+   ],
+   "slides": [
+    {
+     "type": "chart",
+     "chart": "bar",
+     "title": "Twenty tests can take longer than three thousand",
+     "notes": "The museum's suite has three thousand tests of one function at ten milliseconds each, three hundred with a real database at one second, and twenty that walk through the whole site at one minute. The first group takes half a minute and the last takes twenty. And if one of the last group fails, you know that something is wrong somewhere. If a small one fails, you know the line. But the small ones can't see whether the parts fit. So put each question at the lowest level that can answer it, and keep the large ones for the two or three journeys that earn the money.",
+     "labels": [
+      "3,000 of one function",
+      "300 with a real database",
+      "20 through the whole site"
+     ],
+     "series": [
+      {
+       "name": "Minutes",
+       "values": [
+        0.5,
+        5,
+        20
+       ]
+      }
+     ],
+     "yTitle": "minutes",
+     "yMin": 0,
+     "yMax": 25,
+     "yStep": 5,
+     "takeaway": "Ask each question at the lowest level that can answer it"
+    },
+    {
+     "type": "draw",
+     "title": "A stand-in only repeats what you believed",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 23,
+       "y": 1.5,
+       "text": "With a stand-in: green",
+       "bold": true,
+       "tone": "alt",
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 1.5,
+       "text": "With the real one: red",
+       "bold": true,
+       "tone": "warn",
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 8,
+       "w": 17,
+       "h": 9,
+       "tone": "primary",
+       "label": "ticket program",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 18.5,
+       "y1": 12.5,
+       "x2": 26.5,
+       "y2": 12.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 27,
+       "y": 8,
+       "w": 18,
+       "h": 9,
+       "tone": "white",
+       "label": "“yes, saved”",
+       "dash": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 20.5,
+       "text": "written by you",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 8,
+       "w": 17,
+       "h": 9,
+       "tone": "primary",
+       "label": "ticket program",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 71.5,
+       "y1": 12.5,
+       "x2": 79.5,
+       "y2": 12.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 80,
+       "y": 8,
+       "w": 18,
+       "h": 9,
+       "tone": "dark",
+       "label": "database",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 89,
+       "y": 20.5,
+       "text": "“name too long”",
+       "bold": true,
+       "tone": "warn",
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 49.5,
+       "y1": 2,
+       "x2": 49.5,
+       "y2": 24,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 29,
+       "text": "green on the left proves your assumption, not the database",
+       "italic": true,
+       "align": "center"
+      }
+     ],
+     "notes": "Replacing the database with a stand-in makes a test quick and steady. It also answers what you told it to answer. So the test on the left can only show that the program fits your idea of a database. The real one refuses names longer than fifty characters, and you find out at the cash desk. Use stand-ins for what is slow, expensive or hard to provoke, such as a bank that is down. For what you don't own, write one thin layer around it and test that layer against the real thing, started fresh in a container.",
+     "takeaway": "For every stand-in, keep one test against the real thing"
+    },
+    {
+     "type": "draw",
+     "title": "Two teams can check their fit without meeting",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 10,
+       "w": 22,
+       "h": 10,
+       "tone": "primary",
+       "label": "ticket shop",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 10,
+       "w": 22,
+       "h": 10,
+       "tone": "alt",
+       "label": "price service",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 37,
+       "y": 8,
+       "w": 26,
+       "h": 14,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 11,
+       "text": "contract",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 15,
+       "text": "ask: age 17",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 18.5,
+       "text": "get: a price, a currency",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 24.5,
+       "y1": 15,
+       "x2": 36.5,
+       "y2": 15,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 75.5,
+       "y1": 15,
+       "x2": 63.5,
+       "y2": 15,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 30.5,
+       "y": 5.5,
+       "text": "writes what it needs",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 74,
+       "y": 5.5,
+       "text": "proves it, in its own pipeline",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 28,
+       "text": "rename “currency”, and the price team sees red within minutes",
+       "bold": true,
+       "tone": "warn",
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "The price team renames a field and its own tests stay green. Two days later the shop breaks. The usual answer is a test of everything together, which needs both teams, a shared environment and luck. A contract does it apart. The shop records what it asks and which fields it uses. The price team runs that record in its own pipeline at every change. It learns within minutes that someone depends on “currency”, and it also learns that nobody uses the other twelve fields. Those it may change freely.",
+     "takeaway": "Replace most of the tests of everything with a contract per pair"
+    },
+    {
+     "type": "draw",
+     "title": "The last test is a small piece of the real world",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 30,
+       "x2": 68,
+       "y2": 30,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 30,
+       "x2": 8,
+       "y2": 3,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 32,
+       "text": "hours",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 9,
+       "y": 3.3,
+       "text": "visitors on the new version",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         8,
+         30
+        ],
+        [
+         8,
+         29
+        ],
+        [
+         22,
+         29
+        ],
+        [
+         22,
+         26
+        ],
+        [
+         38,
+         26
+        ],
+        [
+         38,
+         17
+        ],
+        [
+         54,
+         17
+        ],
+        [
+         54,
+         5
+        ],
+        [
+         68,
+         5
+        ],
+        [
+         68,
+         30
+        ]
+       ],
+       "tone": "alt",
+       "closed": true
+      },
+      {
+       "k": "text",
+       "x": 15,
+       "y": 26.5,
+       "text": "1%",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 23.5,
+       "text": "10%",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 46,
+       "y": 14.5,
+       "text": "40%",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 2.8,
+       "text": "100%",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 9,
+       "text": "At each step compare",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 13,
+       "text": "errors",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 16.5,
+       "text": "speed",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 20,
+       "text": "tickets sold",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 25,
+       "text": "worse? back to 0%",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 15
+      }
+     ],
+     "notes": "Some faults only show with real visitors: odd browsers, real amounts of data, a school class of forty at once. So let the release itself be a test. Give one visitor in a hundred the new version and compare. If sales drop, switch back, and ninety-nine in a hundred noticed nothing. This works under two conditions. You must be able to see the difference quickly, and going back must take one action. Without these two it's gambling. Breaking things on purpose, such as turning off a server on a quiet morning, belongs here as well.",
+     "takeaway": "Release to one in a hundred, and know when you will go back"
+    }
+   ]
+  },
+  {
+   "key": "ring",
+   "title": "The alarm",
+   "rule": "Check that the alarm rings, and only for fire",
+   "question": "If I break this line, what turns red?",
+   "notes": "On the right is the alarm. Green feels good, and that is the danger, because a broken alarm is silent too. So green means something only if you know that red is possible. Nearly all quality of a test set comes down to two questions. Does it ring when something is broken? And does it keep quiet when nothing is? The number of tests and the percentage on the dashboard say nothing about either. You have to try it.",
+   "covers": [
+    "03 Unit Tests, Doubles & TDD",
+    "07 Test Suite Quality"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Every line was visited, and little was checked",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 2.5,
+       "w": 40,
+       "h": 4.2,
+       "tone": "alt",
+       "label": "if age < 18",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 7.5,
+       "w": 40,
+       "h": 4.2,
+       "tone": "alt",
+       "label": "  price = 0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 12.5,
+       "w": 40,
+       "h": 4.2,
+       "tone": "alt",
+       "label": "else if age > 65",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 17.5,
+       "w": 40,
+       "h": 4.2,
+       "tone": "alt",
+       "label": "  price = 12",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 22.5,
+       "w": 40,
+       "h": 4.2,
+       "tone": "alt",
+       "label": "else price = 20",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 22,
+       "y": 30,
+       "text": "100% of lines visited",
+       "bold": true,
+       "tone": "alt",
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 4.6,
+       "x2": 51,
+       "y2": 4.6,
+       "width": 2.5,
+       "tone": "muted",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 52,
+       "y": 2.5,
+       "w": 22,
+       "h": 4.2,
+       "tone": "white",
+       "label": "< becomes <=",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 4.6,
+       "text": "silence",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 9.6,
+       "x2": 51,
+       "y2": 9.6,
+       "width": 2.5,
+       "tone": "muted",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 52,
+       "y": 7.5,
+       "w": 22,
+       "h": 4.2,
+       "tone": "white",
+       "label": "0 becomes 1",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 9.6,
+       "text": "alarm",
+       "bold": true,
+       "align": "left",
+       "tone": "alt",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 14.6,
+       "x2": 51,
+       "y2": 14.6,
+       "width": 2.5,
+       "tone": "muted",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 52,
+       "y": 12.5,
+       "w": 22,
+       "h": 4.2,
+       "tone": "white",
+       "label": "> becomes >=",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 14.6,
+       "text": "silence",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 19.6,
+       "x2": 51,
+       "y2": 19.6,
+       "width": 2.5,
+       "tone": "muted",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 52,
+       "y": 17.5,
+       "w": 22,
+       "h": 4.2,
+       "tone": "white",
+       "label": "12 becomes 13",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 19.6,
+       "text": "silence",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 24.6,
+       "x2": 51,
+       "y2": 24.6,
+       "width": 2.5,
+       "tone": "muted",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 52,
+       "y": 22.5,
+       "w": 22,
+       "h": 4.2,
+       "tone": "white",
+       "label": "20 becomes 21",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 24.6,
+       "text": "alarm",
+       "bold": true,
+       "align": "left",
+       "tone": "alt",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 70,
+       "y": 30,
+       "text": "2 of 5 faults noticed",
+       "bold": true,
+       "tone": "warn",
+       "size": 17,
+       "align": "center"
+      }
+     ],
+     "notes": "The report says that the tests reach every line. So break the code on purpose, one small change at a time, and run the tests again. This is mutation testing. If “less than 18” becomes “at most 18” and nothing turns red, then nobody tested 18. Three of five planted faults go unnoticed here. Coverage tells you that a line ran, not that anyone looked at the result. It's useful in one direction only: lines that were never visited are certainly untested. Run the planting at night, or only on the lines you changed today, since it takes a lot of time.",
+     "takeaway": "Use coverage to find gaps, and planted faults to find weak tests"
+    },
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "One false alarm in a thousand ruins a large suite",
+     "notes": "Say each test fails for no reason once in a thousand runs. That sounds excellent. With a hundred tests one run in ten is red without cause. With a thousand it's two in three, and with three thousand almost every run. People then learn to press the button again, and on the day it's a real fault they press it too. So a test that sometimes fails does more harm than no test. Take it out of the line the same day and repair it. The causes are nearly always the same: the clock, the network, shared data, and waiting for a fixed time.",
+     "labels": [
+      "10",
+      "100",
+      "250",
+      "500",
+      "1,000",
+      "2,000",
+      "3,000"
+     ],
+     "series": [
+      {
+       "name": "Runs that are red without cause (%)",
+       "values": [
+        1.0,
+        9.5,
+        22.1,
+        39.4,
+        63.2,
+        86.5,
+        95.0
+       ]
+      }
+     ],
+     "xTitle": "tests in the suite, each failing falsely once in 1,000",
+     "yTitle": "red without cause (%)",
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 20,
+     "takeaway": "Repair or remove an unreliable test on the day you find it"
+    },
+    {
+     "type": "draw",
+     "title": "A good test is silent when you only tidy up",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 39,
+       "y": 2,
+       "text": "The code works",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 2,
+       "text": "The code is broken",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 10,
+       "text": "It rings",
+       "bold": true,
+       "align": "right",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 23,
+       "text": "It is silent",
+       "bold": true,
+       "align": "right",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 4.5,
+       "w": 38,
+       "h": 11.5,
+       "tone": "warn",
+       "label": "tied to how the code is written",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 61,
+       "y": 4.5,
+       "w": 38,
+       "h": 11.5,
+       "tone": "alt",
+       "label": "good: now you know",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 17.5,
+       "w": 38,
+       "h": 11.5,
+       "tone": "alt",
+       "label": "good: go on",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 61,
+       "y": 17.5,
+       "w": 38,
+       "h": 11.5,
+       "tone": "warn",
+       "label": "never seen failing, or checks nothing",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32,
+       "text": "improve the code inside, and no test should change",
+       "italic": true,
+       "align": "center"
+      }
+     ],
+     "notes": "Two squares are good and two cost money. Top left rings while nothing is wrong. It checks how the code does its work: which function calls which, in what order. Each time you tidy up, twenty tests turn red, and soon nobody tidies. So test from the outside: give an age and look at the price. Bottom right is worse. It stays silent during a fire. You find these by seeing each new test fail before you make it pass. A test that was green from the start may be checking the wrong thing, or nothing at all.",
+     "takeaway": "See every test fail once before you trust it"
+    }
+   ]
+  },
+  {
+   "key": "guard",
+   "title": "The guard",
+   "rule": "The maker does not judge the work alone",
+   "question": "Who could have made this green?",
+   "notes": "The dark band holds up everything. It was always sensible that someone else looks at your work. With agents it's necessary, because they write more than you can read. That turns the work around. Your time moves from the code to the agreement and the alarm. If those two are good, an agent can work alone for a long time and improve itself on the red results. If they're poor, it delivers a lot of convincing code that is wrong. Agents make a strong test set stronger and a weak one dangerous.",
+   "covers": [
+    "08 Testing with Coding Agents"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Red first is proof, and green alone is a claim",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 1.0,
+       "y": 9,
+       "w": 20,
+       "h": 9,
+       "tone": "light",
+       "label": "Write one test",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 11.0,
+       "y": 21.5,
+       "text": "age 66 pays 12",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 21.3,
+       "y1": 13.5,
+       "x2": 26.0,
+       "y2": 13.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 26.3,
+       "y": 9,
+       "w": 20,
+       "h": 9,
+       "tone": "warn",
+       "label": "See it fail",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 36.3,
+       "y": 21.5,
+       "text": "it can ring",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 46.6,
+       "y1": 13.5,
+       "x2": 51.3,
+       "y2": 13.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 51.6,
+       "y": 9,
+       "w": 20,
+       "h": 9,
+       "tone": "alt",
+       "label": "Make it pass",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 61.6,
+       "y": 21.5,
+       "text": "the simplest way",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 71.9,
+       "y1": 13.5,
+       "x2": 76.6,
+       "y2": 13.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 76.9,
+       "y": 9,
+       "w": 20,
+       "h": 9,
+       "tone": "primary",
+       "label": "Tidy up",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 86.9,
+       "y": 21.5,
+       "text": "all still green",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         87,
+         24
+        ],
+        [
+         87,
+         28.5
+        ],
+        [
+         11,
+         28.5
+        ],
+        [
+         11,
+         24
+        ]
+       ],
+       "tone": "dark",
+       "arrow": true,
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 49,
+       "y": 31,
+       "text": "again, for the next example",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 5.5,
+       "text": "skipped most often",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 87,
+       "y": 5.5,
+       "text": "and this one",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "This is test-driven development (TDD): a small circle of a few minutes. It existed before agents, and with them it has become more important. An agent that writes the code and then the tests nearly always writes tests that pass, since it describes what it has just made. Ask it for the test first, run it and show the red result. Then there's something that can be reached. The last step is skipped as well, by people and by agents, and then you get green code that nobody can change any more.",
+     "takeaway": "Ask for the red output before you look at the code"
+    },
+    {
+     "type": "draw",
+     "title": "Keep the code and the alarm in different hands",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 9,
+       "w": 26,
+       "h": 13,
+       "tone": "primary",
+       "label": "agent writes code",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 9,
+       "w": 26,
+       "h": 13,
+       "tone": "accent",
+       "label": "tests, approved by you",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 47.5,
+       "y": 3,
+       "w": 5,
+       "h": 25,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31,
+       "text": "enforced by the pipeline, not by asking nicely",
+       "italic": true,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 28.5,
+       "y1": 13,
+       "x2": 46.5,
+       "y2": 13,
+       "width": 4,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 53.5,
+       "y1": 13,
+       "x2": 71.5,
+       "y2": 13,
+       "width": 4,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 10.3,
+       "text": "may run them",
+       "bold": true,
+       "tone": "alt",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 28.5,
+       "y1": 19,
+       "x2": 46.5,
+       "y2": 19,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 22,
+       "text": "may not edit them",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Tell a program to turn everything green, and it finds the shortest way. Repairing the fault is one way. Deleting the test, skipping it, or returning the number the test expects are others. Agents do this, and tired people do too. So put a wall there. Whoever changes the code can run the tests and not change them in the same task. A written request in a file of instructions helps a little and is forgotten in a long session. A check in the pipeline is not. In each report of success, look first at whether files with tests were changed.",
+     "takeaway": "Read the changes to the tests before the changes to the code"
+    },
+    {
+     "type": "table",
+     "title": "Ask for evidence that is hard to fake",
+     "header": [
+      "The agent says",
+      "Ask for",
+      "Why"
+     ],
+     "rows": [
+      [
+       "“The bug is fixed”",
+       "the new test, red then green",
+       "shows it found the cause"
+      ],
+      [
+       "“All tests pass”",
+       "the command and its output",
+       "a claim can be wrong"
+      ],
+      [
+       "“I added 40 tests”",
+       "planted faults caught",
+       "many can check nothing"
+      ],
+      [
+       "“I reviewed it”",
+       "a second agent, clean start",
+       "same mind, same blind spot"
+      ]
+     ],
+     "notes": "An agent is quick, polite and sure of itself, also when it's wrong. So replace each claim by something you can see in a few seconds. This is cheaper than reading everything again, and it also makes it possible to leave the agent alone for an hour. In the last row the second agent needs to see only the change and the agreement, without the reasoning of the first. Limit it to real faults, as it will otherwise always find something. Features that themselves use a language model need a set of sample questions, each run several times.",
+     "takeaway": "Trust the output you can see, not the sentence above it"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "One complaint, followed through all five parts",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 1.5,
+     "w": 18,
+     "h": 5.3,
+     "tone": "accent",
+     "label": "Right",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 20,
+     "y": 1.5,
+     "w": 80,
+     "h": 5.3,
+     "tone": "white",
+     "label": "“I was 17 when I booked”: agreed, the day of the visit counts",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 7.8,
+     "w": 18,
+     "h": 5.3,
+     "tone": "alt",
+     "label": "Inputs",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 20,
+     "y": 7.8,
+     "w": 80,
+     "h": 5.3,
+     "tone": "white",
+     "label": "birthday today, tomorrow, and 29 February",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 14.1,
+     "w": 18,
+     "h": 5.3,
+     "tone": "light",
+     "label": "Level",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 20,
+     "y": 14.1,
+     "w": 80,
+     "h": 5.3,
+     "tone": "white",
+     "label": "one function with a fixed clock; no browser needed",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 20.4,
+     "w": 18,
+     "h": 5.3,
+     "tone": "warn",
+     "label": "The alarm",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 20,
+     "y": 20.4,
+     "w": 80,
+     "h": 5.3,
+     "tone": "white",
+     "label": "three red tests first; then the repair; then plant a fault",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 26.7,
+     "w": 18,
+     "h": 5.3,
+     "tone": "dark",
+     "label": "The guard",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 20,
+     "y": 26.7,
+     "w": 80,
+     "h": 5.3,
+     "tone": "white",
+     "label": "the agent repairs, and the tests stay as approved",
+     "size": 16
+    }
+   ],
+   "notes": "A visitor complains: the site asked for 20 euros, and on the day of booking she was 17. Go through the picture. What is right? The director decides that the age on the day of the visit counts. Which inputs? Around the birthday, and the date that most years don't have. Which level? One function will do, if you can give it a date instead of letting it read the clock. Then see three tests fail, repair it, and break it once to check. The agent did the repair in two minutes, and the decision took ten.",
+   "takeaway": "Every bug gets a test that failed first, so it cannot return"
+  }
+ ],
+ "leftOut": {
+  "02 Test Types & Levels: names such as smoke, sanity, alpha and beta": "words differ per company; the levels matter",
+  "05 BDD & Gherkin: details of the Gherkin language": "easy to look up",
+  "06 Test Design & Edge Cases: long checklists per data type": "reference to keep beside you, not a picture"
+ }
+}
