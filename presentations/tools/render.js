@@ -10,6 +10,7 @@ const THEMES = require("./themes");
 const tx = require("./taxonomy");
 const { loadDeck } = require("./decks");
 const deckFrame = require("./deck_frame");
+const modelFrame = require("./model_frame");
 
 const X = 0.6, W = 12.133, Y0 = 1.6, Y1 = 6.75, MAX = 100;
 
@@ -42,6 +43,8 @@ async function build(specPath, outPath) {
   async function content(s, kicker, where, extraNotes) {
     const sl = add("CONTENT"); k.where = `${where} / slide ${count} "${s.title || "?"}" (${s.type})`; counts[s.type] = (counts[s.type] || 0) + 1;
     sl.addText(kicker, { placeholder: "kicker" });
+    if (s.tracker) { const [at, n] = s.tracker; for (let i = 0; i < n; i++) k.box(sl, { x: X + W - (n - i) * 0.42 + 0.06, y: 0.4, w: 0.36, h: 0.12 }, { tone: i === at ? "accent" : "ghost", fill: i === at ? t.a2 : "DDE1E6", line: false, round: false, name: `Progress ${i + 1}` }); }
+    if (spec.model && !s.model) modelFrame.checkWords(k, s);
     if (!s.title) k.issue("missing title"); if (/\.$/.test(s.title || "")) k.issue("title ends with a full stop");
     const tp = k.fit(s.title || "", W, 0.8, { max: 32, min: 26, face: "head", bold: true, maxLines: 1 }); if (!tp) k.issue(`title too long for one line at 26 pt (${(s.title || "").length} chars)`);
     sl.addText(s.title || "", { placeholder: "title", fontSize: tp || 26 });
@@ -54,6 +57,8 @@ async function build(specPath, outPath) {
     try { await types[s.type](k, sl, s, r); } catch (e) { k.issue(`crashed: ${e.message}`); }
   }
 
+  if (spec.model) await modelFrame.build({ spec, L, D, tax, k, t, pres, add, section, content, S, nl });
+  else {
   // --- opening -------------------------------------------------------------
   if (D) deckFrame.opening({ spec, L, k, t, add, section, S });
   else {
@@ -121,7 +126,8 @@ async function build(specPath, outPath) {
   for (const s of spec.closing || []) await content(s, S.wrap, "closing");
   if (!D) { const tally = (key) => all.map((q) => L.leaves.reduce((a, l) => a + l[key].filter((b) => b.startsWith(q.id + "/") || b === q.id).length, 0)), up = tally("enables"), down = tally("builds"), use = all.filter((q, i) => q.id !== L.id && (up[i] || down[i]));
     if (use.length) await content({ auto: true, type: "chart", chart: "barh", title: "How this layer connects to the others", format: "0;-0;;@", labels: use.map((q) => `${q.num} ${q.title}`), series: [{ name: "Topics here build on it", values: use.map((q) => down[all.indexOf(q)]) }, { name: "Topics here enable it", values: use.map((q) => up[all.indexOf(q)]) }].filter((q) => q.values.some(Boolean)), notes: "Number of prerequisite and follow-on links between the topics of this layer and the other layers, counted from the Builds on and Enables lines in the knowledge base." }, "Wrap-up", "links slide"); }
-  k.where = "deck"; if (count > MAX) k.issue(`${count} slides, maximum is ${MAX}`);
+  }
+  k.where = "deck"; const most = spec.model ? modelFrame.MAX_SLIDES : MAX; if (count > most) k.issue(`${count} slides, maximum is ${most}`);
 
   if (outPath) {
     fs.mkdirSync(path.dirname(outPath), { recursive: true }); await pres.writeFile({ fileName: outPath });

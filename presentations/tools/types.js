@@ -442,7 +442,7 @@ function draw(k, sl, s, r) {
     if (!Number.isFinite(n)) k.issue(`draw text "${d.text}" is wider than its w`);
     const al = d.align || "center", x = X(d.x) - (al === "center" ? w / 2 : al === "right" ? w : 0), y = Y(d.y) - h / 2;
     if (x < r.x - 0.35 || x + w > r.x + r.w + 0.35) k.issue(`draw text "${d.text}" runs outside the drawing area`);
-    k.text(sl, d.text, { x, y, w, h }, { pt, align: al, valign: "middle", bold: d.bold, italic: d.italic, color: d.tone === "white" ? "FFFFFF" : d.tone ? colour(d.tone) : k.t.ink });
+    k.text(sl, d.text, { x, y, w, h }, { pt, align: al, valign: "middle", bold: d.bold, italic: d.italic, color: d.tone === "white" ? "FFFFFF" : d.tone === "ghost" ? "A3ABB4" : d.tone ? colour(d.tone) : k.t.ink });
   });
 }
 

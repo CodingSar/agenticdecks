@@ -20,6 +20,7 @@ class Kit {
       light: { fill: t.tint, text: t.ink, line: t.a1 },
       muted: { fill: "F3F4F6", text: t.ink, line: "AAB2BD" },
       white: { fill: "FFFFFF", text: t.ink, line: t.muted },
+      ghost: { fill: "F7F8F9", text: "A3ABB4", line: "D5DAE0" },
       none: { fill: null, text: t.ink, line: null },
     })[name || "light"] || (this.issue(`unknown tone "${name}"`), { fill: t.tint, text: t.ink, line: t.a1 });
   }

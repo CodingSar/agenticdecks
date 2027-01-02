@@ -10,7 +10,8 @@ Goal: PowerPoint presentations for (1) the three first-principles knowledge base
 | Unit for the Anki decks | One presentation per deck, organised by subdeck; synthesis, not card by card |
 | Decks left out (user's choice) | Spanish, TOGAF, ArchiMate, Music History |
 | Language | British English; Dutch for the two Dutch decks (Novius, NORA & GEMMA) |
-| Length | At most 100 slides per file |
+| Length, first 34 files | At most 100 slides per file, all topics shown (`BRIEF.md`) |
+| Length and format, all later files | One governing picture, 3 to 6 rules, one real case; 18 to 26 slides, at most 30 (`BRIEF-MODEL.md`, `tools/model_frame.js`) |
 | Diagrams | Native, editable PowerPoint shapes and charts, not pictures |
 
 ## How it works
@@ -27,7 +28,7 @@ node build_all.js                                                   # build ever
 
 Decks use the same renderer: a spec with `"deck": "<name>"` reads its subdecks from `work/out/<name>.json` (`tools/decks.js`, `tools/deck_frame.js`), with one colour theme per group of decks.
 
-Writers follow `BRIEF.md`, and `BRIEF-DECKS.md` for the decks. Reference example: `specs/cs/00-engineering-foundations.json`.
+Writers follow `BRIEF-MODEL.md`, which builds on `BRIEF.md` and `BRIEF-DECKS.md`. Reference example: `specs/medicine/06-physiology.json`.
 
 ## Status
 
@@ -35,5 +36,5 @@ Writers follow `BRIEF.md`, and `BRIEF-DECKS.md` for the decks. Reference example
 |---|---|---|
 | Computer Science | 16 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15) | 16 |
 | Mathematics | 15 (00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 15) | 16 |
-| Medicine | 2 (00, 01) | 16 |
+| Medicine | 3 (00, 01, 06) | 16 |
 | Anki decks | 1 (Team_Topologies) | 41 |
