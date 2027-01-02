@@ -1,0 +1,2761 @@
+{
+ "deck": "Pipeline_Security_and_SOC_Monitoring",
+ "title": "Pipeline Security and Monitoring",
+ "thesis": "A pipeline runs strangers’ code next to your production keys: keep them apart, label the result, and match every action",
+ "model": {
+  "title": "Strangers’ code works next to your keys",
+  "takeaway": "For each step ask: whose code runs here, and what can it reach?",
+  "notes": "A build pipeline is an unusual place. It runs code that strangers wrote, and it holds the keys to production. That makes it worth more to an attacker than any single server. The picture shows the whole defence. Everything that comes in on the left can run as code. A wall separates the room where it runs from the room that holds keys. The key is borrowed for one job. The result gets a label that says how it was made, and a gate checks it. Below, a log of every step lets you match what happens in production with what was built, and stop if it does not match.",
+  "w": 100,
+  "h": 35,
+  "items": [
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 3,
+    "w": 15,
+    "h": 5.6,
+    "tone": "warn",
+    "label": "Your commits",
+    "part": "in"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 10,
+    "w": 15,
+    "h": 5.6,
+    "tone": "warn",
+    "label": "Packages",
+    "part": "in"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 17,
+    "w": 15,
+    "h": 5.6,
+    "tone": "warn",
+    "label": "Outside requests",
+    "part": "in"
+   },
+   {
+    "k": "line",
+    "x1": 15.4,
+    "y1": 5.8,
+    "x2": 21.5,
+    "y2": 12.8,
+    "width": 2.5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "in"
+   },
+   {
+    "k": "line",
+    "x1": 15.4,
+    "y1": 12.8,
+    "x2": 21.5,
+    "y2": 12.8,
+    "width": 2.5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "in"
+   },
+   {
+    "k": "line",
+    "x1": 15.4,
+    "y1": 19.8,
+    "x2": 21.5,
+    "y2": 12.8,
+    "width": 2.5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "in"
+   },
+   {
+    "k": "rect",
+    "x": 22,
+    "y": 3,
+    "w": 19,
+    "h": 19.6,
+    "tone": "white",
+    "label": "Build and test",
+    "dash": true,
+    "size": 16,
+    "part": [
+     "in",
+     "wall"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 42.5,
+    "y": 1,
+    "w": 2,
+    "h": 23.6,
+    "tone": "dark",
+    "part": "wall"
+   },
+   {
+    "k": "text",
+    "x": 43.5,
+    "y": 26,
+    "text": "wall",
+    "bold": true,
+    "align": "center",
+    "part": "wall"
+   },
+   {
+    "k": "rect",
+    "x": 46,
+    "y": 3,
+    "w": 19,
+    "h": 19.6,
+    "tone": "light",
+    "part": [
+     "wall",
+     "key"
+    ]
+   },
+   {
+    "k": "text",
+    "x": 55.5,
+    "y": 6,
+    "text": "Sign and release",
+    "bold": true,
+    "size": 16,
+    "align": "center",
+    "part": [
+     "wall",
+     "key"
+    ]
+   },
+   {
+    "k": "circle",
+    "cx": 55.5,
+    "cy": 14,
+    "r": 4.4,
+    "tone": "accent",
+    "label": "Key",
+    "part": "key"
+   },
+   {
+    "k": "text",
+    "x": 55.5,
+    "y": 20.3,
+    "text": "for this job only",
+    "size": 13,
+    "align": "center",
+    "part": "key"
+   },
+   {
+    "k": "line",
+    "x1": 65.4,
+    "y1": 12.8,
+    "x2": 69.4,
+    "y2": 12.8,
+    "width": 2.5,
+    "arrow": true,
+    "part": "label"
+   },
+   {
+    "k": "rect",
+    "x": 70,
+    "y": 9,
+    "w": 10,
+    "h": 7.6,
+    "tone": "alt",
+    "label": "Label",
+    "part": "label"
+   },
+   {
+    "k": "line",
+    "x1": 80.4,
+    "y1": 12.8,
+    "x2": 83.4,
+    "y2": 12.8,
+    "width": 2.5,
+    "arrow": true,
+    "part": "label"
+   },
+   {
+    "k": "rect",
+    "x": 84,
+    "y": 3,
+    "w": 2.2,
+    "h": 19.6,
+    "tone": "alt",
+    "part": "label"
+   },
+   {
+    "k": "text",
+    "x": 85,
+    "y": 1,
+    "text": "gate",
+    "bold": true,
+    "align": "center",
+    "part": "label"
+   },
+   {
+    "k": "line",
+    "x1": 86.6,
+    "y1": 12.8,
+    "x2": 88.6,
+    "y2": 12.8,
+    "width": 2.5,
+    "arrow": true,
+    "part": [
+     "label",
+     "match"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 89,
+    "y": 3,
+    "w": 11,
+    "h": 19.6,
+    "tone": "primary",
+    "label": "In use",
+    "part": [
+     "label",
+     "match"
+    ]
+   },
+   {
+    "k": "rect",
+    "x": 22,
+    "y": 29,
+    "w": 78,
+    "h": 5,
+    "tone": "primary",
+    "label": "Log: every step, every key, every release",
+    "part": "match"
+   },
+   {
+    "k": "line",
+    "x1": 31,
+    "y1": 23.2,
+    "x2": 31,
+    "y2": 28.6,
+    "width": 2,
+    "tone": "primary",
+    "dash": true,
+    "part": "match"
+   },
+   {
+    "k": "line",
+    "x1": 55.5,
+    "y1": 23.2,
+    "x2": 55.5,
+    "y2": 28.6,
+    "width": 2,
+    "tone": "primary",
+    "dash": true,
+    "part": "match"
+   },
+   {
+    "k": "line",
+    "x1": 75,
+    "y1": 23.2,
+    "x2": 75,
+    "y2": 28.6,
+    "width": 2,
+    "tone": "primary",
+    "dash": true,
+    "part": "match"
+   },
+   {
+    "k": "line",
+    "x1": 94.5,
+    "y1": 23.2,
+    "x2": 94.5,
+    "y2": 28.6,
+    "width": 2,
+    "tone": "primary",
+    "dash": true,
+    "part": "match"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 29,
+    "w": 15,
+    "h": 5,
+    "tone": "warn",
+    "label": "Stop button",
+    "part": "stop"
+   },
+   {
+    "k": "line",
+    "x1": 21.5,
+    "y1": 31.5,
+    "x2": 15.6,
+    "y2": 31.5,
+    "width": 3,
+    "tone": "warn",
+    "arrow": true,
+    "part": "stop"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "in",
+   "title": "Input",
+   "rule": "Whoever changes an input can run code in your build",
+   "question": "How does an attacker get in?",
+   "notes": "We start on the left of the picture. A build takes in three streams: your own commits, packages from others, and requests from people outside. We think of these as material to be worked on. To the build they are instructions, because it compiles, installs and tests them. So each stream is a way to run code on your machine. That is normal and cannot be avoided; the whole of the rest is about keeping it harmless.",
+   "covers": [
+    "01 Why Pipelines Are Targets",
+    "02 Source & Dependencies"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The harm enters where nobody reviews",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 10,
+       "w": 20,
+       "h": 9,
+       "tone": "light",
+       "label": "Source",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 26,
+       "y": 10,
+       "w": 20,
+       "h": 9,
+       "tone": "light",
+       "label": "Build",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 10,
+       "w": 20,
+       "h": 9,
+       "tone": "light",
+       "label": "Store",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 10,
+       "w": 20,
+       "h": 9,
+       "tone": "light",
+       "label": "Release",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 21.5,
+       "y1": 14.5,
+       "x2": 25.5,
+       "y2": 14.5,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 46.5,
+       "y1": 14.5,
+       "x2": 50.5,
+       "y2": 14.5,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 71.5,
+       "y1": 14.5,
+       "x2": 75.5,
+       "y2": 14.5,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 7.5,
+       "text": "reviewed",
+       "bold": true,
+       "tone": "alt",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 7.5,
+       "text": "often not",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 7.5,
+       "text": "often not",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 7.5,
+       "text": "often not",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 11,
+       "y1": 24,
+       "x2": 11,
+       "y2": 19.6,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 36,
+       "y1": 24,
+       "x2": 36,
+       "y2": 19.6,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 61,
+       "y1": 24,
+       "x2": 61,
+       "y2": 19.6,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 86,
+       "y1": 24,
+       "x2": 86,
+       "y2": 19.6,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 26,
+       "text": "stolen account",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 26,
+       "text": "changed script",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 26,
+       "text": "moved label",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 26,
+       "text": "leaked key",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 28.6,
+       "text": "one pushed commit",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 28.6,
+       "text": "SolarWinds, Codecov",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 28.6,
+       "text": "same name, new content",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 28.6,
+       "text": "straight past the build",
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "Most effort goes into reviewing source code, and that is the one step that is reviewed. In the SolarWinds attack the source was clean: harmful code was added during the build, so the official signed release carried it. At Codecov a changed upload script copied secrets out of thousands of builds. Each step can be reached without touching the one before. So protecting code is not enough. You also protect the machinery that turns code into a product, and treat it as production, because it has the rights of production.",
+     "takeaway": "Clean source proves nothing about the product"
+    },
+    {
+     "type": "draw",
+     "title": "Everything a build touches can give it orders",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "circle",
+       "cx": 50,
+       "cy": 17,
+       "r": 7.5,
+       "tone": "dark",
+       "label": "Build",
+       "size": 18
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 1,
+       "w": 30,
+       "h": 8,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 3.7,
+       "text": "Text of a request",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 6.5,
+       "text": "pasted into a command",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 31.5,
+       "y1": 5,
+       "x2": 42,
+       "y2": 13,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 13.5,
+       "w": 30,
+       "h": 8,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 16.2,
+       "text": "Makefile, test, script",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 19.0,
+       "text": "called by the build file",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 31.5,
+       "y1": 17.5,
+       "x2": 41.5,
+       "y2": 17,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 26,
+       "w": 30,
+       "h": 8,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 28.7,
+       "text": "Shared cache",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 31.5,
+       "text": "filled by an earlier job",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 31.5,
+       "y1": 30,
+       "x2": 42,
+       "y2": 21.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 69,
+       "y": 1,
+       "w": 30,
+       "h": 8,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 3.7,
+       "text": "Package, newest version",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 6.5,
+       "text": "^1.2 takes what is new",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 68.5,
+       "y1": 5,
+       "x2": 58,
+       "y2": 13,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 69,
+       "y": 13.5,
+       "w": 30,
+       "h": 8,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 16.2,
+       "text": "Same name, public store",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 19.0,
+       "text": "higher number wins",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 68.5,
+       "y1": 17.5,
+       "x2": 58.5,
+       "y2": 17,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 69,
+       "y": 26,
+       "w": 30,
+       "h": 8,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 28.7,
+       "text": "Borrowed step, @v3",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 31.5,
+       "text": "the mark can be moved",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 68.5,
+       "y1": 30,
+       "x2": 58,
+       "y2": 21.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      }
+     ],
+     "notes": "A build file is only one of the things that decide what a build does. Changing any of them is called poisoned pipeline execution. The indirect form is the hardest to see: the build file stays as it was, and the attacker edits a test script that it calls. Packages work the same way, because many run code while they are installed. The common cure is to fix the input: record the exact version and its hash in a lock file, name a borrowed step by its commit hash instead of a movable tag, and ask for internal packages only from the internal store.",
+     "takeaway": "Fix each input by its hash: then nothing changes unseen"
+    }
+   ]
+  },
+  {
+   "key": "wall",
+   "title": "Wall",
+   "rule": "Strangers’ code and your keys never share a room",
+   "question": "How do you run code you do not trust?",
+   "notes": "If harmful code can always come in, the question becomes what it finds there. The wall in the picture splits the pipeline in two rooms. On the left, code from outside may run, and there is nothing to steal. On the right, there are keys, and no outside code. What goes through the wall is a finished product, never a command. Machines, caches and networks need the same split, or the wall has a hole.",
+   "covers": [
+    "03 Build & Workflow Attacks",
+    "05 Runners & Build Infrastructure"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The dividing rule: outside code or keys, never both",
+     "w": 100,
+     "h": 40,
+     "items": [
+      {
+       "k": "rect",
+       "x": 18,
+       "y": 3,
+       "w": 38,
+       "h": 15,
+       "tone": "alt",
+       "see": 70
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 3,
+       "w": 38,
+       "h": 15,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 18,
+       "y": 20,
+       "w": 38,
+       "h": 15,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 20,
+       "w": 38,
+       "h": 15,
+       "tone": "alt",
+       "see": 70
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 1,
+       "text": "no keys",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 1,
+       "text": "with keys",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 10.5,
+       "text": "runs code",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 12.9,
+       "text": "from outside",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 26.5,
+       "text": "runs only",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 28.9,
+       "text": "own code",
+       "bold": true,
+       "align": "right"
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 10,
+       "text": "Test room",
+       "bold": true,
+       "size": 18,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 13.5,
+       "text": "may be taken over, nothing to take",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 10,
+       "text": "Never",
+       "bold": true,
+       "size": 18,
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 13.5,
+       "text": "a stranger signs your release",
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 27,
+       "text": "Harmless",
+       "bold": true,
+       "size": 18,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 27,
+       "text": "Release room",
+       "bold": true,
+       "size": 18,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 79,
+       "y": 30.5,
+       "text": "signs and publishes, builds nothing",
+       "align": "center"
+      }
+     ],
+     "notes": "This is the most useful question for any job: does it run code that somebody else can change, and does it hold something worth stealing? One of the two is fine. Both at once is the accident waiting to happen. The classic case is a request from an unknown outsider whose tests run automatically with the secrets of the project, often called a pwn request. Even tests are code. So split the work: one job builds and tests without secrets and network rights, and another, which never runs outside code, signs and publishes the result."
+    },
+    {
+     "type": "draw",
+     "title": "A machine that is thrown away forgets the thief",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 7,
+       "text": "Kept machine",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 25,
+       "text": "New for each job",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 4,
+       "w": 14.5,
+       "h": 6,
+       "tone": "light",
+       "label": "job 1"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 4,
+       "w": 14.5,
+       "h": 6,
+       "tone": "warn",
+       "label": "job 2"
+      },
+      {
+       "k": "rect",
+       "x": 52,
+       "y": 4,
+       "w": 14.5,
+       "h": 6,
+       "tone": "warn",
+       "label": "job 3"
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 4,
+       "w": 14.5,
+       "h": 6,
+       "tone": "warn",
+       "label": "job 4"
+      },
+      {
+       "k": "rect",
+       "x": 84,
+       "y": 4,
+       "w": 14.5,
+       "h": 6,
+       "tone": "warn",
+       "label": "job 5"
+      },
+      {
+       "k": "line",
+       "x1": 34.7,
+       "y1": 7,
+       "x2": 35.8,
+       "y2": 7,
+       "width": 2.5,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 50.7,
+       "y1": 7,
+       "x2": 51.8,
+       "y2": 7,
+       "width": 2.5,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 66.7,
+       "y1": 7,
+       "x2": 67.8,
+       "y2": 7,
+       "width": 2.5,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 82.7,
+       "y1": 7,
+       "x2": 83.8,
+       "y2": 7,
+       "width": 2.5,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 14.5,
+       "x2": 43,
+       "y2": 10.4,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 43,
+       "y": 16.5,
+       "text": "harmful package, once",
+       "bold": true,
+       "tone": "warn",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 13,
+       "text": "still there",
+       "bold": true,
+       "tone": "warn",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 22,
+       "w": 14.5,
+       "h": 6,
+       "tone": "light",
+       "label": "job 1"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 22,
+       "w": 14.5,
+       "h": 6,
+       "tone": "warn",
+       "label": "job 2"
+      },
+      {
+       "k": "rect",
+       "x": 52,
+       "y": 22,
+       "w": 14.5,
+       "h": 6,
+       "tone": "light",
+       "label": "job 3"
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 22,
+       "w": 14.5,
+       "h": 6,
+       "tone": "light",
+       "label": "job 4"
+      },
+      {
+       "k": "rect",
+       "x": 84,
+       "y": 22,
+       "w": 14.5,
+       "h": 6,
+       "tone": "light",
+       "label": "job 5"
+      },
+      {
+       "k": "line",
+       "x1": 35.3,
+       "y1": 20,
+       "x2": 35.3,
+       "y2": 30,
+       "width": 4,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 51.3,
+       "y1": 20,
+       "x2": 51.3,
+       "y2": 30,
+       "width": 4,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 67.3,
+       "y1": 20,
+       "x2": 67.3,
+       "y2": 30,
+       "width": 4,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 83.3,
+       "y1": 20,
+       "x2": 83.3,
+       "y2": 30,
+       "width": 4,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 43,
+       "y": 32.5,
+       "text": "gone with the machine",
+       "bold": true,
+       "tone": "alt",
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "A build machine that stays alive collects leftovers: login files, caches, tools. If one job runs something harmful, every later job may be affected, also those of other teams. A fresh machine per job ends that. Rebuild a suspect machine and never clean it, since you cannot prove that you found everything. Three more walls help. Let machines reach only the package stores they need. Block the cloud's internal address that hands out machine keys. And never connect your own machines to a public project, because then anyone may run code on them.",
+     "takeaway": "Most attacks need to stay; do not let them"
+    }
+   ]
+  },
+  {
+   "key": "key",
+   "title": "Key",
+   "rule": "Lend a key for one job, and only for its task",
+   "question": "How does a job get its rights?",
+   "notes": "In the right-hand room there has to be a key: something must be able to publish. The next protection is to make that key worth little to a thief. Two things decide its worth: how long it works and how much it opens. Long-lived keys with broad rights are the largest single risk in most pipelines. A key that is issued to one job, for one task, and dies with the job is hardly worth stealing.",
+   "covers": [
+    "04 Identity & Secrets in Pipelines"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "A stored key stays useful, a borrowed one does not",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 20,
+       "y": 1.5,
+       "text": "day 0",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 39,
+       "y": 1.5,
+       "text": "day 30",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 58,
+       "y": 1.5,
+       "text": "day 60",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 1.5,
+       "text": "day 90",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 96,
+       "y": 1.5,
+       "text": "day 120",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 3,
+       "x2": 20,
+       "y2": 30,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 39,
+       "y1": 3,
+       "x2": 39,
+       "y2": 30,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 3,
+       "x2": 58,
+       "y2": 30,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 77,
+       "y1": 3,
+       "x2": 77,
+       "y2": 30,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 96,
+       "y1": 3,
+       "x2": 96,
+       "y2": 30,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 8,
+       "text": "Stored key",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 5.5,
+       "w": 76,
+       "h": 5,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 58,
+       "y": 8,
+       "text": "valid until somebody thinks of it",
+       "bold": true,
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 16.5,
+       "text": "Replaced each",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 18.8,
+       "text": "90 days",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 15,
+       "w": 57,
+       "h": 5,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 17.5,
+       "text": "a leak is useful for up to 90 days",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 27,
+       "text": "Borrowed per job",
+       "bold": true,
+       "align": "left"
+      },
+      {
+       "k": "rect",
+       "x": 20.0,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 26.5,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 33.0,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 39.5,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 46.0,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 52.5,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 59.0,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 65.5,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 72.0,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 78.5,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 85.0,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 91.5,
+       "y": 24.5,
+       "w": 0.35,
+       "h": 5,
+       "tone": "alt",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 58,
+       "y": 32.5,
+       "text": "each line is one job: a few minutes",
+       "bold": true,
+       "tone": "alt",
+       "align": "center"
+      }
+     ],
+     "notes": "A key stored in the settings of a pipeline can be read by many jobs, slips into logs and keeps working after the theft. Replacing it every ninety days only limits the damage to ninety days. The better way: the build service gives each job a signed statement of who it is, and the cloud swaps that for a key which lives for minutes. This uses OpenID Connect (OIDC). Nothing is stored, so there is nothing to find. Code that runs inside the job can still misuse the key during those minutes, and that is why the wall comes first.",
+     "takeaway": "Nothing stored means nothing to leak"
+    },
+    {
+     "type": "draw",
+     "title": "The cloud must ask which job it is, not only from where",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 4,
+       "w": 20,
+       "h": 7,
+       "tone": "light",
+       "label": "Your release job"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 15,
+       "w": 20,
+       "h": 7,
+       "tone": "light",
+       "label": "Your test job"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 26,
+       "w": 20,
+       "h": 7,
+       "tone": "light",
+       "label": "Anybody’s job"
+      },
+      {
+       "k": "rect",
+       "x": 31,
+       "y": 2,
+       "w": 16,
+       "h": 32.5,
+       "tone": "white",
+       "label": "Build service signs a pass"
+      },
+      {
+       "k": "line",
+       "x1": 20.4,
+       "y1": 7.5,
+       "x2": 30.6,
+       "y2": 7.5,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 20.4,
+       "y1": 18.5,
+       "x2": 30.6,
+       "y2": 18.5,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 20.4,
+       "y1": 29.5,
+       "x2": 30.6,
+       "y2": 29.5,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 62,
+       "y": 2,
+       "w": 12,
+       "h": 32.5,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 14,
+       "text": "Cloud",
+       "bold": true,
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 17,
+       "text": "checks",
+       "bold": true,
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 47.4,
+       "y1": 7.5,
+       "x2": 61.5,
+       "y2": 7.5,
+       "width": 3,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 47.4,
+       "y1": 18.5,
+       "x2": 61.5,
+       "y2": 18.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 47.4,
+       "y1": 29.5,
+       "x2": 61.5,
+       "y2": 29.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 54.4,
+       "y": 5,
+       "text": "main, release",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 54.4,
+       "y": 16,
+       "text": "test branch",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 54.4,
+       "y": 27,
+       "text": "other project",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 74.5,
+       "y1": 7.5,
+       "x2": 82,
+       "y2": 7.5,
+       "width": 4,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 82.5,
+       "y": 4,
+       "w": 17.5,
+       "h": 7,
+       "tone": "alt",
+       "label": "Key, 15 min"
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 18.5,
+       "text": "✕ refused",
+       "bold": true,
+       "tone": "warn",
+       "align": "left"
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 29.5,
+       "text": "✕ refused",
+       "bold": true,
+       "tone": "warn",
+       "align": "left"
+      }
+     ],
+     "notes": "Every customer of the same build service gets passes signed by the same service. So a cloud that only checks the signature lets in everybody, including an unknown project. The trust rule must also name the project, the branch and the environment. Here only the release job on the main branch passes. The same idea limits what the key can do: give it the one right that this job needs, in one place. A good test for each key is a single question: if this leaks, what can the thief reach?",
+     "takeaway": "A valid signature says who vouches, not who may enter"
+    }
+   ]
+  },
+  {
+   "key": "label",
+   "title": "Label",
+   "rule": "Production takes only what it can trace back",
+   "question": "How do you know the product is the right one?",
+   "notes": "The product now leaves the pipeline, and production has to decide whether to trust it. It cannot look inside. What it can do is ask for a label that only the real pipeline could have made, and refuse everything else. This turns the whole chain round: the earlier steps are protected so that the label tells the truth, and the gate makes sure the label is needed. Frameworks such as Supply-chain Levels for Software Artifacts (SLSA) mostly describe how strong this label is.",
+   "covers": [
+    "06 Artifacts, Registries & Deploy Gates",
+    "12 Maturity & Governance"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "A name can be moved, a fingerprint cannot",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "Ask for shop:1.4",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 16,
+       "y": 5,
+       "w": 16,
+       "h": 6,
+       "tone": "accent",
+       "label": "shop:1.4"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 20,
+       "w": 16,
+       "h": 8,
+       "tone": "alt",
+       "label": "Tested image"
+      },
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 20,
+       "w": 16,
+       "h": 8,
+       "tone": "warn",
+       "label": "Other image"
+      },
+      {
+       "k": "line",
+       "x1": 21,
+       "y1": 11.5,
+       "x2": 13,
+       "y2": 19.5,
+       "width": 3,
+       "tone": "muted",
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 27,
+       "y1": 11.5,
+       "x2": 35,
+       "y2": 19.5,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 31.5,
+       "text": "the name was moved last night",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 2,
+       "x2": 50,
+       "y2": 33,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "Ask for sha256:9f2c…",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 5,
+       "w": 20,
+       "h": 6,
+       "tone": "primary",
+       "label": "9f2c…"
+      },
+      {
+       "k": "rect",
+       "x": 56,
+       "y": 20,
+       "w": 16,
+       "h": 8,
+       "tone": "alt",
+       "label": "Tested image"
+      },
+      {
+       "k": "rect",
+       "x": 80,
+       "y": 20,
+       "w": 16,
+       "h": 8,
+       "tone": "warn",
+       "label": "Other image"
+      },
+      {
+       "k": "line",
+       "x1": 73,
+       "y1": 11.5,
+       "x2": 65,
+       "y2": 19.5,
+       "width": 4,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 64,
+       "y": 31.5,
+       "text": "9f2c…",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 88,
+       "y": 31.5,
+       "text": "41ab…",
+       "bold": true,
+       "align": "center"
+      }
+     ],
+     "notes": "An image in a store has a name with a tag, such as 1.4. Whoever may write to the store can let that name point to something else. The fingerprint, or digest, is calculated from the content itself, so different content always has a different one. Release by digest and you get exactly what was tested. For the same reason you move one tested product from test to production and do not build it again: a second build is a second product. Let only the release job write to the store, and forbid overwriting a tag.",
+     "takeaway": "Move the tested product itself; never build it again"
+    },
+    {
+     "type": "draw",
+     "title": "The gate asks three questions, not one",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 8,
+       "w": 20,
+       "h": 16,
+       "tone": "light",
+       "label": "Image 9f2c…",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 21.5,
+       "y1": 16,
+       "x2": 27,
+       "y2": 16,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 6,
+       "w": 15,
+       "h": 20,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 35.5,
+       "y": 12,
+       "text": "Who signed?",
+       "bold": true,
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 35.5,
+       "y": 17.5,
+       "text": "signature",
+       "tone": "white",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 35.5,
+       "y1": 26.5,
+       "x2": 35.5,
+       "y2": 30,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 35.5,
+       "y": 32.5,
+       "text": "✕ a stranger’s key",
+       "bold": true,
+       "tone": "warn",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 46,
+       "y": 6,
+       "w": 15,
+       "h": 20,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 53.5,
+       "y": 12,
+       "text": "How was it made?",
+       "bold": true,
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 53.5,
+       "y": 17.5,
+       "text": "provenance",
+       "tone": "white",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 53.5,
+       "y1": 26.5,
+       "x2": 53.5,
+       "y2": 30,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 53.5,
+       "y": 32.5,
+       "text": "✕ a laptop build",
+       "bold": true,
+       "tone": "warn",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 6,
+       "w": 15,
+       "h": 20,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 71.5,
+       "y": 12,
+       "text": "What is inside?",
+       "bold": true,
+       "tone": "white",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 71.5,
+       "y": 17.5,
+       "text": "parts list",
+       "tone": "white",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 71.5,
+       "y1": 26.5,
+       "x2": 71.5,
+       "y2": 30,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 71.5,
+       "y": 32.5,
+       "text": "✕ a known hole",
+       "bold": true,
+       "tone": "warn",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 43.4,
+       "y1": 16,
+       "x2": 45.6,
+       "y2": 16,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 61.4,
+       "y1": 16,
+       "x2": 63.6,
+       "y2": 16,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 79.4,
+       "y1": 16,
+       "x2": 84,
+       "y2": 16,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 84.5,
+       "y": 8,
+       "w": 15,
+       "h": 16,
+       "tone": "primary",
+       "label": "Production",
+       "size": 16
+      }
+     ],
+     "notes": "A signature alone is a weak test, because a thief can sign too. The gate at the cluster has to check that the expected build signed it. Provenance adds how the product was made: from which commit, by which build, on which machine. The parts list, called a Software Bill of Materials (SBOM), says what is inside, so that a new weakness can be looked up in minutes. Signing without a gate that refuses is only decoration. There must be an emergency way past the gate, but it needs a name, makes noise and is checked afterwards.",
+     "takeaway": "A label that nobody checks protects nobody"
+    }
+   ]
+  },
+  {
+   "key": "match",
+   "title": "Match",
+   "rule": "Every action in production has a matching run",
+   "question": "How do you notice what slipped through?",
+   "notes": "Walls and gates fail now and then, so the line of logs runs under the whole picture. A pipeline has one great advantage for whoever watches it: it is predictable. The same jobs run from the same place, with the same keys, and everything they do is announced beforehand in code. So you do not have to know what an attack looks like. You only need to notice the action that was never announced.",
+   "covers": [
+    "07 SOC Basics for Pipelines",
+    "08 Telemetry Sources",
+    "09 Detection Use-Cases: Source & Build",
+    "10 Detection Use-Cases: Deploy & Runtime"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Look for the action without a partner",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 22,
+       "y": 1.5,
+       "text": "What the pipeline says it did",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 1.5,
+       "text": "What happened in production",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 4.0,
+       "w": 36,
+       "h": 5.4,
+       "tone": "light",
+       "label": "run 811 built 9f2c…"
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 4.0,
+       "w": 36,
+       "h": 5.4,
+       "tone": "light",
+       "label": "9f2c… was started"
+      },
+      {
+       "k": "line",
+       "x1": 40.5,
+       "y1": 6.7,
+       "x2": 59.5,
+       "y2": 6.7,
+       "width": 3,
+       "tone": "alt",
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 11.5,
+       "w": 36,
+       "h": 5.4,
+       "tone": "light",
+       "label": "run 812 asked for a key"
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 11.5,
+       "w": 36,
+       "h": 5.4,
+       "tone": "light",
+       "label": "key used by run 812"
+      },
+      {
+       "k": "line",
+       "x1": 40.5,
+       "y1": 14.2,
+       "x2": 59.5,
+       "y2": 14.2,
+       "width": 3,
+       "tone": "alt",
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 19.0,
+       "w": 36,
+       "h": 5.4,
+       "tone": "white",
+       "label": "nothing",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 19.0,
+       "w": 36,
+       "h": 5.4,
+       "tone": "warn",
+       "label": "41ab… was started"
+      },
+      {
+       "k": "line",
+       "x1": 40.5,
+       "y1": 21.7,
+       "x2": 59.5,
+       "y2": 21.7,
+       "width": 3,
+       "tone": "warn",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 26.5,
+       "w": 36,
+       "h": 5.4,
+       "tone": "white",
+       "label": "nothing",
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 26.5,
+       "w": 36,
+       "h": 5.4,
+       "tone": "warn",
+       "label": "key used from a home address"
+      },
+      {
+       "k": "line",
+       "x1": 40.5,
+       "y1": 29.2,
+       "x2": 59.5,
+       "y2": 29.2,
+       "width": 3,
+       "tone": "warn",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 19.9,
+       "text": "?",
+       "bold": true,
+       "tone": "warn",
+       "size": 18,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 27.4,
+       "text": "?",
+       "bold": true,
+       "tone": "warn",
+       "size": 18,
+       "align": "center"
+      }
+     ],
+     "notes": "Every honest release leaves two traces: one in the pipeline and one in production. An attacker who goes round the pipeline leaves only the second. So the strongest alarms compare the two lists and do not look for known bad things. An image that no build has made, a cloud key without a job, a change by hand where only the pipeline should write: each is nearly always real. The lists can only be joined if the same identifier, such as the run number, appears in both. That is the first thing to arrange, before you write rules.",
+     "takeaway": "One shared run number turns separate logs into evidence"
+    },
+    {
+     "type": "draw",
+     "title": "Quiet places give the best alarms",
+     "w": 62,
+     "h": 40,
+     "items": [
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 33,
+       "x2": 60,
+       "y2": 33,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 33,
+       "x2": 12,
+       "y2": 4,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 35.6,
+       "text": "how often it happens in normal work",
+       "italic": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 13,
+       "y": 3,
+       "text": "chance that an alarm is real",
+       "align": "left",
+       "italic": true,
+       "size": 13
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         13,
+         7
+        ],
+        [
+         20,
+         9
+        ],
+        [
+         30,
+         16
+        ],
+        [
+         42,
+         25
+        ],
+        [
+         58,
+         31
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "circle",
+       "cx": 14.5,
+       "cy": 7.2,
+       "r": 1.3,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 6.5,
+       "text": "review rule switched off",
+       "bold": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "circle",
+       "cx": 21,
+       "cy": 9.7,
+       "r": 1.3,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 23.5,
+       "y": 10,
+       "text": "new machine registered",
+       "bold": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "circle",
+       "cx": 30,
+       "cy": 16,
+       "r": 1.3,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 32.5,
+       "y": 15.5,
+       "text": "contact with a new address",
+       "bold": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "circle",
+       "cx": 51,
+       "cy": 29.2,
+       "r": 1.3,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 25.5,
+       "text": "package installed",
+       "bold": true,
+       "size": 13,
+       "align": "left"
+      }
+     ],
+     "notes": "Pipelines are noisy: they install, download and use new machines all day. An alarm on those things drowns the people who watch, the Security Operations Center (SOC). So start at the quiet end. Nobody switches off the review rule or adds a build machine without a plan, so a hit is almost always worth a look. The middle needs a picture of normal first: a build talks to the same few addresses, so a new one means something. Send the logs away from the pipeline at once, because an attacker with admin rights deletes them there. The curve is illustrative.",
+     "side": {
+      "title": "Order of work",
+      "points": [
+       "**Rare** actions first: settings, keys, machines",
+       "Then **known** patterns: where a build connects",
+       "Each rule has a **test** and a list of steps to take"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "stop",
+   "title": "Stop",
+   "rule": "Stop first, then ask what it touched",
+   "question": "What do you do when the alarm is real?",
+   "notes": "The last part of the picture is the button. Detection without the right to act only gives you a better story afterwards. Here the same properties help that made the defence strong. Keys with a short life are easy to cancel. Machines that are thrown away need no cleaning. Labels tell you which products to call back. So a pipeline that is built well is also a pipeline that recovers fast.",
+   "covers": [
+    "11 Triage, Response & Recovery"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Stop first, then follow the traces back",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0.0,
+       "y": 4,
+       "w": 18,
+       "h": 8,
+       "tone": "warn",
+       "label": "Cancel the key",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 20.3,
+       "y": 4,
+       "w": 18,
+       "h": 8,
+       "tone": "warn",
+       "label": "Pause",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 40.6,
+       "y": 4,
+       "w": 18,
+       "h": 8,
+       "tone": "accent",
+       "label": "Save traces",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 60.9,
+       "y": 4,
+       "w": 18,
+       "h": 8,
+       "tone": "primary",
+       "label": "Trace products",
+       "size": 16
+      },
+      {
+       "k": "rect",
+       "x": 81.2,
+       "y": 4,
+       "w": 18,
+       "h": 8,
+       "tone": "alt",
+       "label": "Rebuild",
+       "size": 16
+      },
+      {
+       "k": "line",
+       "x1": 18.3,
+       "y1": 8,
+       "x2": 20.0,
+       "y2": 8,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 38.6,
+       "y1": 8,
+       "x2": 40.3,
+       "y2": 8,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 58.9,
+       "y1": 8,
+       "x2": 60.6,
+       "y2": 8,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 79.2,
+       "y1": 8,
+       "x2": 80.9,
+       "y2": 8,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 9.0,
+       "y": 15.5,
+       "text": "it works until you do",
+       "w": 17.5,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 29.3,
+       "y": 15.5,
+       "text": "do not delete: you lose the evidence",
+       "w": 17.5,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 49.6,
+       "y": 15.5,
+       "text": "logs, memory, files",
+       "w": 17.5,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 69.9,
+       "y": 15.5,
+       "text": "all from that machine or key",
+       "w": 17.5,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 90.2,
+       "y": 15.5,
+       "text": "new machine, clean source",
+       "w": 17.5,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 22,
+       "w": 38.3,
+       "h": 5,
+       "tone": "light",
+       "label": "minutes, at any hour"
+      },
+      {
+       "k": "rect",
+       "x": 40.6,
+       "y": 22,
+       "w": 58.6,
+       "h": 5,
+       "tone": "light",
+       "label": "hours to days"
+      },
+      {
+       "k": "text",
+       "x": 19,
+       "y": 30,
+       "text": "allowed without asking the owner",
+       "bold": true,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 70,
+       "y": 30,
+       "text": "provenance gives the list",
+       "bold": true,
+       "tone": "primary",
+       "align": "center"
+      }
+     ],
+     "notes": "Order matters. As long as the key works, the attack goes on, so cancel it first. Then pause the pipeline, but do not delete anything, because the machine holds the evidence. Attacks come at three at night, so the people on watch need the right to pause without asking the owner. Then work backwards: which products came from that machine, or were signed with that key, since the first sign of trouble? Provenance answers that in one search. Rebuild those from clean source on new machines, replace every secret the job could see, and tell the people who use the products.",
+     "takeaway": "Most alarms are changes that nobody announced: ask that first"
+    },
+    {
+     "type": "chart",
+     "chart": "barh",
+     "title": "Damage is the time until the key stops working",
+     "labels": [
+      "Stored key, seen by chance",
+      "Stored key, alarm, owner must be called",
+      "Stored key, alarm, right to pause",
+      "Borrowed key"
+     ],
+     "series": [
+      {
+       "name": "Minutes that the thief can work",
+       "values": [
+        43200,
+        540,
+        30,
+        15
+       ],
+       "tone": "warn"
+      }
+     ],
+     "logY": true,
+     "yMin": 1,
+     "yTitle": "Minutes, each step ten times more",
+     "notes": "The bars compare four ways to handle the same theft; the numbers are illustrative, and the scale grows by a factor of ten at each step. Without an alarm a stolen key may work for a month. With an alarm, but only the owner may act, it takes until the morning. If those on watch may pause the pipeline, it takes half an hour. A key that lives for fifteen minutes does most of that work without anyone. This is why time to detect and time to respond must both be measured: the sum is what the thief gets.",
+     "side": {
+      "title": "What shortens it?",
+      "points": [
+       "An alarm on the **first** odd use",
+       "The right to **act** at night",
+       "A key that **dies** by itself"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "One poisoned package, six chances to end it",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 0.0,
+     "y": 9.0,
+     "w": 15,
+     "h": 22.0,
+     "tone": "warn",
+     "label": "Input",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 16.8,
+     "y": 11.6,
+     "w": 15,
+     "h": 18.4,
+     "tone": "dark",
+     "label": "Wall",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 33.6,
+     "y": 14.2,
+     "w": 15,
+     "h": 14.8,
+     "tone": "accent",
+     "label": "Key",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 50.4,
+     "y": 16.8,
+     "w": 15,
+     "h": 11.2,
+     "tone": "alt",
+     "label": "Label",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 67.2,
+     "y": 19.4,
+     "w": 15,
+     "h": 7.6,
+     "tone": "primary",
+     "label": "Match",
+     "size": 16
+    },
+    {
+     "k": "rect",
+     "x": 84.0,
+     "y": 22.0,
+     "w": 15,
+     "h": 4.0,
+     "tone": "warn",
+     "label": "Stop",
+     "size": 16
+    },
+    {
+     "k": "text",
+     "x": 7.5,
+     "y": 3.6,
+     "text": "hash in lock file is wrong",
+     "w": 15.5,
+     "size": 13,
+     "align": "center"
+    },
+    {
+     "k": "text",
+     "x": 24.3,
+     "y": 3.6,
+     "text": "it runs where no keys are",
+     "w": 15.5,
+     "size": 13,
+     "align": "center"
+    },
+    {
+     "k": "text",
+     "x": 41.1,
+     "y": 3.6,
+     "text": "the key died an hour ago",
+     "w": 15.5,
+     "size": 13,
+     "align": "center"
+    },
+    {
+     "k": "text",
+     "x": 57.9,
+     "y": 3.6,
+     "text": "gate refuses unknown build",
+     "w": 15.5,
+     "size": 13,
+     "align": "center"
+    },
+    {
+     "k": "text",
+     "x": 74.7,
+     "y": 3.6,
+     "text": "product without a run",
+     "w": 15.5,
+     "size": 13,
+     "align": "center"
+    },
+    {
+     "k": "text",
+     "x": 91.5,
+     "y": 3.6,
+     "text": "paused in minutes",
+     "w": 15.5,
+     "size": 13,
+     "align": "center"
+    },
+    {
+     "k": "line",
+     "x1": 15.2,
+     "y1": 20,
+     "x2": 16.6,
+     "y2": 20,
+     "width": 2.5,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 32.0,
+     "y1": 20,
+     "x2": 33.4,
+     "y2": 20,
+     "width": 2.5,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 48.8,
+     "y1": 20,
+     "x2": 50.2,
+     "y2": 20,
+     "width": 2.5,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 65.6,
+     "y1": 20,
+     "x2": 67.0,
+     "y2": 20,
+     "width": 2.5,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 82.4,
+     "y1": 20,
+     "x2": 83.8,
+     "y2": 20,
+     "width": 2.5,
+     "arrow": true
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 33.5,
+     "text": "what the attacker can still reach",
+     "italic": true,
+     "align": "center"
+    }
+   ],
+   "notes": "A helper package used by your tests is taken over, and a harmful version appears. Follow it through the picture. A lock file with hashes refuses it. If someone updated the lock file, it runs in the test room, where there are no keys. If there is a key, it has a life of minutes. If it changes the product, the gate does not accept a build from the wrong place. If it goes round the gate, the product has no matching run. And then somebody presses the button. No single step is perfect. Together they make the remaining space small, as the shrinking bars suggest.",
+   "takeaway": "No step is perfect; each one leaves less to take"
+  },
+  {
+   "type": "table",
+   "title": "Start where one day of work removes the most risk",
+   "header": [
+    "Do this",
+    "It closes",
+    "Work"
+   ],
+   "rows": [
+    [
+     "List all pipelines with an owner",
+     "the forgotten one",
+     "days"
+    ],
+    [
+     "Send the logs elsewhere",
+     "deleted traces",
+     "a day"
+    ],
+    [
+     "Borrowed keys instead of stored",
+     "the largest leak",
+     "days each"
+    ],
+    [
+     "Split test and release jobs",
+     "keys within reach",
+     "a day each"
+    ],
+    [
+     "Refuse unsigned products",
+     "the way round",
+     "weeks"
+    ]
+   ],
+   "notes": "The order follows from the picture. You cannot protect a pipeline you do not know, so begin with a list. Then make sure that you can see what happens, and that nobody can wipe it. Next remove stored keys, because they cause the most damage. Then split the jobs. The gate comes last, since it only works when every normal product has a label; switch it on in warning mode first. Put all this in one prepared pipeline that teams can copy, and give each exception an end date. The amounts of work are rough estimates.",
+   "takeaway": "Build it once into a template, so that teams get it for free"
+  }
+ ],
+ "leftOut": {
+  "12 Maturity & Governance: standards and legal duties": "lists of frameworks; the order of work on the last table gives what they ask for",
+  "07 SOC Basics for Pipelines: product types and rule formats": "names of tools that change nothing in the reasoning"
+ }
+}
