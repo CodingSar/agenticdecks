@@ -1,0 +1,2892 @@
+{
+ "deck": "Go_and_K8s_Operators",
+ "title": "Go and Kubernetes Operators",
+ "thesis": "An operator is one loop: watch, compare, change one thing, again; Go is the craft of keeping it safe",
+ "model": {
+  "title": "An operator is one loop that never ends",
+  "takeaway": "Watch, compare, make one small change, and begin again",
+  "notes": "Somebody writes a wish in Kubernetes: I want a website with three copies. An operator is a program that makes this true and keeps it true. It always goes round in the same circle. The server reports changes, a cache remembers them, a queue puts them in order, a worker picks one up, and the reconcile function compares the wish with what is there. Then it makes one small change, and the circle starts again. Most of what makes Go difficult turns up somewhere in this drawing: who shares memory, what an error is, who stops a worker. That's why we walk round the loop instead of through the language.",
+  "w": 100,
+  "h": 35,
+  "items": [
+   {
+    "k": "rect",
+    "x": 21,
+    "y": -0.5,
+    "w": 79,
+    "h": 32,
+    "tone": "white",
+    "dash": true,
+    "part": "proof"
+   },
+   {
+    "k": "text",
+    "x": 60,
+    "y": 33.5,
+    "text": "proof that it turns",
+    "bold": true,
+    "size": 14,
+    "align": "center",
+    "part": "proof"
+   },
+   {
+    "k": "rect",
+    "x": 0,
+    "y": 8,
+    "w": 16,
+    "h": 22,
+    "tone": "dark",
+    "label": "API server",
+    "size": 16
+   },
+   {
+    "k": "text",
+    "x": 8,
+    "y": 32.5,
+    "text": "wish and reality",
+    "italic": true,
+    "size": 14,
+    "align": "center"
+   },
+   {
+    "k": "line",
+    "x1": 16.5,
+    "y1": 13,
+    "x2": 24.5,
+    "y2": 13,
+    "width": 4,
+    "tone": "accent",
+    "arrow": true,
+    "part": "watch"
+   },
+   {
+    "k": "rect",
+    "x": 25,
+    "y": 9,
+    "w": 14,
+    "h": 8,
+    "tone": "accent",
+    "label": "cache",
+    "size": 16,
+    "part": "watch"
+   },
+   {
+    "k": "line",
+    "x1": 39.5,
+    "y1": 13,
+    "x2": 46,
+    "y2": 13,
+    "width": 4,
+    "tone": "accent",
+    "arrow": true,
+    "part": "watch"
+   },
+   {
+    "k": "rect",
+    "x": 46.5,
+    "y": 10.5,
+    "w": 2.9,
+    "h": 5,
+    "tone": "accent",
+    "part": "watch"
+   },
+   {
+    "k": "rect",
+    "x": 50.1,
+    "y": 10.5,
+    "w": 2.9,
+    "h": 5,
+    "tone": "accent",
+    "part": "watch"
+   },
+   {
+    "k": "rect",
+    "x": 53.7,
+    "y": 10.5,
+    "w": 2.9,
+    "h": 5,
+    "tone": "accent",
+    "part": "watch"
+   },
+   {
+    "k": "rect",
+    "x": 57.3,
+    "y": 10.5,
+    "w": 2.9,
+    "h": 5,
+    "tone": "accent",
+    "part": "watch"
+   },
+   {
+    "k": "text",
+    "x": 53.5,
+    "y": 18,
+    "text": "queue",
+    "bold": true,
+    "size": 14,
+    "align": "center",
+    "part": "watch"
+   },
+   {
+    "k": "circle",
+    "cx": 68,
+    "cy": 8,
+    "r": 2,
+    "tone": "alt",
+    "part": "work"
+   },
+   {
+    "k": "circle",
+    "cx": 68,
+    "cy": 13,
+    "r": 2,
+    "tone": "alt",
+    "part": "work"
+   },
+   {
+    "k": "circle",
+    "cx": 68,
+    "cy": 18,
+    "r": 2,
+    "tone": "alt",
+    "part": "work"
+   },
+   {
+    "k": "line",
+    "x1": 61.5,
+    "y1": 13,
+    "x2": 65.3,
+    "y2": 13,
+    "width": 3,
+    "tone": "alt",
+    "arrow": true,
+    "part": "work"
+   },
+   {
+    "k": "text",
+    "x": 68,
+    "y": 21.8,
+    "text": "workers",
+    "bold": true,
+    "size": 14,
+    "align": "center",
+    "part": "work"
+   },
+   {
+    "k": "line",
+    "x1": 70.8,
+    "y1": 13,
+    "x2": 76.5,
+    "y2": 13,
+    "width": 4,
+    "tone": "primary",
+    "arrow": true,
+    "part": "reconcile"
+   },
+   {
+    "k": "rect",
+    "x": 77,
+    "y": 8,
+    "w": 21,
+    "h": 10,
+    "tone": "primary",
+    "label": "reconcile",
+    "size": 17,
+    "part": "reconcile"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      87,
+      7.8
+     ],
+     [
+      87,
+      3.5
+     ],
+     [
+      53.5,
+      3.5
+     ],
+     [
+      53.5,
+      10
+     ]
+    ],
+    "tone": "warn",
+    "arrow": true,
+    "width": 4,
+    "part": "fail"
+   },
+   {
+    "k": "text",
+    "x": 70,
+    "y": 1.5,
+    "text": "failed? later again",
+    "bold": true,
+    "tone": "warn",
+    "size": 14,
+    "align": "center",
+    "part": "fail"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      87.5,
+      18.2
+     ],
+     [
+      87.5,
+      27
+     ],
+     [
+      73,
+      27
+     ]
+    ],
+    "tone": "dark",
+    "arrow": true,
+    "width": 4,
+    "part": "copy"
+   },
+   {
+    "k": "rect",
+    "x": 56,
+    "y": 24,
+    "w": 16.5,
+    "h": 6,
+    "tone": "light",
+    "label": "your own copy",
+    "size": 14,
+    "part": "copy"
+   },
+   {
+    "k": "line",
+    "x1": 55.5,
+    "y1": 27,
+    "x2": 17,
+    "y2": 27,
+    "width": 4,
+    "tone": "dark",
+    "arrow": true,
+    "part": "copy"
+   },
+   {
+    "k": "text",
+    "x": 36,
+    "y": 24.5,
+    "text": "one small change",
+    "bold": true,
+    "size": 14,
+    "align": "center",
+    "part": "copy"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "watch",
+   "title": "Watch",
+   "rule": "Follow the changes, and remember only the name",
+   "question": "How do you know that something changed?",
+   "notes": "The loop begins with looking. This is the part where most home-made tools go wrong: they ask too often, or they think they've seen everything. Kubernetes has solved it in a library, and you'll hardly ever write it yourself. But you do need to know how it behaves. It gives you a memory that is fast, shared and a little behind. All three properties come back later, each with its own trap.",
+   "covers": [
+    "08 client-go & apimachinery"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "List once, then follow the changes",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 5,
+       "text": "server",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 26,
+       "text": "cache",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 5,
+       "x2": 98,
+       "y2": 5,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 12,
+       "y1": 26,
+       "x2": 98,
+       "y2": 26,
+       "width": 3,
+       "tone": "accent"
+      },
+      {
+       "k": "line",
+       "x1": 18,
+       "y1": 5.5,
+       "x2": 24,
+       "y2": 25,
+       "width": 6,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 15,
+       "text": "everything",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 20,
+       "y": 2,
+       "text": "version 100",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 40,
+       "y1": 5.5,
+       "x2": 43,
+       "y2": 25,
+       "width": 2,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 40,
+       "y": 2,
+       "text": "101",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 48,
+       "y1": 5.5,
+       "x2": 51,
+       "y2": 25,
+       "width": 2,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 2,
+       "text": "102",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 56,
+       "y1": 5.5,
+       "x2": 59,
+       "y2": 25,
+       "width": 2,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 2,
+       "text": "103",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 66,
+       "y": 15,
+       "text": "line drops",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 61,
+       "y1": 5,
+       "x2": 72,
+       "y2": 5,
+       "width": 6,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 75,
+       "y1": 25.5,
+       "x2": 78,
+       "y2": 6,
+       "width": 2,
+       "tone": "warn",
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 21.5,
+       "text": "“after 103?”",
+       "italic": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 84,
+       "y1": 5.5,
+       "x2": 90,
+       "y2": 25,
+       "width": 6,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 88.5,
+       "y": 2,
+       "text": "too old: list again",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30.5,
+       "text": "from now on you read only the cache",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "An operator could ask every second how things are. With a thousand programs the server would collapse. So it asks for the whole list once, and it gets a version number with it. After that, the server sends only what changed since then. If the line drops, the operator says which number it had reached. The server keeps its history only for a short while. If that number is too old, you hear “410 Gone”, and the list is fetched again. The library does all this for you; it's called an informer. What matters to you is the consequence: reading is free, and it comes from your own memory.",
+     "takeaway": "Read from the cache; the server is for writing"
+    },
+    {
+     "type": "draw",
+     "title": "Your cache is always a moment behind",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 29,
+       "x2": 97,
+       "y2": 29,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 29,
+       "x2": 8,
+       "y2": 3,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 97,
+       "y": 31,
+       "text": "time",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 9,
+       "y": 3.3,
+       "text": "copies",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         10,
+         25
+        ],
+        [
+         40,
+         25
+        ],
+        [
+         40,
+         8
+        ],
+        [
+         95,
+         8
+        ],
+        [
+         95,
+         8
+        ]
+       ],
+       "tone": "dark",
+       "width": 4
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         10,
+         24.2
+        ],
+        [
+         58,
+         24.2
+        ],
+        [
+         58,
+         7.2
+        ],
+        [
+         95,
+         7.2
+        ],
+        [
+         95,
+         7.2
+        ]
+       ],
+       "tone": "accent",
+       "width": 4,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 26,
+       "y": 5.5,
+       "text": "you create the website",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 33,
+       "y1": 7,
+       "x2": 39,
+       "y2": 13,
+       "width": 2,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 40.5,
+       "y": 9,
+       "w": 17,
+       "h": 15,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 49,
+       "y": 14,
+       "text": "you look: nothing?",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 49,
+       "y": 18.5,
+       "text": "so you create",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 49,
+       "y": 21.5,
+       "text": "a second one",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 78,
+       "y": 4.5,
+       "text": "the cache sees it too",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 19,
+       "text": "give it a fixed name:",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 22.5,
+       "text": "“already exists” is then fine",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "You've just created something, you look in the cache, and it isn't there. That isn't a fault. Your change goes to the server, and only then comes back along the line to your cache. Usually that takes milliseconds, sometimes seconds. If you believe the cache in that gap and create it again, you end up with two. There is a simple way out: derive the name of the child from the parent, so that the second attempt gets the answer “already exists”. Count on being behind, instead of hoping to be quick. Reading directly from the server is possible, but it's the expensive exception.",
+     "takeaway": "Write so that a late look does no harm"
+    },
+    {
+     "type": "draw",
+     "title": "Seven reports become two jobs",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 12,
+       "y": 1.5,
+       "text": "reports",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 4,
+       "w": 18,
+       "h": 3.2,
+       "tone": "accent",
+       "label": "shop changed",
+       "size": 12,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 8,
+       "w": 18,
+       "h": 3.2,
+       "tone": "accent",
+       "label": "shop changed",
+       "size": 12,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 12,
+       "w": 18,
+       "h": 3.2,
+       "tone": "alt",
+       "label": "blog changed",
+       "size": 12,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 16,
+       "w": 18,
+       "h": 3.2,
+       "tone": "accent",
+       "label": "shop changed",
+       "size": 12,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 20,
+       "w": 18,
+       "h": 3.2,
+       "tone": "accent",
+       "label": "shop changed",
+       "size": 12,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 24,
+       "w": 18,
+       "h": 3.2,
+       "tone": "alt",
+       "label": "blog changed",
+       "size": 12,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 28,
+       "w": 18,
+       "h": 3.2,
+       "tone": "accent",
+       "label": "shop changed",
+       "size": 12,
+       "line": false
+      },
+      {
+       "k": "line",
+       "x1": 23,
+       "y1": 17,
+       "x2": 38,
+       "y2": 17,
+       "width": 4,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 30.5,
+       "y": 13.5,
+       "text": "only the name",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 6.5,
+       "text": "queue",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 41,
+       "y": 10,
+       "w": 18,
+       "h": 5.5,
+       "tone": "accent",
+       "label": "shop",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 41,
+       "y": 18,
+       "w": 18,
+       "h": 5.5,
+       "tone": "alt",
+       "label": "blog",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "line",
+       "x1": 61,
+       "y1": 17,
+       "x2": 74,
+       "y2": 17,
+       "width": 4,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 11,
+       "w": 22,
+       "h": 12,
+       "tone": "primary",
+       "label": "fetch the latest version, then decide",
+       "size": 14
+      }
+     ],
+     "notes": "A busy website sends many reports one after another. If you handled each one, you'd do the same work five times, and four times with old news. So the queue holds only the name. The same name appears only once, however often it's reported. Only when a worker starts does it fetch the object as it is now. And the queue promises something else that's worth a lot: two workers never have the same name at the same time. So you don't need a lock for each website.",
+     "takeaway": "Queue the name, never the news"
+    }
+   ]
+  },
+  {
+   "key": "reconcile",
+   "title": "Reconcile",
+   "rule": "Compare the wish with reality, and mend one thing",
+   "question": "What is different from what was asked?",
+   "notes": "This is the heart. All the rest of the drawing is there so that this one function can stay simple. It gets a name, compares, and does something small. Writing it costs little. The hard part is unlearning the habit of thinking in events: “when A happens, I do B”. The world of a cluster is too messy for that. Machines fail, people change things by hand, and your own program restarts.",
+   "covers": [
+    "09 controller-runtime & Kubebuilder"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Ask what is, and not what happened",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 23,
+       "y": 1.5,
+       "text": "Counting reports",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "Comparing",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 1,
+       "x2": 50,
+       "y2": 31,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 3.0,
+       "y": 7,
+       "w": 12,
+       "h": 6,
+       "tone": "accent",
+       "label": "one more",
+       "size": 13,
+       "dash": false
+      },
+      {
+       "k": "rect",
+       "x": 17.5,
+       "y": 7,
+       "w": 12,
+       "h": 6,
+       "tone": "white",
+       "label": "missed",
+       "size": 13,
+       "dash": true
+      },
+      {
+       "k": "rect",
+       "x": 32.0,
+       "y": 7,
+       "w": 12,
+       "h": 6,
+       "tone": "accent",
+       "label": "one more",
+       "size": 13,
+       "dash": false
+      },
+      {
+       "k": "text",
+       "x": 23,
+       "y": 20,
+       "text": "operator thinks: 2",
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 23,
+       "y": 24.5,
+       "text": "wish was: 3",
+       "bold": true,
+       "tone": "warn",
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 23,
+       "y": 29.5,
+       "text": "wrong for ever",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 8,
+       "text": "wish",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 17,
+       "text": "there is",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 72,
+       "cy": 8,
+       "r": 2.5,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 80,
+       "cy": 8,
+       "r": 2.5,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 88,
+       "cy": 8,
+       "r": 2.5,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 72,
+       "cy": 17,
+       "r": 2.5,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 80,
+       "cy": 17,
+       "r": 2.5,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 88,
+       "cy": 17,
+       "r": 2.5,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 24.5,
+       "text": "one short: add one",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 29.5,
+       "text": "right, whatever was missed",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "This is the most important idea of the deck. On the left the program believes the reports. It restarts, misses one, and is wrong from then on without knowing it. On the right it ignores what happened. It looks at the wish and at what is there, and mends the difference. It may miss ten reports, run twice or start again halfway: the result is the same. That's also why the function only receives a name and no reason. People often ask for the reason, and it's left out on purpose.",
+     "takeaway": "Running it twice must do the same as running it once"
+    },
+    {
+     "type": "draw",
+     "title": "Every pass takes the same four steps",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 8,
+       "w": 22,
+       "h": 6.5,
+       "tone": "light",
+       "label": "fetch by name",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 22.5,
+       "y1": 11.2,
+       "x2": 26,
+       "y2": 11.2,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 26.5,
+       "y": 8,
+       "w": 22,
+       "h": 6.5,
+       "tone": "light",
+       "label": "being deleted?",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 49,
+       "y1": 11.2,
+       "x2": 52.5,
+       "y2": 11.2,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 50.7,
+       "y": 8.5,
+       "text": "no",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 8,
+       "w": 22,
+       "h": 6.5,
+       "tone": "light",
+       "label": "wish = reality?",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 75.5,
+       "y1": 11.2,
+       "x2": 77.5,
+       "y2": 11.2,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 76.5,
+       "y": 8.5,
+       "text": "no",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 78,
+       "y": 8,
+       "w": 22,
+       "h": 6.5,
+       "tone": "primary",
+       "label": "one change",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 11,
+       "y1": 15,
+       "x2": 11,
+       "y2": 21,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 15,
+       "y": 18,
+       "text": "gone",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 37.5,
+       "y1": 15,
+       "x2": 37.5,
+       "y2": 21,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 41,
+       "y": 18,
+       "text": "yes",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 64,
+       "y1": 15,
+       "x2": 64,
+       "y2": 21,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 67.5,
+       "y": 18,
+       "text": "yes",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 89,
+       "y1": 15,
+       "x2": 89,
+       "y2": 21,
+       "width": 2.5,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 21.5,
+       "w": 18,
+       "h": 6.5,
+       "tone": "white",
+       "label": "stop: nothing to do",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 26.5,
+       "y": 21.5,
+       "w": 22,
+       "h": 6.5,
+       "tone": "white",
+       "label": "clean up, take off the lock",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 21.5,
+       "w": 20,
+       "h": 6.5,
+       "tone": "white",
+       "label": "write the status",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 79,
+       "y": 21.5,
+       "w": 20,
+       "h": 6.5,
+       "tone": "white",
+       "label": "done; you will be woken",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 2.5,
+       "text": "reconcile(name)",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      }
+     ],
+     "notes": "Every good operator looks roughly like this. First fetch. If it's gone, that's no error, just finished. Then the question whether it's being deleted. If you've made something outside Kubernetes, such as a bucket in the cloud, you put a lock on the object beforehand, called a finalizer. It can only disappear after you've cleaned up and taken the lock off. If you forget that, it stays on “Terminating” for ever. Then compare, and make one change. Don't wait for the result: the change itself wakes you again.",
+     "takeaway": "Make one change and leave; the loop brings you back"
+    },
+    {
+     "type": "draw",
+     "title": "Children know their parent, and it pays off twice",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 11,
+       "w": 18,
+       "h": 8,
+       "tone": "primary",
+       "label": "Website shop",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 3,
+       "w": 20,
+       "h": 7,
+       "tone": "light",
+       "label": "Deployment",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 20,
+       "w": 20,
+       "h": 7,
+       "tone": "light",
+       "label": "Service",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 0.0,
+       "w": 16,
+       "h": 5,
+       "tone": "white",
+       "label": "Pod",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 6,
+       "w": 16,
+       "h": 5,
+       "tone": "white",
+       "label": "Pod",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 12,
+       "w": 16,
+       "h": 5,
+       "tone": "white",
+       "label": "Pod",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 37.5,
+       "y1": 7,
+       "x2": 22.5,
+       "y2": 13,
+       "width": 3,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 37.5,
+       "y1": 23,
+       "x2": 22.5,
+       "y2": 17,
+       "width": 3,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 75.5,
+       "y1": 2.5,
+       "x2": 58.5,
+       "y2": 5,
+       "width": 2,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 75.5,
+       "y1": 8.5,
+       "x2": 58.5,
+       "y2": 6.5,
+       "width": 2,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 75.5,
+       "y1": 14.5,
+       "x2": 58.5,
+       "y2": 8.5,
+       "width": 2,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 29,
+       "y": 4.5,
+       "text": "“my owner”",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 30,
+       "y": 26,
+       "text": "“my owner”",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 64,
+       "y": 22,
+       "text": "A child changes: the parent is woken",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 64,
+       "y": 27,
+       "text": "The parent goes: the children follow",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      }
+     ],
+     "notes": "An operator almost never makes only one thing. A website needs a deployment and a service. On each child you write who its owner is, which is one line of code. In return you get two things. If somebody removes the service by hand, the report goes to the website, so your loop runs and puts it back. And if the website is deleted, Kubernetes clears away the children itself. Without that line you leave orphans behind, and you sleep through every change. Only when the link isn't ownership, such as a shared configuration, must you translate the report yourself.",
+     "takeaway": "Mark the owner on everything you create"
+    }
+   ]
+  },
+  {
+   "key": "copy",
+   "title": "Your own copy",
+   "rule": "What you share, you may only read",
+   "question": "Who else is holding this?",
+   "notes": "On the way back to the server we meet the first real Go trap. The language looks simple, since everything is passed on by value. But some values are signposts to something shared: a slice, a map, a pointer, an interface. The compiler doesn't warn you. In an operator this is no exotic case, because the cache consists entirely of shared objects. One question helps with nearly all such bugs: is this mine?",
+   "covers": [
+    "01 Types & Interfaces",
+    "06 Memory & Performance"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "A slice is a window on someone else's list",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 3.5,
+       "text": "a: three long",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 26.5,
+       "text": "b: the first two of a",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 36.0,
+       "y": 11,
+       "w": 7,
+       "h": 6,
+       "tone": "light",
+       "label": "10",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 43.5,
+       "y": 11,
+       "w": 7,
+       "h": 6,
+       "tone": "light",
+       "label": "20",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 51.0,
+       "y": 11,
+       "w": 7,
+       "h": 6,
+       "tone": "warn",
+       "label": "30",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 58.5,
+       "y": 11,
+       "w": 7,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 15
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         36,
+         9.8
+        ],
+        [
+         36,
+         8
+        ],
+        [
+         58,
+         8
+        ],
+        [
+         58,
+         9.8
+        ]
+       ],
+       "tone": "accent",
+       "width": 4
+      },
+      {
+       "k": "line",
+       "x1": 25,
+       "y1": 3.5,
+       "x2": 47,
+       "y2": 8,
+       "width": 2,
+       "tone": "accent"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         36,
+         18.2
+        ],
+        [
+         36,
+         20
+        ],
+        [
+         50.5,
+         20
+        ],
+        [
+         50.5,
+         18.2
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "line",
+       "x1": 28,
+       "y1": 26.5,
+       "x2": 43,
+       "y2": 20,
+       "width": 2,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 70,
+       "y": 8,
+       "text": "append(b, 99)",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 69,
+       "y1": 9.5,
+       "x2": 56.5,
+       "y2": 12.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 70,
+       "y": 13,
+       "text": "fits, so it lands here",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 70,
+       "y": 18,
+       "text": "a now reads 10, 20, 99",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31,
+       "text": "no room left? then you suddenly do get a new list",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "In Go, almost everything is a copy when you pass it on. But what is copied may be only a signpost. A slice has three parts: where the list starts, how much of it I see, and how much room there is. So b is a second window on the same list. If you add something to b and there's room, you overwrite the third place of a. If there's no room, you get a new list and nothing happens. The same line of code is right one time and wrong the next, and that makes it such a nasty bug. Maps and pointers share in the same way.",
+     "takeaway": "Ask of each value: is this mine, or do I only see it?"
+    },
+    {
+     "type": "draw",
+     "title": "Take a copy before you change anything",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 2,
+       "w": 24,
+       "h": 8,
+       "tone": "accent",
+       "label": "website shop in the cache",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 2,
+       "w": 22,
+       "h": 8,
+       "tone": "light",
+       "label": "another controller",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 22.5,
+       "y1": 6,
+       "x2": 35.5,
+       "y2": 6,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 29,
+       "y": 3.5,
+       "text": "reads",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 66,
+       "y1": 15,
+       "x2": 60.5,
+       "y2": 8.5,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 12.5,
+       "text": "change it here?",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 16,
+       "text": "everyone sees a lie",
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 48,
+       "y1": 10.5,
+       "x2": 48,
+       "y2": 19.5,
+       "width": 4,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 41,
+       "y": 15,
+       "text": "copy",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 20,
+       "w": 24,
+       "h": 8,
+       "tone": "primary",
+       "label": "your copy, version 7",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 35.5,
+       "y1": 24,
+       "x2": 22.5,
+       "y2": 24,
+       "width": 4,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 29,
+       "y": 21,
+       "text": "save",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 20,
+       "w": 22,
+       "h": 8,
+       "tone": "dark",
+       "label": "server: version 8?",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 30.8,
+       "text": "then it refuses",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 30.8,
+       "text": "fetch again, and decide again",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "The cache is shared by every controller in your program. What you get from it is a pointer, and so the same object the others see. If you change a field in it, everyone believes the change is real, though the server knows nothing about it. So the first thing you do is make a copy of your own. When saving, a second safeguard applies. Your copy carries a version number. If somebody has changed the object in the meantime, the server refuses with a conflict. That isn't an accident but a gift: you would have overwritten another person's work. Just let the loop run again.",
+     "takeaway": "Shared means read only"
+    }
+   ]
+  },
+  {
+   "key": "fail",
+   "title": "Failure",
+   "rule": "An error is a value: name it, keep it, try again",
+   "question": "What went wrong, and may it go wrong?",
+   "notes": "The line at the top of the drawing is used more often than you'd think. In a cluster something is always failing: a network that hesitates, a server that restarts, a colleague who was first. An operator treats this as normal. So it needs errors it can tell apart, and a way of trying again without doing damage. Panic, Go's emergency brake, is meant for mistakes in your own program, not for the world outside.",
+   "covers": [
+    "02 Errors & Panics"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Each layer adds where, and keeps what",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 2,
+       "w": 60,
+       "h": 26,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 4,
+       "y": 5,
+       "text": "reconciling website shop:",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 6,
+       "y": 8,
+       "w": 52,
+       "h": 17,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 8,
+       "y": 11,
+       "text": "creating the deployment:",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 14,
+       "w": 44,
+       "h": 8,
+       "tone": "warn",
+       "label": "already exists",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 4,
+       "text": "a person reads the whole line",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 10,
+       "text": "the program searches inside:",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 13.5,
+       "text": "is it “already exists”?",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 67,
+       "y1": 16,
+       "x2": 55,
+       "y2": 18,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 21,
+       "text": "wrap it: the core stays findable",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 68,
+       "y": 26,
+       "text": "paste it in as text: lost",
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      }
+     ],
+     "notes": "Go has no exceptions that fly through the air. An error is an ordinary value you get back, and you decide. That makes for much repetition, and it keeps visible where things can go wrong. Give each layer one addition: what were you trying to do? Wrap the original error in it, with %w, so that the program can still find it with errors.Is or errors.As. With %v you only paste the text in, and then all that's left is searching for words. Those change in the next version. Here “already exists” is no problem at all, and you only know that if you can still recognise it.",
+     "takeaway": "Say where it went wrong, and keep what it was"
+    },
+    {
+     "type": "draw",
+     "title": "An empty parcel is still a parcel",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "no error",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "looks like no error",
+       "bold": true,
+       "tone": "warn",
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 1,
+       "x2": 50,
+       "y2": 31,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 8,
+       "y": 7,
+       "w": 15,
+       "h": 8,
+       "tone": "white",
+       "label": "type: none",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 25,
+       "y": 7,
+       "w": 15,
+       "h": 8,
+       "tone": "white",
+       "label": "value: none",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 7,
+       "w": 15,
+       "h": 8,
+       "tone": "warn",
+       "label": "type: MyError",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 77,
+       "y": 7,
+       "w": 15,
+       "h": 8,
+       "tone": "white",
+       "label": "value: none",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 20,
+       "text": "err != nil  →  no",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 20,
+       "text": "err != nil  →  yes",
+       "bold": true,
+       "tone": "warn",
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 26.5,
+       "text": "return nil",
+       "italic": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 26.5,
+       "text": "return a *MyError that is nil",
+       "italic": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "This is the best-known trap in Go, and it's cruel. An error variable is an interface, which is a pair: a type and a value. It counts as nil only if both are missing. Suppose your function keeps a variable of your own error type, leaves it empty and returns it. Then there's a label on the parcel and nothing in it. The caller asks whether it's nil, and hears no. So your program reports an error when all went well. In an operator that means trying again for ever. The remedy is simple: on success, return the word nil itself, and always give your function the type error.",
+     "takeaway": "On success, return nil itself"
+    },
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "Every failure doubles the wait",
+     "notes": "If your function returns an error, the name goes back into the queue, and each time it waits twice as long. By default it starts at five milliseconds, and it stops growing at about a quarter of an hour. So the first ten attempts are over in five seconds, good for a brief hiccup. After that it becomes patient, so that one broken website doesn't wear out the server. After a success the counter goes back to zero. There's a second kind of waiting: nothing is wrong, and you want to look again in a minute. Then you ask for that explicitly, and don't return an error.",
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+     ],
+     "series": [
+      {
+       "name": "wait (ms)",
+       "values": [
+        5,
+        10,
+        20,
+        40,
+        80,
+        160,
+        320,
+        640,
+        1280,
+        2560,
+        5120,
+        10240,
+        20480,
+        40960,
+        81920,
+        163840,
+        327680,
+        655360,
+        1000000,
+        1000000
+       ]
+      }
+     ],
+     "xTitle": "failed attempt",
+     "yTitle": "waiting time in milliseconds",
+     "logY": true,
+     "yMin": 1,
+     "yMax": 10000000,
+     "takeaway": "Return the error, and the queue does the waiting"
+    }
+   ]
+  },
+  {
+   "key": "work",
+   "title": "Workers",
+   "rule": "Start nothing that you cannot stop",
+   "question": "Who ends this, and who owns the data?",
+   "notes": "Between the queue and the decision there are workers. In Go it's almost too easy to start them. By default one worker per kind of object runs here, and you may raise that number, because the queue never hands out the same name twice. So you get parallel work almost for nothing. Trouble starts when you launch your own goroutines inside a pass. Then two questions are up to you: who stops it, and who may touch the data?",
+   "covers": [
+    "04 Goroutines & Channels",
+    "05 sync & context"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Whoever starts a worker decides how it stops",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 3,
+       "text": "without a way out",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 19,
+       "text": "with a way out",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 7,
+       "w": 18,
+       "h": 6,
+       "tone": "alt",
+       "label": "asks with a deadline",
+       "size": 12
+      },
+      {
+       "k": "line",
+       "x1": 20.5,
+       "y1": 10,
+       "x2": 40,
+       "y2": 10,
+       "width": 2,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 30.5,
+       "y": 7.5,
+       "text": "gives up",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 50,
+       "y": 7,
+       "w": 20,
+       "h": 6,
+       "tone": "warn",
+       "label": "has the answer",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 49.5,
+       "y1": 11.5,
+       "x2": 43,
+       "y2": 11.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 8.5,
+       "text": "nobody takes it:",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 12,
+       "text": "it waits for ever",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 23,
+       "w": 18,
+       "h": 6,
+       "tone": "alt",
+       "label": "asks with a deadline",
+       "size": 12
+      },
+      {
+       "k": "line",
+       "x1": 20.5,
+       "y1": 26,
+       "x2": 48.5,
+       "y2": 26,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 34.5,
+       "y": 23.5,
+       "text": "“you may stop”",
+       "bold": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 50,
+       "y": 23,
+       "w": 20,
+       "h": 6,
+       "tone": "primary",
+       "label": "hands over or stops",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 26,
+       "text": "and the memory is freed",
+       "align": "left",
+       "size": 14
+      }
+     ],
+     "notes": "Starting a goroutine costs the word go and about two kilobytes, and so you start one quickly. But nobody can switch it off from outside. In the top row the asker has given up after a second. The worker has the answer, offers it, and nobody is listening. It stands there until the program ends. With a hundred requests a second, that's a lot of waiting workers, and your memory fills up slowly. Below, the worker listens to two things at once: to somebody taking the answer, and to the message that it may stop. In Go that's a select on the channel and on ctx.Done().",
+     "takeaway": "Before you write go, write down how it ends"
+    },
+    {
+     "type": "draw",
+     "title": "Stop one, and everything below it stops",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 40,
+       "y": 0,
+       "w": 20,
+       "h": 6,
+       "tone": "dark",
+       "label": "program",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 12,
+       "w": 20,
+       "h": 6,
+       "tone": "warn",
+       "label": "pass for shop",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 12,
+       "w": 20,
+       "h": 6,
+       "tone": "primary",
+       "label": "pass for blog",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 24,
+       "w": 20,
+       "h": 6,
+       "tone": "light",
+       "label": "read the cache",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 27,
+       "y": 24,
+       "w": 20,
+       "h": 6,
+       "tone": "light",
+       "label": "call the cloud",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 24,
+       "w": 20,
+       "h": 6,
+       "tone": "primary",
+       "label": "write the status",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 44,
+       "y1": 6.3,
+       "x2": 28,
+       "y2": 11.7,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 56,
+       "y1": 6.3,
+       "x2": 72,
+       "y2": 11.7,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 18.3,
+       "x2": 12,
+       "y2": 23.7,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 28,
+       "y1": 18.3,
+       "x2": 36,
+       "y2": 23.7,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 76,
+       "y1": 18.3,
+       "x2": 76,
+       "y2": 23.7,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 9,
+       "text": "30 seconds are up",
+       "bold": true,
+       "align": "left",
+       "tone": "warn",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 32.5,
+       "text": "both stop",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 32.5,
+       "text": "notices nothing",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "The message “you may stop” travels through the program in a context. You give it as the first argument to every function, and each layer can make its own child with a shorter deadline. If the time for the website shop is up, everything done for shop stops, including the call to the cloud. Blog carries on undisturbed. If the whole program stops, for an update for instance, the message reaches everyone. It works only if you pass the context on everywhere. One function that makes its own breaks the chain at that point. And don't hide ordinary data in it: that belongs in the arguments.",
+     "takeaway": "Pass the context on, always and as the first argument"
+    },
+    {
+     "type": "draw",
+     "title": "Two workers can lose a count between them",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 6,
+       "text": "worker 1",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 24,
+       "text": "worker 2",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 20,
+       "y": 15,
+       "text": "5",
+       "bold": true,
+       "size": 24,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 24,
+       "y1": 15,
+       "x2": 78,
+       "y2": 15,
+       "width": 2,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 15,
+       "text": "6",
+       "bold": true,
+       "tone": "warn",
+       "size": 24,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 26,
+       "y": 3,
+       "w": 16,
+       "h": 6,
+       "tone": "alt",
+       "label": "reads 5",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 3,
+       "w": 16,
+       "h": 6,
+       "tone": "alt",
+       "label": "writes 6",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 21,
+       "w": 16,
+       "h": 6,
+       "tone": "primary",
+       "label": "reads 5",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 62,
+       "y": 21,
+       "w": 16,
+       "h": 6,
+       "tone": "primary",
+       "label": "writes 6",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 28,
+       "y1": 14.5,
+       "x2": 32,
+       "y2": 9.5,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 36,
+       "y1": 15.5,
+       "x2": 40,
+       "y2": 20.5,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 9.5,
+       "x2": 66,
+       "y2": 14.5,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 70,
+       "y1": 20.5,
+       "x2": 74,
+       "y2": 15.5,
+       "width": 2,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 20,
+       "text": "should be 7",
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31.5,
+       "text": "a lock for small things, a channel for handing over",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Both workers read five, both add one, and both write six. One count has gone, and nothing reports an error. Such a race appears only under load, never on your laptop. Two remedies are common. Put a lock around shared state: short, and for a counter or a table the clearest. Or don't share, and hand the work over through a channel, so that it always has one owner. Go comes with a detector: run your tests with -race. It sees only what really happens in that test, so let the test run things side by side.",
+     "takeaway": "One owner at a time, by lock or by handing over"
+    }
+   ]
+  },
+  {
+   "key": "proof",
+   "title": "Proof",
+   "rule": "Show that the loop turns, before and after release",
+   "question": "How would you notice that it stands still?",
+   "notes": "The dashed frame is round the whole loop. A loop that puts everything right also hides its own faults: it simply tries again. So you need proof from two sides. Beforehand, with tests that are quick enough to run all the time. Afterwards, with a few numbers that show whether the work gets done. Run two copies for safety, and have them choose a leader, so that only one acts. Otherwise two loops will fight over the same website.",
+   "covers": [
+    "07 Stdlib, Testing & Tooling",
+    "10 Operator Testing & Observability"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Test most where no cluster is needed",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "poly",
+       "pts": [
+        [
+         30,
+         0
+        ],
+        [
+         37.5,
+         9
+        ],
+        [
+         22.5,
+         9
+        ]
+       ],
+       "tone": "warn",
+       "closed": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         21.7,
+         10
+        ],
+        [
+         38.3,
+         10
+        ],
+        [
+         45.8,
+         19
+        ],
+        [
+         14.2,
+         19
+        ]
+       ],
+       "tone": "accent",
+       "closed": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         13.4,
+         20
+        ],
+        [
+         46.6,
+         20
+        ],
+        [
+         54.5,
+         29.5
+        ],
+        [
+         5.5,
+         29.5
+        ]
+       ],
+       "tone": "primary",
+       "closed": true
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 3,
+       "text": "a real small cluster: minutes",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 6.3,
+       "text": "do the Pods really start?",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 13,
+       "text": "a real server without Pods: seconds",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 16.3,
+       "text": "does it accept what I send?",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 23,
+       "text": "just the decision: milliseconds",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 26.3,
+       "text": "wish and reality in, changes out",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 41,
+       "y1": 4.5,
+       "x2": 58.5,
+       "y2": 4.5,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 46,
+       "y1": 14.5,
+       "x2": 58.5,
+       "y2": 14.5,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 54,
+       "y1": 24.5,
+       "x2": 58.5,
+       "y2": 24.5,
+       "width": 1,
+       "tone": "muted"
+      }
+     ],
+     "notes": "The decision, what to change given this wish and this reality, can be a function that touches nothing. Then you test it with a table of cases and without a cluster. For that, have your code ask only for a small interface, such as “can fetch”. Then a fake fits in as well as the real thing, as Go looks only at which methods there are. Above that comes envtest: a real API server on your laptop that checks and refuses as in reality, but starts no Pods. So there you must set “ready” by hand. At the top, a few trials in a small real cluster.",
+     "takeaway": "Keep the decision free of the cluster, and you can test it"
+    },
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "The queue shows first that the loop is stuck",
+     "notes": "An operator rarely crashes. It gets slow, and nobody notices. This calculated example has a hundred websites and one worker. In the upper line, the function waits thirty seconds each time until the website is ready. So it handles two a minute, and the last one waits fifty minutes. In the lower line, the function makes its change and leaves. Each pass takes a tenth of a second, and the queue is empty almost at once. So measure three things: how long the queue is, how long a pass takes, and how many fail. And never let a pass sleep.",
+     "labels": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20",
+      "25",
+      "30",
+      "35",
+      "40",
+      "45",
+      "50",
+      "55",
+      "60"
+     ],
+     "series": [
+      {
+       "name": "Worker waits 30 seconds each time",
+       "values": [
+        100,
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20,
+        10,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Worker leaves and is woken",
+       "values": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "xTitle": "minutes",
+     "yTitle": "websites in the queue",
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 20,
+     "takeaway": "Watch the length of the queue before anyone complains"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "table",
+   "title": "Shop in five rounds",
+   "header": [
+    "Woken by",
+    "Sees",
+    "Does"
+   ],
+   "rows": [
+    [
+     "new website",
+     "wish 3, nothing there",
+     "creates the deployment"
+    ],
+    [
+     "the deployment",
+     "0 of 3 ready",
+     "writes status: busy"
+    ],
+    [
+     "the deployment",
+     "3 of 3 ready",
+     "writes status: ready"
+    ],
+    [
+     "Ann sets 5",
+     "wish 5, there are 3",
+     "changes to 5"
+    ],
+    [
+     "Ann deletes it",
+     "being deleted",
+     "cleans up, lifts the lock"
+    ]
+   ],
+   "notes": "Here's the life of one website, and each row is the same function. Nobody wrote a “when new” or a “when changed”. Notice that no row waits for the previous one. Also notice the status. The wish belongs to Ann, the status to the operator, and neither writes in the other's part. The operator also notes which version of the wish it has handled, so Ann can see whether “ready” is about her latest change. And it must not wake itself by writing its own status each time, or the loop runs hot without anything happening. So write it only if something has really changed.",
+   "takeaway": "One function, five situations, no special cases"
+  },
+  {
+   "type": "draw",
+   "title": "When an operator misbehaves, walk round the loop",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 1,
+     "w": 46,
+     "h": 5.5,
+     "tone": "accent",
+     "label": "nothing happens at all",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 8,
+     "w": 46,
+     "h": 5.5,
+     "tone": "alt",
+     "label": "it gets slower by the hour",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 15,
+     "w": 46,
+     "h": 5.5,
+     "tone": "primary",
+     "label": "it does everything twice",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 22,
+     "w": 46,
+     "h": 5.5,
+     "tone": "warn",
+     "label": "the same error for ever",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 29,
+     "w": 46,
+     "h": 5.5,
+     "tone": "dark",
+     "label": "fields change as if by magic",
+     "size": 14
+    },
+    {
+     "k": "line",
+     "x1": 47,
+     "y1": 3.7,
+     "x2": 53,
+     "y2": 3.7,
+     "width": 2,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 47,
+     "y1": 10.7,
+     "x2": 53,
+     "y2": 10.7,
+     "width": 2,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 47,
+     "y1": 17.7,
+     "x2": 53,
+     "y2": 17.7,
+     "width": 2,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 47,
+     "y1": 24.7,
+     "x2": 53,
+     "y2": 24.7,
+     "width": 2,
+     "arrow": true
+    },
+    {
+     "k": "line",
+     "x1": 47,
+     "y1": 31.7,
+     "x2": 53,
+     "y2": 31.7,
+     "width": 2,
+     "arrow": true
+    },
+    {
+     "k": "text",
+     "x": 55,
+     "y": 3.7,
+     "text": "is the owner marked, may it watch?",
+     "align": "left",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 55,
+     "y": 10.7,
+     "text": "does a worker sleep, or never end?",
+     "align": "left",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 55,
+     "y": 17.7,
+     "text": "two leaders, or a belief in the cache?",
+     "align": "left",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 55,
+     "y": 24.7,
+     "text": "a nil in a parcel, or a wish that can't be?",
+     "align": "left",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 55,
+     "y": 31.7,
+     "text": "somebody is changing the shared cache",
+     "align": "left",
+     "size": 14
+    }
+   ],
+   "notes": "This is how to use the picture when it's late and something is broken. Don't begin in the code but with the complaint, and look for the place in the loop where it belongs. If nothing happens, no report is arriving: an owner is missing, or the operator isn't allowed to look at that kind. If it gets slower, look at the workers. If it does things twice, somebody believes that the cache is up to date. If the same error returns for ever, read the innermost one, as the outer layers only say where. And for magic, search for a place that changes something without first taking a copy.",
+   "takeaway": "Find the place in the loop first, then open the code"
+  }
+ ],
+ "leftOut": {
+  "03 Generics": "handy for your own containers, and not needed to understand the loop",
+  "07 Stdlib, Testing & Tooling: modules and build commands": "reference knowledge, quickly looked up",
+  "09 controller-runtime & Kubebuilder: markers": "a list of comments that generate files; the manual is better for that"
+ }
+}
