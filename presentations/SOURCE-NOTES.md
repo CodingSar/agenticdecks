@@ -36,3 +36,12 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/01` `information-signals-and-noise.md` | A move from 1% to 2% may have a larger likelihood ratio than one from 50% to 95% | The ratios are about 2 and 19, so it cannot | Leaves it out |
 | `medicine/01` `information-signals-and-noise.md` | Averaging n repeats improves the signal-to-noise ratio by √n | √n holds for amplitude; the file defines the ratio as power, which improves by n | Says noise amplitude |
 | `medicine/01` `feedback-and-control.md` | With a gain of 2–4, a 50 mmHg drop becomes "~10–15 mmHg" | The file's own formula gives 10–17 | Uses 10–17 |
+| `medicine/03` `senescence-and-telomeres.md` | 50 divisions at 50–100 base pairs each use up the telomere | That removes 2.5–5 kb of 10–15 kb, so average length alone does not explain the stop | Does not derive the limit from average length |
+| `medicine/03` `mitosis-meiosis-and-chromosome-segregation.md` | Meiosis works "by two reductions and one shuffle" | Only meiosis I halves the chromosome number | Says one halving |
+| `medicine/04` `congenital-malformations-and-teratogens.md` | After week 8 insults affect growth, not form | `sex-determination-and-differentiation.md` has the outer genitals forming until week 12 | Shows the exception |
+| `medicine/08` `diseases-of-aging-and-degeneration.md` | Losing 1 mL/min a year after 40 halves kidney clearance at 80 | That leaves about 60–67% | Leaves it out |
+| `medicine/08` `oncogenes-tumour-suppressors-and-genomic-instability.md` | Imatinib is "curative" | It usually controls the leukaemia; most patients stay on treatment | Leaves it out |
+| `medicine/08` `etiology-pathogenesis-and-natural-history.md` | Statins do not touch the origin of the plaque | `atherosclerosis.md` gives lipoproteins as the cause, which statins lower | Leaves it out |
+| `medicine/02` `bioenergetics-atp-and-redox-carriers.md` | A displacement of 10^8 gives −50 to −60 kJ/mol | RT ln 10^8 is about 48 kJ/mol | Uses 10⁸ to 10¹⁰ |
+| `medicine/02` `dna-replication-and-repair.md` | "Three layers of checking, each removing about 99%" | Fits two layers; base pairing is the starting accuracy | Shows pairing plus two checks |
+| `medicine/02` `amino-acid-and-nitrogen-metabolism.md` | Protein restriction for hepatic encephalopathy | No longer advised | Leaves it out |
