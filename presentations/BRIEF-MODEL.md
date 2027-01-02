@@ -42,7 +42,7 @@ Lists of names, history and dates, definitions that change nothing, classificati
   "leftOut": { "<area>/<topic>": "reason" } }
 ```
 
-The renderer adds the title slide, the model, the model again at the start of each part with the rest faded, and the closing slide with all rules. So do not write those. Model items without a `part` are always faded in the openers. Every topic or subdeck must be in `covers` or `leftOut`. `covers` means its central idea is really there, on a slide or in the notes.
+The renderer adds the title slide, the model, the model again at the start of each part with the rest faded, and the closing slide with all rules. So do not write those. Model items without a `part` are always faded in the openers. Every topic or subdeck must be in `covers` or `leftOut`. If you cover a subdeck but drop a larger subject from it, record that too, with a key such as `"<subdeck>: <subject>": "reason"`. The renderer does not see labels that overlap each other, so look for them on the sheets. `covers` means its central idea is really there, on a slide or in the notes.
 
 ## Checks before you finish
 
