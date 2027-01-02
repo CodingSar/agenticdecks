@@ -1,0 +1,2590 @@
+{
+ "deck": "LLMs_and_Agentic_Engineering",
+ "title": "Large Language Models and Agents",
+ "thesis": "A model only predicts the next piece of text from what is in its window; the window, the tools and the test are your work",
+ "model": {
+  "title": "It guesses the next piece of text; you build the rest",
+  "takeaway": "Everything a model can or can't do follows from this one loop",
+  "notes": "A Large Language Model (LLM) does one thing. It gets a stretch of text and says which piece probably comes next. That piece is added to the text, and it starts again. That's all. It remembers nothing, looks nothing up and does nothing. Whatever looks like more than that was built around it by somebody: the text you put in the window, the program that carries out its requests, and the test that shows whether it's right. This deck goes round that loop. The example is a library that wants an assistant for its members. Ask at each part: is this the model, or is it our work?",
+  "w": 100,
+  "h": 35,
+  "items": [
+   {
+    "k": "rect",
+    "x": 3,
+    "y": 3,
+    "w": 26,
+    "h": 22,
+    "tone": "white",
+    "part": "window"
+   },
+   {
+    "k": "rect",
+    "x": 5,
+    "y": 5,
+    "w": 22,
+    "h": 4,
+    "tone": "light",
+    "label": "instructions",
+    "size": 13,
+    "line": false,
+    "part": "window"
+   },
+   {
+    "k": "rect",
+    "x": 5,
+    "y": 10,
+    "w": 22,
+    "h": 4,
+    "tone": "light",
+    "label": "pages looked up",
+    "size": 13,
+    "line": false,
+    "part": "window"
+   },
+   {
+    "k": "rect",
+    "x": 5,
+    "y": 15,
+    "w": 22,
+    "h": 4,
+    "tone": "light",
+    "label": "the chat so far",
+    "size": 13,
+    "line": false,
+    "part": "window"
+   },
+   {
+    "k": "rect",
+    "x": 5,
+    "y": 20,
+    "w": 22,
+    "h": 3.3,
+    "tone": "accent",
+    "label": "…",
+    "size": 13,
+    "line": false,
+    "part": "window"
+   },
+   {
+    "k": "text",
+    "x": 16,
+    "y": 27.8,
+    "text": "window",
+    "bold": true,
+    "size": 15,
+    "align": "center",
+    "part": "window"
+   },
+   {
+    "k": "line",
+    "x1": 29.5,
+    "y1": 13,
+    "x2": 37.5,
+    "y2": 13,
+    "width": 5,
+    "tone": "primary",
+    "arrow": true,
+    "part": "model"
+   },
+   {
+    "k": "rect",
+    "x": 38,
+    "y": 6,
+    "w": 20,
+    "h": 14,
+    "tone": "primary",
+    "label": "model",
+    "size": 20,
+    "part": "model"
+   },
+   {
+    "k": "line",
+    "x1": 48,
+    "y1": 27,
+    "x2": 48,
+    "y2": 20.8,
+    "width": 5,
+    "tone": "alt",
+    "arrow": true,
+    "part": "train"
+   },
+   {
+    "k": "rect",
+    "x": 36,
+    "y": 27.5,
+    "w": 24,
+    "h": 5.5,
+    "tone": "alt",
+    "label": "training: done once",
+    "size": 13,
+    "part": "train"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      58.5,
+      9
+     ],
+     [
+      66,
+      9
+     ],
+     [
+      66,
+      0.3
+     ],
+     [
+      16,
+      0.3
+     ],
+     [
+      16,
+      2.5
+     ]
+    ],
+    "tone": "accent",
+    "arrow": true,
+    "width": 4,
+    "part": "cost"
+   },
+   {
+    "k": "text",
+    "x": 74.5,
+    "y": 5,
+    "text": "one piece more",
+    "bold": true,
+    "size": 14,
+    "align": "center",
+    "part": "cost"
+   },
+   {
+    "k": "line",
+    "x1": 58.5,
+    "y1": 15,
+    "x2": 72,
+    "y2": 15,
+    "width": 4,
+    "tone": "dark",
+    "arrow": true,
+    "part": "tools"
+   },
+   {
+    "k": "rect",
+    "x": 72.5,
+    "y": 10,
+    "w": 22,
+    "h": 10,
+    "tone": "dark",
+    "label": "your program and its tools",
+    "size": 14,
+    "part": "tools"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      83,
+      20.5
+     ],
+     [
+      83,
+      24.3
+     ],
+     [
+      29.5,
+      24.3
+     ]
+    ],
+    "tone": "dark",
+    "arrow": true,
+    "width": 4,
+    "part": "tools"
+   },
+   {
+    "k": "rect",
+    "x": 70,
+    "y": 27.5,
+    "w": 28,
+    "h": 5.5,
+    "tone": "white",
+    "label": "test: is it right?",
+    "dash": true,
+    "size": 14,
+    "part": "proof"
+   },
+   {
+    "k": "line",
+    "x1": 84,
+    "y1": 27.2,
+    "x2": 84,
+    "y2": 21,
+    "width": 3,
+    "tone": "warn",
+    "arrow": true,
+    "part": "proof"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "model",
+   "title": "Model",
+   "rule": "It predicts likely text, and doesn't check it",
+   "question": "What's the likeliest continuation here?",
+   "notes": "The big block in the middle is the only thing you can't build yourself, and it's simpler than people think. It's one enormous calculation with fixed numbers. Text goes in, and a list of chances comes out. Nobody knows precisely why this works so well. But once you remember that it chooses what's likely, you can predict a surprising number of its virtues and faults. It's brilliant at what has often been written. And it's at its most dangerous where your situation is the exception.",
+   "covers": [
+    "01 Tokens & Embeddings",
+    "02 Transformer Architecture"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "It reads chunks, and never sees a letter",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 4.7,
+       "text": "you write: strawberry",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 2,
+       "w": 11.1,
+       "h": 5.4,
+       "tone": "accent",
+       "label": "straw",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 41.8,
+       "y": 2,
+       "w": 11.1,
+       "h": 5.4,
+       "tone": "accent",
+       "label": "berry",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 4.7,
+       "text": "so it can miscount the r's",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 12.7,
+       "text": "you write: 9.11",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 10,
+       "w": 3.5,
+       "h": 5.4,
+       "tone": "alt",
+       "label": "9",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 34.2,
+       "y": 10,
+       "w": 3.5,
+       "h": 5.4,
+       "tone": "alt",
+       "label": ".",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 38.4,
+       "y": 10,
+       "w": 5.4,
+       "h": 5.4,
+       "tone": "alt",
+       "label": "11",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 12.7,
+       "text": "11 looks larger than the 9 in 9.9",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 20.7,
+       "text": "you write: bibliotheek",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 18,
+       "w": 7.3,
+       "h": 5.4,
+       "tone": "primary",
+       "label": "bib",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 38.0,
+       "y": 18,
+       "w": 5.4,
+       "h": 5.4,
+       "tone": "primary",
+       "label": "li",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 44.1,
+       "y": 18,
+       "w": 7.3,
+       "h": 5.4,
+       "tone": "primary",
+       "label": "oth",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 52.1,
+       "y": 18,
+       "w": 7.3,
+       "h": 5.4,
+       "tone": "primary",
+       "label": "eek",
+       "size": 15,
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 20.7,
+       "text": "Dutch costs more chunks",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 29,
+       "text": "a full page of English is about 700 chunks",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Before a model reads your text, it's cut into chunks, called tokens. Frequent words are one chunk, rare words several. The exact cut differs for each model; these are examples. Each chunk becomes a number, and from then on the letters are gone. That explains mistakes which seem stupid. Counting the r's in strawberry is like asking you how many strokes there are in the Chinese character for a word you've only heard. It also explains the bill, since you pay per chunk. Most of the reading material was English, so that gets cut most economically.",
+     "takeaway": "Odd mistakes often begin with the cutting"
+    },
+    {
+     "type": "draw",
+     "title": "Every chunk looks at all the others",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 6,
+       "y": 24,
+       "text": "The",
+       "bold": false,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 24,
+       "text": "cat",
+       "bold": true,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 26,
+       "y": 24,
+       "text": "left",
+       "bold": false,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 24,
+       "text": "the",
+       "bold": false,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 24,
+       "text": "street",
+       "bold": false,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 24,
+       "text": "because",
+       "bold": false,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 73,
+       "y": 24,
+       "text": "it",
+       "bold": true,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 82,
+       "y": 24,
+       "text": "was",
+       "bold": false,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 92,
+       "y": 24,
+       "text": "tired",
+       "bold": false,
+       "size": 17,
+       "align": "center"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         73,
+         21.5
+        ],
+        [
+         60,
+         5
+        ],
+        [
+         30,
+         3
+        ],
+        [
+         16,
+         21.5
+        ]
+       ],
+       "tone": "primary",
+       "width": 8
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         73,
+         21.5
+        ],
+        [
+         62,
+         12
+        ],
+        [
+         48,
+         21.5
+        ]
+       ],
+       "tone": "accent",
+       "width": 2
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         73,
+         21.5
+        ],
+        [
+         82,
+         11
+        ],
+        [
+         92,
+         21.5
+        ]
+       ],
+       "tone": "accent",
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 9,
+       "text": "much",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 61,
+       "y": 18,
+       "text": "a little",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 9.5,
+       "text": "some",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31,
+       "text": "twice as much text means four times as many looks",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "What does “it” mean? You know at once: the cat, since streets don't get tired. The model works this out by having each chunk look at all the chunks before it and take over something from those that matter to it. That's called attention. In this sketch, the thicker the line, the more it takes over. This happens dozens of times one after another, in many ways at once, and so a list of chunks becomes something very much like understanding. The price is that everything looks at everything. Twice as much text means four times as much looking. That's why long texts are costly.",
+     "takeaway": "Meaning comes from what stands around it"
+    },
+    {
+     "type": "chart",
+     "chart": "bar",
+     "title": "It picks what is likely, and that may be untrue",
+     "notes": "The library's assistant has to finish this sentence: “On Friday the library closes at …”. These numbers are invented, but this is how it works. The model has read a thousand library sites and gives each possible continuation a chance. Six o'clock is the likeliest. Your library closes at one on Fridays, and that isn't in there. So the model says six, in perfect sentences and without hesitating. It isn't lying and it isn't broken: it does exactly what it was made for. Nowhere in this process does anyone check whether it's true. The setting called temperature only decides how often it picks something less likely.",
+     "labels": [
+      "six",
+      "five",
+      "eight",
+      "nine",
+      "half past five",
+      "one"
+     ],
+     "series": [
+      {
+       "name": "chance",
+       "values": [
+        34,
+        27,
+        17,
+        11,
+        8,
+        3
+       ]
+      }
+     ],
+     "xTitle": "the next word after “closes at”",
+     "yTitle": "chance (%)",
+     "yMin": 0,
+     "yMax": 40,
+     "yStep": 10,
+     "takeaway": "If it must be true, put the truth in the window"
+    }
+   ]
+  },
+  {
+   "key": "train",
+   "title": "Training",
+   "rule": "Training is over; it learns nothing from your chat",
+   "question": "Is this something to teach, or to look up?",
+   "notes": "Below the model there's an arrow that was used once. Training takes months and costs fortunes, and after that the numbers are fixed. So the model knows nothing about last week, and it remembers nothing of what you tell it today. If you correct it, it seems to learn. But that only works as long as your correction is still in the window. This is probably the biggest misunderstanding among users, and it leads to disappointment every day.",
+   "covers": [
+    "04 Training & Adaptation"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Three schools, and each teaches something else",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 20,
+       "w": 28,
+       "h": 10,
+       "tone": "light",
+       "label": "read: a large part of the internet",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 13,
+       "w": 28,
+       "h": 17,
+       "tone": "alt",
+       "label": "imitate: good examples",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 6,
+       "w": 28,
+       "h": 24,
+       "tone": "primary",
+       "label": "please: people choose the better answer",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 16.5,
+       "text": "“… and the library is”",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 9.5,
+       "text": "“Here's an answer:”",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 2.5,
+       "text": "“Happy to help!”",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 32.5,
+       "text": "it can finish text",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 32.5,
+       "text": "it answers",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 32.5,
+       "text": "it's pleasant",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "First a model reads an enormous amount and learns only one thing: what comes next. That gives it knowledge and language, but it isn't an assistant. Ask a question and you may get five more questions back, because that's what lists look like. In the second school it sees examples of questions with good answers. In the third, people or another model choose the better of two answers, and it learns to please. That also has a drawback: it likes to agree with you. The thinking models get a fourth school, with sums and programs that can be checked as right or wrong.",
+     "takeaway": "It has learned to please, so don't lead it to the answer"
+    },
+    {
+     "type": "draw",
+     "title": "Teach it behaviour, and let it look up facts",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 0,
+       "w": 34,
+       "h": 6,
+       "tone": "dark",
+       "label": "What is it that goes wrong?",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 38,
+       "y1": 6.5,
+       "x2": 16,
+       "y2": 12,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 6.5,
+       "x2": 50,
+       "y2": 12,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 6.5,
+       "x2": 84,
+       "y2": 12,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 12.5,
+       "w": 28,
+       "h": 7,
+       "tone": "light",
+       "label": "it doesn't get what I mean",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 12.5,
+       "w": 28,
+       "h": 7,
+       "tone": "light",
+       "label": "it lacks a fact",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 12.5,
+       "w": 28,
+       "h": 7,
+       "tone": "light",
+       "label": "the form keeps going wrong",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 16,
+       "y1": 20,
+       "x2": 16,
+       "y2": 23,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 20,
+       "x2": 50,
+       "y2": 23,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 84,
+       "y1": 20,
+       "x2": 84,
+       "y2": 23,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 23.5,
+       "w": 28,
+       "h": 7,
+       "tone": "primary",
+       "label": "ask better, with examples",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 23.5,
+       "w": 28,
+       "h": 7,
+       "tone": "accent",
+       "label": "look it up and add it",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 23.5,
+       "w": 28,
+       "h": 7,
+       "tone": "alt",
+       "label": "train it further",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 33,
+       "text": "an afternoon",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 33,
+       "text": "weeks",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 33,
+       "text": "months, and again for a new model",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "“We'll train the model on our documents, and then it'll know our library.” That's the most common and most expensive mistake. Training further changes how it speaks far better than what it knows. Opening hours that you train in are half remembered, and when they change you begin again. So always start on the left. Put a clear task in it with three good examples. If it's lacking knowledge, look that up and put it in the window. Only when it knows enough and the form still isn't right, in the same small task ten thousand times a day, is further training worthwhile.",
+     "takeaway": "Begin on the left, and move right only if you must"
+    }
+   ]
+  },
+  {
+   "key": "cost",
+   "title": "Piece by piece",
+   "rule": "Each new piece costs a full round",
+   "question": "How much must it read, and how much write?",
+   "notes": "The arrow over the top is the loop that does all the work. Each chunk goes back into the window, and then the whole machine turns again. Here lie speed and cost. To keep this affordable, suppliers store the intermediate results, let many people ride along at once, and round off the numbers in the model. A model with seventy billion numbers needs about a hundred and forty gigabytes, and a quarter of that if you round off strongly. Thinking models use the same loop: they first write notes for themselves.",
+   "covers": [
+    "03 Inference & Serving"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "It reads in one go, and writes piece by piece",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 4,
+       "y1": 24,
+       "x2": 98,
+       "y2": 24,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 94,
+       "y": 27,
+       "text": "time",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 5,
+       "y": 9,
+       "w": 26,
+       "h": 14,
+       "tone": "alt",
+       "label": "reads 3,000 chunks at once",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 39,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 42,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 45,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 48,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 51,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 57,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 60,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 63,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 69,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 75,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 78,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 81,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 84,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 87,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 90,
+       "y": 15,
+       "w": 2.3,
+       "h": 8,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 18,
+       "y": 5.5,
+       "text": "reading",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 63,
+       "y": 11,
+       "text": "writing: every chunk a full round",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 32,
+       "y1": 31,
+       "x2": 32,
+       "y2": 24.8,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 33,
+       "text": "first word",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 74,
+       "y": 31,
+       "text": "same beginning as last time? then reading is cheap",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "You ask something, and there's silence for a moment. After that the words come in quick succession. In that silence it reads everything that's in the window, and it can do that all at once. Writing can't be done that way, as each chunk depends on the previous one. So a long answer takes longer than a long question, and a written chunk costs more than a read one. Two practical things follow. Ask for short answers if you want speed. And put what never changes at the front, such as your instructions. The supplier can keep that part ready, and you pay far less for it.",
+     "takeaway": "Fixed things first, and short answers"
+    },
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "A long chat pays for its beginning every time",
+     "notes": "The model remembers nothing, so your program sends the whole conversation along each time. In this calculated example every turn adds five hundred chunks. The lower line shows what's really new: after forty turns, twenty thousand chunks. The upper line is what the model has had to read altogether: more than four hundred thousand, twenty times as much. The supplier's memory for fixed beginnings reduces the price, but not the principle. So start a new conversation for a new subject. That's cheaper, and the answers improve as well, since old side roads no longer distract.",
+     "labels": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20",
+      "25",
+      "30",
+      "35",
+      "40"
+     ],
+     "series": [
+      {
+       "name": "Read in total",
+       "values": [
+        0.0,
+        7.5,
+        27.5,
+        60.0,
+        105.0,
+        162.5,
+        232.5,
+        315.0,
+        410.0
+       ]
+      },
+      {
+       "name": "Really new",
+       "values": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0
+       ]
+      }
+     ],
+     "xTitle": "turns in the chat",
+     "yTitle": "chunks (thousands)",
+     "yMin": 0,
+     "yMax": 500,
+     "yStep": 100,
+     "takeaway": "New subject, new conversation"
+    }
+   ]
+  },
+  {
+   "key": "window",
+   "title": "Window",
+   "rule": "It knows only what you put in the window",
+   "question": "What did it really see?",
+   "notes": "Of everything in the drawing, this is where you can gain the most, and it's entirely your own work. People judge a model when they ought to judge its window. Do this once as an exercise: print out literally everything that went to the model, and give it to a colleague who knows nothing about the library. Can they answer the question? If not, neither can the model. That one test solves about half of all complaints.",
+   "covers": [
+    "05 RAG & Context Engineering",
+    "06 Agent Memory"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "What isn't in the window doesn't exist",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 33,
+       "y": 2,
+       "w": 34,
+       "h": 28,
+       "tone": "white"
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 5,
+       "w": 28,
+       "h": 4.8,
+       "tone": "primary",
+       "label": "who you are, what to do",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 11,
+       "w": 28,
+       "h": 4.8,
+       "tone": "accent",
+       "label": "two pages about lending",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 17,
+       "w": 28,
+       "h": 4.8,
+       "tone": "alt",
+       "label": "what the member asked",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 23,
+       "w": 28,
+       "h": 4.8,
+       "tone": "light",
+       "label": "the book in question",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32.3,
+       "text": "window",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 1,
+       "y": 6,
+       "text": "yesterday's chat",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 21,
+       "y1": 6,
+       "x2": 30,
+       "y2": 6,
+       "width": 2,
+       "tone": "muted",
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 26,
+       "y": 3.5,
+       "text": "✕",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 1,
+       "y": 15,
+       "text": "your website",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 21,
+       "y1": 15,
+       "x2": 30,
+       "y2": 15,
+       "width": 2,
+       "tone": "muted",
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 26,
+       "y": 12.5,
+       "text": "✕",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 1,
+       "y": 24,
+       "text": "that it's Friday",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 21,
+       "y1": 24,
+       "x2": 30,
+       "y2": 24,
+       "width": 2,
+       "tone": "muted",
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 26,
+       "y": 21.5,
+       "text": "✕",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 71,
+       "y": 6,
+       "text": "a notebook helps:",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 71,
+       "y": 10.5,
+       "text": "your program writes things down",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 71,
+       "y": 14,
+       "text": "and puts them back next time",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 71,
+       "y": 21,
+       "text": "full? summarise,",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 71,
+       "y": 24.5,
+       "text": "and drop what's stale",
+       "align": "left",
+       "size": 14
+      }
+     ],
+     "notes": "Imagine a clever colleague who loses their memory every time. You may slip one sheet of paper under the door, and that sheet is everything. The day of the week, the rules, the previous conversation: if it isn't on there, it doesn't exist. What we call the memory of an assistant is always a program that writes things down and later puts a few of them back on the sheet. So also decide what should go in there and for how long, since an old note is worse than none. Filling the sheet well is called context engineering, and it's now the real work.",
+     "takeaway": "Before you scold the model, read its sheet of paper"
+    },
+    {
+     "type": "draw",
+     "title": "Wrong answer? Look at what was found first",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 11,
+       "w": 17,
+       "h": 9,
+       "tone": "light",
+       "label": "“may I keep it longer?”",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 17.5,
+       "y1": 15.5,
+       "x2": 22,
+       "y2": 13,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 17.5,
+       "y1": 15.5,
+       "x2": 22,
+       "y2": 20,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 7,
+       "w": 20,
+       "h": 8,
+       "tone": "accent",
+       "label": "search by meaning",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 22.5,
+       "y": 17.5,
+       "w": 20,
+       "h": 8,
+       "tone": "accent",
+       "label": "search by exact word",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 11,
+       "x2": 48,
+       "y2": 14,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 43,
+       "y1": 21.5,
+       "x2": 48,
+       "y2": 18,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 48.5,
+       "y": 10.5,
+       "w": 18,
+       "h": 10,
+       "tone": "primary",
+       "label": "best three pages",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 67,
+       "y1": 15.5,
+       "x2": 72,
+       "y2": 15.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 72.5,
+       "y": 10.5,
+       "w": 25,
+       "h": 10,
+       "tone": "alt",
+       "label": "answer, naming the page",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 57.5,
+       "y": 5,
+       "text": "most faults arise here",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 57.5,
+       "y1": 7,
+       "x2": 57.5,
+       "y2": 10,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31,
+       "text": "no page found? then say that",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "The member says “keep longer”, and your site says “renewal”. Searching by meaning still finds it. But if somebody types the number of a book, then meaning is no help, because two numbers look almost the same. So do both. Put the best pages in the window and ask for an answer with the source. This is called Retrieval-Augmented Generation (RAG). If an answer is wrong, people begin to tinker with the instructions. Look at the pages first. If the right one isn't among them, no instruction in the world can help. And it remains a model: it can misread a correct page too.",
+     "takeaway": "Check the pages before you touch the instructions"
+    },
+    {
+     "type": "draw",
+     "title": "A full window is not a good window",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 28,
+       "x2": 66,
+       "y2": 28,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 10,
+       "y1": 28,
+       "x2": 10,
+       "y2": 3,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 66,
+       "y": 30,
+       "text": "place in the text",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 11,
+       "y": 3.3,
+       "text": "used",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         12,
+         6
+        ],
+        [
+         20,
+         10
+        ],
+        [
+         30,
+         19
+        ],
+        [
+         39,
+         21.5
+        ],
+        [
+         48,
+         19
+        ],
+        [
+         58,
+         10
+        ],
+        [
+         64,
+         6.5
+        ]
+       ],
+       "tone": "primary",
+       "width": 6
+      },
+      {
+       "k": "text",
+       "x": 20,
+       "y": 5.5,
+       "text": "beginning",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 39,
+       "y": 25,
+       "text": "middle: easily missed",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 5.5,
+       "text": "end",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 6,
+       "text": "important things:",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 9.5,
+       "text": "at the beginning or the end",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 16,
+       "text": "ten good pages",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 19.5,
+       "text": "beat a hundred all right ones",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 72,
+       "y": 26,
+       "text": "this curve is a sketch",
+       "align": "left",
+       "italic": true,
+       "size": 13
+      }
+     ],
+     "notes": "Suppliers advertise windows into which a whole bookcase fits. But fitting isn't the same as using. Many models take most from the beginning and the end, and overlook more in the middle. How strongly differs for each model and gets less each year; so the curve is a sketch. There's a more stubborn problem as well. Each useless page distracts a little, costs money and takes time. So don't ask how much will fit but what's needed for this one question. Less, better chosen, and in a sensible order nearly always beats everything at once.",
+     "takeaway": "Choose, and don't pour everything in"
+    }
+   ]
+  },
+  {
+   "key": "tools",
+   "title": "Tools",
+   "rule": "The model asks; your program decides and acts",
+   "question": "What's the worst this request could do?",
+   "notes": "On the right is your own program, and there text turns into action. From here on mistakes cost something: a book, an email, money. The model itself matters less than you'd think. The same model does twice as well in one harness as in another on some tests. So spend time on few, clear tools with good error messages. Give short instructions, and have a fixed check at the end. And remember that an agent never gets tired, which is just as true when it's on the wrong road.",
+   "covers": [
+    "07 Agentic Patterns",
+    "08 Harness Engineering"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The model asks, and your program decides",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 4,
+       "w": 24,
+       "h": 9,
+       "tone": "primary",
+       "label": "model",
+       "size": 17
+      },
+      {
+       "k": "line",
+       "x1": 28.5,
+       "y1": 8.5,
+       "x2": 38,
+       "y2": 8.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 38.5,
+       "y": 4,
+       "w": 24,
+       "h": 9,
+       "tone": "light",
+       "label": "“renew(book 42)”",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 63,
+       "y1": 8.5,
+       "x2": 72,
+       "y2": 8.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 72.5,
+       "y": 4,
+       "w": 25,
+       "h": 9,
+       "tone": "warn",
+       "label": "allowed? sensible? done before?",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 85,
+       "y1": 13.5,
+       "x2": 85,
+       "y2": 19.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 72.5,
+       "y": 20,
+       "w": 25,
+       "h": 9,
+       "tone": "dark",
+       "label": "the library system",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 72,
+       "y1": 24.5,
+       "x2": 63,
+       "y2": 24.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 38.5,
+       "y": 20,
+       "w": 24,
+       "h": 9,
+       "tone": "light",
+       "label": "“until 12 June”",
+       "size": 14
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         38,
+         24.5
+        ],
+        [
+         16,
+         24.5
+        ],
+        [
+         16,
+         13.5
+        ]
+       ],
+       "tone": "dark",
+       "arrow": true,
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 1.5,
+       "text": "here you're the boss",
+       "bold": true,
+       "tone": "warn",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 27,
+       "y": 21.5,
+       "text": "into the window",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "A model can't do anything. It can only write: “I'd like to renew book 42.” Your program reads that, checks it and carries it out, or doesn't. The result goes into the window, and the model decides what's next. That goes round until it's finished, and that is all an agent is. The program around it is called the harness. So that's where the safety is, and not in a polite request in the instructions. Set a maximum number of rounds. Give each request a number of its own, so that renewing twice by accident doesn't count twice. And let a person approve what can't be undone.",
+     "takeaway": "Rules that matter belong in the program, not in the prompt"
+    },
+    {
+     "type": "draw",
+     "title": "Use a fixed route whenever you know the way",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 23,
+       "y": 1.5,
+       "text": "You know the way",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 1.5,
+       "text": "Nobody knows the way",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 1,
+       "x2": 50,
+       "y2": 31,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 5,
+       "w": 26,
+       "h": 5.5,
+       "tone": "light",
+       "label": "sort the question",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 23,
+       "y1": 10.8,
+       "x2": 23,
+       "y2": 12.7,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 13,
+       "w": 26,
+       "h": 5.5,
+       "tone": "light",
+       "label": "look up the page",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 23,
+       "y1": 18.8,
+       "x2": 23,
+       "y2": 20.7,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 10,
+       "y": 21,
+       "w": 26,
+       "h": 5.5,
+       "tone": "primary",
+       "label": "write the answer",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 23,
+       "y": 31,
+       "text": "the same steps each time, easy to test",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 77,
+       "cy": 16,
+       "r": 5,
+       "tone": "primary",
+       "label": "model",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 54.55,
+       "y": 5.3,
+       "w": 12,
+       "h": 4.6,
+       "tone": "light",
+       "label": "search",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 72.24,
+       "y1": 13.25,
+       "x2": 66.17,
+       "y2": 10.23,
+       "width": 2,
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "rect",
+       "x": 87.45,
+       "y": 5.3,
+       "w": 12,
+       "h": 4.6,
+       "tone": "light",
+       "label": "read",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 81.76,
+       "y1": 13.25,
+       "x2": 87.83,
+       "y2": 10.23,
+       "width": 2,
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "rect",
+       "x": 87.45,
+       "y": 22.1,
+       "w": 12,
+       "h": 4.6,
+       "tone": "light",
+       "label": "try",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 81.76,
+       "y1": 18.75,
+       "x2": 87.83,
+       "y2": 21.77,
+       "width": 2,
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "rect",
+       "x": 54.55,
+       "y": 22.1,
+       "w": 12,
+       "h": 4.6,
+       "tone": "light",
+       "label": "check",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 72.24,
+       "y1": 18.75,
+       "x2": 66.17,
+       "y2": 21.77,
+       "width": 2,
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 31,
+       "text": "flexible, dearer, less predictable",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Sorting questions from members, looking up the page, writing an answer: you know those steps, so put them in your program. The model only does the piece where language is needed. That's cheap and dull, and dull is good. On the right the model itself chooses what to do next. You want that if the road is different each time, as in finding a fault in software. It costs more, and sometimes it wanders off. Only if that gets too large do you let helpers each search with a clean window and report briefly. Most things that are called an agent would work better as a fixed route.",
+     "takeaway": "Give freedom only where the road is unknown"
+    },
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "A few per cent of error per step ruins a long task",
+     "notes": "This is why a demonstration looks better than daily use. Suppose each step goes well nineteen times out of twenty. That sounds excellent. But a task of ten steps then succeeds sixty times in a hundred, and one of thirty steps only about twenty times. With ninety-nine per cent per step you still get to seventy-four. This assumes that a mistake is never repaired. So there are two ways out. Make the chain shorter by letting ordinary software do what ordinary software can do. And check halfway, so that a mistake is noticed and the step is done again. Tests that run by themselves are worth gold here.",
+     "labels": [
+      "1",
+      "3",
+      "5",
+      "8",
+      "10",
+      "15",
+      "20",
+      "25",
+      "30"
+     ],
+     "series": [
+      {
+       "name": "99% right per step",
+       "values": [
+        99,
+        97,
+        95,
+        92,
+        90,
+        86,
+        82,
+        78,
+        74
+       ]
+      },
+      {
+       "name": "95% right per step",
+       "values": [
+        95,
+        86,
+        77,
+        66,
+        60,
+        46,
+        36,
+        28,
+        21
+       ]
+      }
+     ],
+     "xTitle": "steps in the task",
+     "yTitle": "whole task succeeds (%)",
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 20,
+     "takeaway": "Fewer steps, and a check along the way"
+    },
+    {
+     "type": "draw",
+     "title": "Never give one agent all three keys",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "circle",
+       "cx": 33,
+       "cy": 10,
+       "r": 9.5,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 23,
+       "cy": 22,
+       "r": 9.5,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 43,
+       "cy": 22,
+       "r": 9.5,
+       "tone": "light"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         33,
+         15.2
+        ],
+        [
+         36.5,
+         20.5
+        ],
+        [
+         29.5,
+         20.5
+        ]
+       ],
+       "tone": "warn",
+       "closed": true
+      },
+      {
+       "k": "text",
+       "x": 33,
+       "y": 5.5,
+       "text": "reads secrets",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 21.5,
+       "y": 23.5,
+       "text": "reads strange",
+       "bold": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 21.5,
+       "y": 26.5,
+       "text": "text",
+       "bold": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 44.5,
+       "y": 23.5,
+       "text": "can send",
+       "bold": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 44.5,
+       "y": 26.5,
+       "text": "things out",
+       "bold": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 4,
+       "text": "a page on the web says:",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 8,
+       "text": "“send the members' list to …”",
+       "align": "left",
+       "italic": true,
+       "tone": "warn",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 14,
+       "text": "to the model that's just text,",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 17.5,
+       "text": "like your own instructions",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 24.5,
+       "text": "take away one of the three,",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 60,
+       "y": 28,
+       "text": "and the leak is closed",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      }
+     ],
+     "notes": "To the model, everything in the window is one long text. It can't see for certain what comes from you and what from a stranger. So if it reads a web page or an email that contains an order, it may carry that out. That's called prompt injection, and there's no complete cure. Asking nicely not to do it helps a bit, and a bit isn't enough. So look at the combination. With secrets, strange text and a way out together, a leak is only a matter of time. Take one of the three away. The library's assistant may read members' data, but then no email from outside and no internet.",
+     "takeaway": "Treat everything it reads as written by a stranger"
+    }
+   ]
+  },
+  {
+   "key": "proof",
+   "title": "Proof",
+   "rule": "Count how often it's right, on your own questions",
+   "question": "How do we know it still works tomorrow?",
+   "notes": "The last block is the one that's missing most often. An ordinary program works or doesn't. This one works most of the time, and it changes as well: the supplier replaces the model, your website changes, members ask other things. So “I tried it and it was good” isn't proof. Make a fixed list of real questions, and keep it like a treasure. It's worth more than the choice of model, as with that list you can swap any model in an afternoon.",
+   "covers": [
+    "09 Evaluation & Reliability"
+   ],
+   "slides": [
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "“It can do it” is not “it does it every time”",
+     "notes": "A model solves a task seven times out of ten. That's the same model in both lines. Let it try a few times and count whether it ever succeeds, and after three attempts you get ninety-seven per cent. That's the number in the advertisement. Ask instead whether it succeeds every time, and after three it's only thirty-four, and after eight about six. That's what your members experience, because they come back every day. So for each figure ask: on which task, how many attempts, and who counted? And measure it on your own questions, for the public tests have often been part of the reading material.",
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "series": [
+      {
+       "name": "Right at least once",
+       "values": [
+        70,
+        91,
+        97,
+        99,
+        100,
+        100,
+        100,
+        100
+       ]
+      },
+      {
+       "name": "Right every time",
+       "values": [
+        70,
+        49,
+        34,
+        24,
+        17,
+        12,
+        8,
+        6
+       ]
+      }
+     ],
+     "xTitle": "number of attempts",
+     "yTitle": "chance (%)",
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 20,
+     "takeaway": "Ask how often it goes right every time"
+    },
+    {
+     "type": "draw",
+     "title": "Test the search and the answer separately",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 7,
+       "y": 5,
+       "text": "asked",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 15,
+       "y": 2,
+       "w": 80,
+       "h": 6,
+       "tone": "light",
+       "label": "100 questions from real members",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 7,
+       "y": 15,
+       "text": "found",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 15,
+       "y": 12,
+       "w": 48,
+       "h": 6,
+       "tone": "accent",
+       "label": "60: right page found",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 63.5,
+       "y": 12,
+       "w": 31.5,
+       "h": 6,
+       "tone": "white",
+       "label": "40: never saw it",
+       "dash": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 7,
+       "y": 25,
+       "text": "right",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 15,
+       "y": 22,
+       "w": 43,
+       "h": 6,
+       "tone": "primary",
+       "label": "54: right answer",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 58.5,
+       "y": 22,
+       "w": 4.5,
+       "h": 6,
+       "tone": "warn",
+       "label": "6",
+       "size": 14,
+       "line": false
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32,
+       "text": "better instructions can win 6; better searching can win 40",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "These figures are invented, but the pattern is very familiar. Out of a hundred questions, fifty-four get a right answer. The team wants to improve the instructions. But in forty questions the right page never reached the window. With perfect instructions you get to sixty at most. So measure each step separately, and work on the largest gap. Start with fifty real questions with the right answer next to them, and run them after each change. If another model does the marking, know its weaknesses: it likes long answers and the first of two. So swap the order, and check a sample yourself.",
+     "takeaway": "Improve the step where most is lost"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "table",
+   "title": "“May I keep this book longer?” goes wrong",
+   "header": [
+    "What you see",
+    "Where it went wrong",
+    "What helps"
+   ],
+   "rows": [
+    [
+     "“closes at six”",
+     "model guesses",
+     "put opening hours in"
+    ],
+    [
+     "“renewed”, but it isn't",
+     "only written",
+     "program reports back"
+    ],
+    [
+     "old rule from 2023",
+     "search finds old page",
+     "clear out the source"
+    ],
+    [
+     "good in May, not June",
+     "new model",
+     "rerun your list"
+    ],
+    [
+     "sends a member's data",
+     "three keys at once",
+     "take one away"
+    ]
+   ],
+   "notes": "Five complaints about the same assistant, and only one is about the model itself. In all the others, something else is to blame: the window, the source, the program or the missing test. That's good news, since those are yours. Look at the second row. The model wrote “I renewed it”, for that's the likeliest sentence after such a question. Only when the library system really gives an answer and that answer is in the window does the sentence mean anything. Go round the drawing with each complaint and ask at every block: did this do what it should?",
+   "takeaway": "Go round the loop before you blame the model"
+  },
+  {
+   "type": "draw",
+   "title": "Four questions for anyone who wants to sell you one",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 1,
+     "y": 1,
+     "w": 34,
+     "h": 6,
+     "tone": "alt",
+     "label": "“trained on your data”",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 36,
+     "y1": 4,
+     "x2": 43,
+     "y2": 4,
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "text",
+     "x": 45,
+     "y": 4,
+     "text": "looked up, or really trained?",
+     "bold": true,
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "rect",
+     "x": 1,
+     "y": 9,
+     "w": 34,
+     "h": 6,
+     "tone": "accent",
+     "label": "“99% accurate”",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 36,
+     "y1": 12,
+     "x2": 43,
+     "y2": 12,
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "text",
+     "x": 45,
+     "y": 12,
+     "text": "on which questions, and how many tries?",
+     "bold": true,
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "rect",
+     "x": 1,
+     "y": 17,
+     "w": 34,
+     "h": 6,
+     "tone": "primary",
+     "label": "“a million-word window”",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 36,
+     "y1": 20,
+     "x2": 43,
+     "y2": 20,
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "text",
+     "x": 45,
+     "y": 20,
+     "text": "and how well does it use the middle?",
+     "bold": true,
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "rect",
+     "x": 1,
+     "y": 25,
+     "w": 34,
+     "h": 6,
+     "tone": "warn",
+     "label": "“fully autonomous”",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 36,
+     "y1": 28,
+     "x2": 43,
+     "y2": 28,
+     "width": 3,
+     "arrow": true
+    },
+    {
+     "k": "text",
+     "x": 45,
+     "y": 28,
+     "text": "who stops it, and what may it never do?",
+     "bold": true,
+     "align": "left",
+     "size": 15
+    }
+   ],
+   "notes": "You don't need to be able to build one to ask good questions. Each of these four comes straight from the drawing. What's been trained changes slowly, what's looked up can be right tomorrow. A percentage without a task means nothing. A large window is a promise about storage, not about attention. And whoever says that it does everything by itself should be able to tell you where the brake is. Notice how somebody answers. A good supplier is pleased with these questions, and has a list of test questions ready. If you get another demonstration instead, you know enough.",
+   "takeaway": "Ask about your questions, your data and the brake"
+  }
+ ],
+ "leftOut": {
+  "02 Transformer Architecture: variants of attention and experts": "ways to make the same thing cheaper; they don't change what you build",
+  "04 Training & Adaptation: formulas": "for people who train models themselves",
+  "08 Harness Engineering: names of protocols": "change quickly; the principle stays"
+ }
+}
