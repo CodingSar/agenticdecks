@@ -54,3 +54,5 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/10` `systematic-reviews-and-meta-analysis.md` | Unpublished antidepressant trials "reversed" the effect | As far as known they made it smaller, not opposite | Leaves it out |
 | `medicine/10` `screening-principles-and-biases.md` | Five-year survival rises "from 100% of patients dying" to 100% surviving | Means from 0% to 100% | Shows it as a timeline |
 | `medicine/11` `clinical-chemistry-and-reference-ranges.md` | Clotting factors have a half-life of hours | True of factor VII; others last days | Leaves it out |
+| `medicine/09` `biologics-and-advanced-therapies.md` | Rituximab works "against CD19-positive B-cells" | Rituximab binds CD20; CD19 is the usual target of engineered T-cells | Leaves it out |
+| `medicine/09` `fluids-nutrition-and-blood-products.md` | Plasma is a quarter (~3 L) of the fluid outside cells | 3 L of 14 L is 21% | Uses 21% |
