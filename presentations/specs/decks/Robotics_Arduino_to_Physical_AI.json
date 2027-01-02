@@ -1,0 +1,5491 @@
+{
+ "deck": "Robotics_Arduino_to_Physical_AI",
+ "title": "Robotics: Arduino to Physical AI",
+ "thesis": "A robot is a loop through the world: know, choose, hold steady and push, and every step has to be on time",
+ "model": {
+  "title": "A robot is a loop that runs through the world",
+  "takeaway": "The world is part of the circuit: it always answers",
+  "notes": "Our robot has wheels, an arm, a camera, and one job: fetch a cup from the kitchen. Follow the arrows round. It looks at the world and works out where it is. It picks a way to go. A controller keeps it on that way, motors push, and the world changes. Then it starts again, hundreds of times a second. That's what separates a robot from a program: its output comes back as input, with friction, delay and surprises. Above it lies a newer route: learn the whole way from picture to movement from examples. The thick arrows between the blocks look like nothing, and that's where much of the trouble sits.",
+  "w": 100,
+  "h": 35,
+  "items": [
+   {
+    "k": "rect",
+    "x": 2,
+    "y": 0.5,
+    "w": 96,
+    "h": 5.5,
+    "tone": "alt",
+    "label": "Learn: straight from picture to movement",
+    "size": 15,
+    "part": "learn"
+   },
+   {
+    "k": "line",
+    "x1": 7,
+    "y1": 18.7,
+    "x2": 7,
+    "y2": 6.3,
+    "width": 3,
+    "tone": "alt",
+    "arrow": true,
+    "dash": true,
+    "part": "learn"
+   },
+   {
+    "k": "line",
+    "x1": 93,
+    "y1": 6.3,
+    "x2": 93,
+    "y2": 18.7,
+    "width": 3,
+    "tone": "alt",
+    "arrow": true,
+    "dash": true,
+    "part": "learn"
+   },
+   {
+    "k": "rect",
+    "x": 36,
+    "y": 9,
+    "w": 28,
+    "h": 7,
+    "tone": "accent",
+    "label": "Choose a way",
+    "size": 15,
+    "part": "move"
+   },
+   {
+    "k": "rect",
+    "x": 2,
+    "y": 19,
+    "w": 28,
+    "h": 7,
+    "tone": "primary",
+    "label": "Know where you are",
+    "size": 15,
+    "part": "know"
+   },
+   {
+    "k": "rect",
+    "x": 36,
+    "y": 19,
+    "w": 28,
+    "h": 7,
+    "tone": "light",
+    "label": "Hold it steady",
+    "size": 15,
+    "part": "loop"
+   },
+   {
+    "k": "rect",
+    "x": 70,
+    "y": 19,
+    "w": 28,
+    "h": 7,
+    "tone": "white",
+    "label": "Push: power and motors",
+    "size": 15,
+    "part": "body"
+   },
+   {
+    "k": "rect",
+    "x": 2,
+    "y": 30,
+    "w": 96,
+    "h": 4.5,
+    "tone": "dark",
+    "label": "the world: a floor, a cup, people",
+    "size": 15
+   },
+   {
+    "k": "line",
+    "x1": 16,
+    "y1": 29.7,
+    "x2": 16,
+    "y2": 26.3,
+    "width": 5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "wire"
+   },
+   {
+    "k": "line",
+    "x1": 30.3,
+    "y1": 22.5,
+    "x2": 35.7,
+    "y2": 22.5,
+    "width": 5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "wire"
+   },
+   {
+    "k": "line",
+    "x1": 64.3,
+    "y1": 22.5,
+    "x2": 69.7,
+    "y2": 22.5,
+    "width": 5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "wire"
+   },
+   {
+    "k": "line",
+    "x1": 84,
+    "y1": 26.3,
+    "x2": 84,
+    "y2": 29.7,
+    "width": 5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "wire"
+   },
+   {
+    "k": "line",
+    "x1": 50,
+    "y1": 16.3,
+    "x2": 50,
+    "y2": 18.7,
+    "width": 5,
+    "tone": "warn",
+    "arrow": true,
+    "part": "wire"
+   },
+   {
+    "k": "poly",
+    "pts": [
+     [
+      20,
+      18.7
+     ],
+     [
+      20,
+      12.5
+     ],
+     [
+      35.5,
+      12.5
+     ]
+    ],
+    "tone": "warn",
+    "arrow": true,
+    "width": 5,
+    "part": "wire"
+   },
+   {
+    "k": "text",
+    "x": 77,
+    "y": 12.5,
+    "text": "the links between them",
+    "bold": true,
+    "size": 14,
+    "align": "center",
+    "part": "wire"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "body",
+   "title": "Push: power and motors",
+   "rule": "Force costs current, and current disturbs the rest",
+   "question": "What happens at the moment it starts?",
+   "notes": "We begin at the far end, where thoughts become force. Every motor works on the same rule: current makes force, and speed takes voltage. From those two follow the size of the battery, the thickness of the cables and the choice of gearbox. Our cup weighs little, but the arm itself is heavy, and the wheels have to get over a doorstep. Watch for the moment of starting. That's where most home-built robots fail.",
+   "covers": [
+    "01 Electronics Fundamentals",
+    "04 Actuators & Power Transmission"
+   ],
+   "slides": [
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "A motor draws most current when it stands still",
+     "notes": "This is a simple brushed motor at a fixed voltage. At standstill it pushes hardest and draws the most current, because nothing opposes the battery except a little wire. Once it turns, it works as a generator too and pushes back against the battery. So the current drops. At full speed there's hardly any current and hardly any force. The most power comes out halfway. Remember the left edge, for every start from rest is a stall for an instant, and so is a wheel against a doorstep. Choose your driver, cables and battery for that current, and not for the calm middle. If it stays there, the motor burns out.",
+     "labels": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80",
+      "90",
+      "100"
+     ],
+     "series": [
+      {
+       "name": "force and current",
+       "values": [
+        100,
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20,
+        10,
+        0
+       ]
+      },
+      {
+       "name": "power out",
+       "values": [
+        0,
+        36,
+        64,
+        84,
+        96,
+        100,
+        96,
+        84,
+        64,
+        36,
+        0
+       ]
+      }
+     ],
+     "xTitle": "speed, % of its highest",
+     "yTitle": "% of its highest",
+     "yMin": 0,
+     "yMax": 100,
+     "yStep": 25,
+     "takeaway": "Size the electronics for the start, not for the ride"
+    },
+    {
+     "type": "draw",
+     "title": "A gearbox buys force, and pays with feeling",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 16,
+       "y": 1.5,
+       "text": "large gearbox, 50 : 1",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.5,
+       "text": "strong motor, 6 : 1",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 1.5,
+       "text": "with a spring",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 6,
+       "cy": 12,
+       "r": 3,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 19,
+       "cy": 12,
+       "r": 8.5,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 19,
+       "y": 12,
+       "text": "50 : 1",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 40,
+       "cy": 12,
+       "r": 6.5,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 54,
+       "cy": 12,
+       "r": 7.3,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 54,
+       "y": 12,
+       "text": "6 : 1",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 73,
+       "cy": 12,
+       "r": 3,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 83,
+       "cy": 12,
+       "r": 6.5,
+       "tone": "light"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         90,
+         12
+        ],
+        [
+         91,
+         9.5
+        ],
+        [
+         92.3,
+         14.5
+        ],
+        [
+         93.6,
+         9.5
+        ],
+        [
+         94.9,
+         14.5
+        ],
+        [
+         96,
+         12
+        ],
+        [
+         98,
+         12
+        ]
+       ],
+       "tone": "accent",
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 24,
+       "text": "strong, slow, small motor",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 24,
+       "text": "fast, large motor",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 24,
+       "text": "strong, but a little springy",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 28,
+       "text": "feels no push back",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 28,
+       "text": "feels every push",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 28,
+       "text": "reads the push from the spring",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 32.5,
+       "text": "arm in a cage",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32.5,
+       "text": "running robot dog",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 32.5,
+       "text": "arm beside people",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "A small motor turns fast and weakly, and a wheel needs the opposite. A 50 to 1 gearbox makes the speed fifty times smaller and the force almost fifty times larger. With 0.1 newton metre and 80 per cent efficiency you get 4. But seen from outside, the motor's own inertia becomes 50 times 50 heavier. Push against the arm and nothing gives way, so it can't feel that it's touching somebody. That's why running robots have large flat motors with little gearing. They bounce, and can feel the floor through the motor current. A spring is the third way. It measures the force by how far it bends.",
+     "takeaway": "Ask not only how strong, but also how soft"
+    },
+    {
+     "type": "draw",
+     "title": "Why the computer restarts when the wheels start",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "one supply for everything",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 9,
+       "w": 9,
+       "h": 6,
+       "tone": "primary",
+       "label": "battery",
+       "size": 12
+      },
+      {
+       "k": "line",
+       "x1": 11,
+       "y1": 12,
+       "x2": 22,
+       "y2": 12,
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 22,
+       "y1": 6.5,
+       "x2": 22,
+       "y2": 17.5,
+       "width": 3
+      },
+      {
+       "k": "line",
+       "x1": 22,
+       "y1": 6.5,
+       "x2": 28,
+       "y2": 6.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 22,
+       "y1": 17.5,
+       "x2": 28,
+       "y2": 17.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 28.5,
+       "y": 4,
+       "w": 15,
+       "h": 5,
+       "tone": "warn",
+       "label": "motors",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 28.5,
+       "y": 15,
+       "w": 15,
+       "h": 5,
+       "tone": "light",
+       "label": "computer",
+       "size": 14
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         8.0,
+         24
+        ],
+        [
+         13.7,
+         24
+        ],
+        [
+         14.84,
+         30
+        ],
+        [
+         17.5,
+         29
+        ],
+        [
+         21.3,
+         26.6
+        ],
+        [
+         25.1,
+         25
+        ],
+        [
+         30.8,
+         24.3
+        ],
+        [
+         40.3,
+         24
+        ]
+       ],
+       "tone": "warn",
+       "width": 4
+      },
+      {
+       "k": "line",
+       "x1": 8,
+       "y1": 27,
+       "x2": 42,
+       "y2": 27,
+       "width": 2,
+       "tone": "dark",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 29.5,
+       "text": "below this it restarts",
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 2,
+       "x2": 50,
+       "y2": 32,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 1.5,
+       "text": "two, with one shared ground",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 53,
+       "y": 9,
+       "w": 9,
+       "h": 6,
+       "tone": "primary",
+       "label": "battery",
+       "size": 12
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 10,
+       "x2": 73,
+       "y2": 6.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 14,
+       "x2": 66,
+       "y2": 17,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 66.5,
+       "y": 14.8,
+       "w": 8,
+       "h": 5.4,
+       "tone": "accent",
+       "label": "5 V",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 74.7,
+       "y1": 17.5,
+       "x2": 80,
+       "y2": 17.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 73.5,
+       "y": 4,
+       "w": 15,
+       "h": 5,
+       "tone": "warn",
+       "label": "motors",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 80.5,
+       "y": 15,
+       "w": 15,
+       "h": 5,
+       "tone": "light",
+       "label": "computer",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 59,
+       "y1": 24,
+       "x2": 93,
+       "y2": 24,
+       "width": 4,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 59,
+       "y1": 27,
+       "x2": 93,
+       "y2": 27,
+       "width": 2,
+       "tone": "dark",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 29.5,
+       "text": "steady",
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "This is the most common riddle for anyone building their first robot. The program runs perfectly, until the wheels start. At that moment the motors want their full starting current, the voltage of the battery sags, and the computer loses its supply for a few thousandths of a second. It restarts, drives off again, and so on. People look for a fault in their program for days. Give the computer its own converter, put a large capacitor near the motors, and start gently. But connect the grounds, because “3 volts” only means something if everyone measures from the same zero. And never run a motor from a pin of the board.",
+     "takeaway": "If it fails when something moves, measure the voltage first"
+    }
+   ]
+  },
+  {
+   "key": "know",
+   "title": "Know where you are",
+   "rule": "Nobody knows the place, only how sure they are",
+   "question": "How wrong could this be, and does it grow?",
+   "notes": "To fetch the cup the robot has to know where it is, where the door is, and where the cup stands. No sensor gives it that. A camera gives coloured dots, a wheel gives clicks, and a laser gives distances. All are wrong, but each in its own way. The trick of this part is always the same. Keep a guess, keep along with it how sure you are, and let each new measurement pull at it. You'll see that two poor sensors together can beat one expensive one.",
+   "covers": [
+    "03 Sensors",
+    "08 Perception & State Estimation"
+   ],
+   "slides": [
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "One sensor drifts, one trembles; together they're good",
+     "notes": "Is the robot tilting? Two sensors on the same small chip each know half of it. The gyroscope feels how fast you turn. Add that up and you get a smooth angle, but every small error is added too, and so it slowly slides away. The accelerometer feels where down is. It never slides away, but every bump shakes it. So believe the gyroscope for the short term and the accelerometer for the long term. In code that's one line: 90 per cent of the one plus 10 per cent of the other. This is also why no such chip knows its compass direction. Gravity doesn't tell you where north is. The figures are invented.",
+     "labels": [
+      "0.0",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "0.5",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1.0",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1.5",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "2.0"
+     ],
+     "series": [
+      {
+       "name": "gyroscope, added up",
+       "values": [
+        0.0,
+        2.3,
+        4.6,
+        6.7,
+        8.7,
+        10.5,
+        12.0,
+        13.3,
+        14.2,
+        14.8,
+        15.1,
+        15.1,
+        14.8,
+        14.1,
+        13.2,
+        12.0,
+        10.6,
+        9.1,
+        7.5,
+        5.8,
+        4.1,
+        2.5,
+        1.0,
+        -0.3,
+        -1.4,
+        -2.3,
+        -2.8,
+        -3.1,
+        -3.0,
+        -2.6,
+        -1.9,
+        -0.9,
+        0.5,
+        2.1,
+        3.9,
+        6.0,
+        8.2,
+        10.4,
+        12.8,
+        15.1,
+        17.3
+       ]
+      },
+      {
+       "name": "accelerometer",
+       "values": [
+        4.5,
+        4.2,
+        3.9,
+        3.5,
+        2.9,
+        14.9,
+        13.8,
+        12.5,
+        10.9,
+        9.0,
+        6.7,
+        16.8,
+        13.9,
+        10.7,
+        7.2,
+        3.4,
+        -0.5,
+        8.1,
+        3.9,
+        -0.3,
+        -4.5,
+        -8.7,
+        -0.0,
+        -3.9,
+        -7.6,
+        -11.0,
+        -14.1,
+        -17.0,
+        -6.7,
+        -8.9,
+        -10.8,
+        -12.3,
+        -13.5,
+        -14.5,
+        -2.4,
+        -3.0,
+        -3.4,
+        -3.6,
+        -3.9,
+        8.6,
+        8.2
+       ]
+      },
+      {
+       "name": "blended",
+       "values": [
+        1.3,
+        3.7,
+        5.8,
+        7.5,
+        8.8,
+        11.0,
+        12.7,
+        13.8,
+        14.4,
+        14.4,
+        13.9,
+        14.1,
+        13.8,
+        12.9,
+        11.5,
+        9.6,
+        7.4,
+        6.1,
+        4.4,
+        2.4,
+        0.2,
+        -2.1,
+        -3.2,
+        -4.5,
+        -5.8,
+        -7.1,
+        -8.3,
+        -9.4,
+        -9.1,
+        -8.7,
+        -8.3,
+        -7.7,
+        -7.1,
+        -6.4,
+        -4.3,
+        -2.4,
+        -0.5,
+        1.2,
+        2.8,
+        5.5,
+        7.7
+       ]
+      }
+     ],
+     "xTitle": "seconds",
+     "yTitle": "tilt, degrees",
+     "yMin": -20,
+     "yMax": 30,
+     "yStep": 10,
+     "takeaway": "Combine sensors that are wrong in different ways"
+    },
+    {
+     "type": "draw",
+     "title": "Moving makes you less sure, and looking makes you surer",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 16,
+       "y": 1.5,
+       "text": "1  I think I'm here",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 2,
+       "y1": 22,
+       "x2": 30,
+       "y2": 22,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.5,
+       "text": "2  I drove a metre",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 36,
+       "y1": 22,
+       "x2": 64,
+       "y2": 22,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 1.5,
+       "text": "3  I see the door",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 70,
+       "y1": 22,
+       "x2": 98,
+       "y2": 22,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         2,
+         21.98
+        ],
+        [
+         3,
+         21.92
+        ],
+        [
+         4,
+         21.68
+        ],
+        [
+         5,
+         21.02
+        ],
+        [
+         6,
+         19.51
+        ],
+        [
+         7,
+         16.87
+        ],
+        [
+         8,
+         13.4
+        ],
+        [
+         9,
+         10.28
+        ],
+        [
+         10,
+         9.0
+        ],
+        [
+         11,
+         10.28
+        ],
+        [
+         12,
+         13.4
+        ],
+        [
+         13,
+         16.87
+        ],
+        [
+         14,
+         19.51
+        ],
+        [
+         15,
+         21.02
+        ],
+        [
+         16,
+         21.68
+        ],
+        [
+         17,
+         21.92
+        ],
+        [
+         18,
+         21.98
+        ],
+        [
+         19,
+         22.0
+        ],
+        [
+         20,
+         22.0
+        ],
+        [
+         21,
+         22.0
+        ],
+        [
+         22,
+         22.0
+        ],
+        [
+         23,
+         22.0
+        ],
+        [
+         24,
+         22.0
+        ],
+        [
+         25,
+         22.0
+        ],
+        [
+         26,
+         22.0
+        ],
+        [
+         27,
+         22.0
+        ],
+        [
+         28,
+         22.0
+        ],
+        [
+         29,
+         22.0
+        ],
+        [
+         30,
+         22.0
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         36,
+         21.98
+        ],
+        [
+         37,
+         21.97
+        ],
+        [
+         38,
+         21.94
+        ],
+        [
+         39,
+         21.88
+        ],
+        [
+         40,
+         21.78
+        ],
+        [
+         41,
+         21.63
+        ],
+        [
+         42,
+         21.39
+        ],
+        [
+         43,
+         21.04
+        ],
+        [
+         44,
+         20.57
+        ],
+        [
+         45,
+         19.96
+        ],
+        [
+         46,
+         19.22
+        ],
+        [
+         47,
+         18.4
+        ],
+        [
+         48,
+         17.55
+        ],
+        [
+         49,
+         16.75
+        ],
+        [
+         50,
+         16.09
+        ],
+        [
+         51,
+         15.65
+        ],
+        [
+         52,
+         15.5
+        ],
+        [
+         53,
+         15.65
+        ],
+        [
+         54,
+         16.09
+        ],
+        [
+         55,
+         16.75
+        ],
+        [
+         56,
+         17.55
+        ],
+        [
+         57,
+         18.4
+        ],
+        [
+         58,
+         19.22
+        ],
+        [
+         59,
+         19.96
+        ],
+        [
+         60,
+         20.57
+        ],
+        [
+         61,
+         21.04
+        ],
+        [
+         62,
+         21.39
+        ],
+        [
+         63,
+         21.63
+        ],
+        [
+         64,
+         21.78
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         70,
+         21.98
+        ],
+        [
+         71,
+         21.97
+        ],
+        [
+         72,
+         21.94
+        ],
+        [
+         73,
+         21.88
+        ],
+        [
+         74,
+         21.78
+        ],
+        [
+         75,
+         21.63
+        ],
+        [
+         76,
+         21.39
+        ],
+        [
+         77,
+         21.04
+        ],
+        [
+         78,
+         20.57
+        ],
+        [
+         79,
+         19.96
+        ],
+        [
+         80,
+         19.22
+        ],
+        [
+         81,
+         18.4
+        ],
+        [
+         82,
+         17.55
+        ],
+        [
+         83,
+         16.75
+        ],
+        [
+         84,
+         16.09
+        ],
+        [
+         85,
+         15.65
+        ],
+        [
+         86,
+         15.5
+        ],
+        [
+         87,
+         15.65
+        ],
+        [
+         88,
+         16.09
+        ],
+        [
+         89,
+         16.75
+        ],
+        [
+         90,
+         17.55
+        ],
+        [
+         91,
+         18.4
+        ],
+        [
+         92,
+         19.22
+        ],
+        [
+         93,
+         19.96
+        ],
+        [
+         94,
+         20.57
+        ],
+        [
+         95,
+         21.04
+        ],
+        [
+         96,
+         21.39
+        ],
+        [
+         97,
+         21.63
+        ],
+        [
+         98,
+         21.78
+        ]
+       ],
+       "tone": "muted",
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         70,
+         22.0
+        ],
+        [
+         71,
+         22.0
+        ],
+        [
+         72,
+         22.0
+        ],
+        [
+         73,
+         22.0
+        ],
+        [
+         74,
+         22.0
+        ],
+        [
+         75,
+         22.0
+        ],
+        [
+         76,
+         22.0
+        ],
+        [
+         77,
+         22.0
+        ],
+        [
+         78,
+         22.0
+        ],
+        [
+         79,
+         22.0
+        ],
+        [
+         80,
+         21.99
+        ],
+        [
+         81,
+         21.97
+        ],
+        [
+         82,
+         21.9
+        ],
+        [
+         83,
+         21.71
+        ],
+        [
+         84,
+         21.23
+        ],
+        [
+         85,
+         20.27
+        ],
+        [
+         86,
+         18.63
+        ],
+        [
+         87,
+         16.35
+        ],
+        [
+         88,
+         13.82
+        ],
+        [
+         89,
+         11.78
+        ],
+        [
+         90,
+         11.0
+        ],
+        [
+         91,
+         11.78
+        ],
+        [
+         92,
+         13.82
+        ],
+        [
+         93,
+         16.35
+        ],
+        [
+         94,
+         18.63
+        ],
+        [
+         95,
+         20.27
+        ],
+        [
+         96,
+         21.23
+        ],
+        [
+         97,
+         21.71
+        ],
+        [
+         98,
+         21.9
+        ]
+       ],
+       "tone": "alt",
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         70,
+         22.0
+        ],
+        [
+         71,
+         22.0
+        ],
+        [
+         72,
+         22.0
+        ],
+        [
+         73,
+         22.0
+        ],
+        [
+         74,
+         22.0
+        ],
+        [
+         75,
+         22.0
+        ],
+        [
+         76,
+         22.0
+        ],
+        [
+         77,
+         22.0
+        ],
+        [
+         78,
+         22.0
+        ],
+        [
+         79,
+         22.0
+        ],
+        [
+         80,
+         22.0
+        ],
+        [
+         81,
+         21.99
+        ],
+        [
+         82,
+         21.94
+        ],
+        [
+         83,
+         21.76
+        ],
+        [
+         84,
+         21.15
+        ],
+        [
+         85,
+         19.64
+        ],
+        [
+         86,
+         16.77
+        ],
+        [
+         87,
+         12.79
+        ],
+        [
+         88,
+         9.05
+        ],
+        [
+         89,
+         7.5
+        ],
+        [
+         90,
+         9.05
+        ],
+        [
+         91,
+         12.79
+        ],
+        [
+         92,
+         16.77
+        ],
+        [
+         93,
+         19.64
+        ],
+        [
+         94,
+         21.15
+        ],
+        [
+         95,
+         21.76
+        ],
+        [
+         96,
+         21.94
+        ],
+        [
+         97,
+         21.99
+        ],
+        [
+         98,
+         22.0
+        ]
+       ],
+       "tone": "primary",
+       "width": 5
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 27,
+       "text": "narrow: quite sure",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 27,
+       "text": "shifted and wider",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 27,
+       "text": "narrower than either",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32.5,
+       "text": "and round again, many times a second",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 92.8,
+       "y": 11.5,
+       "text": "seen",
+       "size": 13,
+       "tone": "alt",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75.5,
+       "y": 13.5,
+       "text": "expected",
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "A robot never knows where it is. It has a belief, and that belief has a width. If it drives on, it shifts the hill along, and the hill gets wider, since wheels slip. If it then sees something it knows, it combines the two. The sharper one counts for more, and the result is sharper than either. That's the whole idea of the Kalman filter, and the formulas only work out how much each counts. If you think you could be in two places at once, one hill isn't enough. Then you scatter a thousand guesses over the map and let the bad ones die out, which is called a particle filter.",
+     "takeaway": "Always store how sure you are as well"
+    },
+    {
+     "type": "draw",
+     "title": "Small errors add up, until you recognise a place",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "only counting wheel turns",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "“I've been here before!”",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         6,
+         8
+        ],
+        [
+         42,
+         8
+        ],
+        [
+         42,
+         26
+        ],
+        [
+         6,
+         26
+        ],
+        [
+         6,
+         10
+        ]
+       ],
+       "tone": "muted",
+       "closed": false,
+       "dash": true,
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         6,
+         8
+        ],
+        [
+         18,
+         8.6
+        ],
+        [
+         30,
+         10
+        ],
+        [
+         41,
+         12
+        ]
+       ],
+       "tone": "warn",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         41,
+         12
+        ],
+        [
+         40,
+         18
+        ],
+        [
+         38,
+         24
+        ],
+        [
+         36,
+         29
+        ]
+       ],
+       "tone": "warn",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         36,
+         29
+        ],
+        [
+         28,
+         27.6
+        ],
+        [
+         18,
+         25
+        ],
+        [
+         9,
+         21.5
+        ]
+       ],
+       "tone": "warn",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         9,
+         21.5
+        ],
+        [
+         10.5,
+         18
+        ],
+        [
+         12.5,
+         14
+        ],
+        [
+         14,
+         12.3
+        ]
+       ],
+       "tone": "warn",
+       "width": 4
+      },
+      {
+       "k": "circle",
+       "cx": 6,
+       "cy": 8,
+       "r": 1.3,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 14,
+       "cy": 12.3,
+       "r": 1.3,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 13,
+       "y1": 11.8,
+       "x2": 7.5,
+       "y2": 8.8,
+       "width": 2,
+       "tone": "dark",
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 17.5,
+       "text": "back at the start,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 21,
+       "text": "but it doesn't know",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         58,
+         8
+        ],
+        [
+         94,
+         8
+        ],
+        [
+         94,
+         26
+        ],
+        [
+         58,
+         26
+        ],
+        [
+         58,
+         9
+        ]
+       ],
+       "tone": "muted",
+       "closed": false,
+       "dash": true,
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         58,
+         8
+        ],
+        [
+         70,
+         7.6
+        ],
+        [
+         82,
+         8.3
+        ],
+        [
+         94,
+         8
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         94,
+         8
+        ],
+        [
+         94.5,
+         14
+        ],
+        [
+         93.6,
+         20
+        ],
+        [
+         94,
+         26
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         94,
+         26
+        ],
+        [
+         82,
+         26.4
+        ],
+        [
+         70,
+         25.7
+        ],
+        [
+         58,
+         26
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         58,
+         26
+        ],
+        [
+         57.5,
+         20
+        ],
+        [
+         58.4,
+         14
+        ],
+        [
+         58,
+         8
+        ]
+       ],
+       "tone": "primary",
+       "width": 4
+      },
+      {
+       "k": "circle",
+       "cx": 58,
+       "cy": 8,
+       "r": 1.6,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 15.5,
+       "text": "the error is spread",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 19,
+       "text": "over the whole route",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Here's the corridor round the kitchen. If you only count how often the wheels turned, every degree of error grows with the distance, and after one lap you're beside your own starting point. No better wheel helps against that. The cure is recognition. The robot sees the same doorway again, knows that the beginning and the end must be one point, and pulls the whole route straight. This is the heart of building a map and finding your place in it at the same time. Its danger is the mirror image: two corridors that look the same. One false recognition folds your map double, so check it twice.",
+     "takeaway": "Counting drifts; only recognising something repairs it"
+    }
+   ]
+  },
+  {
+   "key": "loop",
+   "title": "Hold it steady",
+   "rule": "Measure, compare, correct, and do it on time",
+   "question": "How old is the measurement I'm steering by?",
+   "notes": "Say to a motor “drive at one metre a second” and it won't. The carpet is thicker, the battery emptier. So you measure what really happens, compare it, and correct. That's feedback, and it does wonders, as long as it's on time. That's why this part is about formulas and clocks at once. A program that waits for something for half a second is blind for half a second. Don't write “wait”, but keep looking at the clock and do whatever is due.",
+   "covers": [
+    "02 Microcontrollers & Embedded Linux",
+    "06 Control Theory"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Look at the error now, behind you and ahead",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 4,
+       "y1": 27,
+       "x2": 62,
+       "y2": 27,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 4,
+       "y1": 27,
+       "x2": 4,
+       "y2": 2,
+       "width": 1.5,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 29,
+       "text": "time",
+       "italic": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 5,
+       "y": 2.3,
+       "text": "error",
+       "italic": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         8,
+         27
+        ],
+        [
+         8.0,
+         7.0
+        ],
+        [
+         9.5,
+         8.74
+        ],
+        [
+         11.0,
+         10.32
+        ],
+        [
+         12.5,
+         11.77
+        ],
+        [
+         14.0,
+         13.1
+        ],
+        [
+         15.5,
+         14.31
+        ],
+        [
+         17.0,
+         15.41
+        ],
+        [
+         18.5,
+         16.42
+        ],
+        [
+         20.0,
+         17.34
+        ],
+        [
+         21.5,
+         18.18
+        ],
+        [
+         23.0,
+         18.94
+        ],
+        [
+         24.5,
+         19.64
+        ],
+        [
+         26.0,
+         20.28
+        ],
+        [
+         27.5,
+         20.87
+        ],
+        [
+         29.0,
+         21.4
+        ],
+        [
+         30.5,
+         21.89
+        ],
+        [
+         32.0,
+         22.33
+        ],
+        [
+         33.5,
+         22.74
+        ],
+        [
+         35.0,
+         23.11
+        ],
+        [
+         36.5,
+         23.44
+        ],
+        [
+         36.5,
+         27
+        ]
+       ],
+       "tone": "light",
+       "closed": true
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         8.0,
+         7.0
+        ],
+        [
+         9.5,
+         8.74
+        ],
+        [
+         11.0,
+         10.32
+        ],
+        [
+         12.5,
+         11.77
+        ],
+        [
+         14.0,
+         13.1
+        ],
+        [
+         15.5,
+         14.31
+        ],
+        [
+         17.0,
+         15.41
+        ],
+        [
+         18.5,
+         16.42
+        ],
+        [
+         20.0,
+         17.34
+        ],
+        [
+         21.5,
+         18.18
+        ],
+        [
+         23.0,
+         18.94
+        ],
+        [
+         24.5,
+         19.64
+        ],
+        [
+         26.0,
+         20.28
+        ],
+        [
+         27.5,
+         20.87
+        ],
+        [
+         29.0,
+         21.4
+        ],
+        [
+         30.5,
+         21.89
+        ],
+        [
+         32.0,
+         22.33
+        ],
+        [
+         33.5,
+         22.74
+        ],
+        [
+         35.0,
+         23.11
+        ],
+        [
+         36.5,
+         23.44
+        ],
+        [
+         38.0,
+         23.75
+        ],
+        [
+         39.5,
+         24.04
+        ],
+        [
+         41.0,
+         24.29
+        ],
+        [
+         42.5,
+         24.53
+        ],
+        [
+         44.0,
+         24.74
+        ],
+        [
+         45.5,
+         24.94
+        ],
+        [
+         47.0,
+         25.12
+        ],
+        [
+         48.5,
+         25.28
+        ],
+        [
+         50.0,
+         25.43
+        ],
+        [
+         51.5,
+         25.57
+        ]
+       ],
+       "tone": "primary",
+       "width": 5
+      },
+      {
+       "k": "line",
+       "x1": 36.5,
+       "y1": 27,
+       "x2": 36.5,
+       "y2": 23.44,
+       "width": 5,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 36.5,
+       "cy": 23.44,
+       "r": 1.1,
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 36.5,
+       "y1": 23.44,
+       "x2": 50,
+       "y2": 28.04,
+       "width": 4,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 36.5,
+       "y": 32,
+       "text": "now",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 19,
+       "y": 22.5,
+       "text": "already behind",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 5,
+       "text": "P: how large now?",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 8.6,
+       "text": "push in proportion",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 14.5,
+       "text": "I: how much has built up?",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 18.1,
+       "text": "ends the last bit",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 24,
+       "text": "D: where is it going?",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 27.6,
+       "text": "brake in time",
+       "align": "left",
+       "size": 14
+      }
+     ],
+     "notes": "Proportional, integral, derivative (PID) control runs in almost every machine that holds something steady. It looks at one number, the error, in three ways. How large is it now? The red line: push harder if you're further off. How much has added up behind you? The filled area: if a small error stays, this grows until it's gone. And where is it heading? The arrow: if it's shrinking fast, ease off, or you'll shoot past. Take care with the second. If the wheel is stuck, the area goes on growing, and when it comes free the robot shoots away. So stop adding up as soon as the motor can't give any more.",
+     "takeaway": "Push by size, patience by area, brake by slope"
+    },
+    {
+     "type": "chart",
+     "chart": "line",
+     "title": "Too gentle never gets there, too strong shakes",
+     "notes": "The wheels should do one metre a second. With only a push in proportion to the error, it stops short. That's logical: to keep overcoming friction it needs some push, and it only pushes if there's still an error. Add the patient part, and the last bit disappears. Now turn everything up. It gets there sooner but shoots past and shakes. The culprit is delay. The controller looks at a speed from a tenth of a second ago, and steers against something that's already over. So more delay means you have to be gentler. Adjust in this order: first P until it almost shakes, then back a little, and then some I. I calculated this with a simple model.",
+     "labels": [
+      "0",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "2",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "3"
+     ],
+     "series": [
+      {
+       "name": "only P",
+       "values": [
+        0,
+        0.31,
+        0.51,
+        0.57,
+        0.58,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57,
+        0.57
+       ]
+      },
+      {
+       "name": "P and I",
+       "values": [
+        0,
+        0.35,
+        0.65,
+        0.82,
+        0.89,
+        0.92,
+        0.94,
+        0.95,
+        0.96,
+        0.96,
+        0.97,
+        0.98,
+        0.98,
+        0.98,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      {
+       "name": "all too strong",
+       "values": [
+        0,
+        1.25,
+        1.84,
+        1.04,
+        0.31,
+        0.74,
+        1.5,
+        1.37,
+        0.7,
+        0.6,
+        1.12,
+        1.37,
+        1.01,
+        0.69,
+        0.89,
+        1.22,
+        1.16,
+        0.86,
+        0.83,
+        1.06,
+        1.16,
+        1.0,
+        0.86,
+        0.96,
+        1.1,
+        1.07,
+        0.94,
+        0.92,
+        1.03,
+        1.07,
+        1.0
+       ]
+      }
+     ],
+     "xTitle": "seconds",
+     "yTitle": "metres per second",
+     "yMin": 0,
+     "yMax": 2,
+     "yStep": 0.5,
+     "yFormat": "0.0",
+     "takeaway": "Delay decides how strict you can be"
+    },
+    {
+     "type": "draw",
+     "title": "The inner loops have to be faster than the outer ones",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 32,
+       "y": 2.5,
+       "text": "current in the motor",
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 0.8,
+       "w": 58.06,
+       "h": 3.4,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 93.06,
+       "y": 2.5,
+       "text": "20 000 ×",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 7.1,
+       "text": "speed of the wheel",
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 5.4,
+       "w": 40.5,
+       "h": 3.4,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 75.5,
+       "y": 7.1,
+       "text": "1 000 ×",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 11.7,
+       "text": "position of the arm",
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 10.0,
+       "w": 31.06,
+       "h": 3.4,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 66.06,
+       "y": 11.7,
+       "text": "200 ×",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 16.3,
+       "text": "look with the camera",
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 14.6,
+       "w": 19.94,
+       "h": 3.4,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 54.94,
+       "y": 16.3,
+       "text": "30 ×",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 20.9,
+       "text": "follow the path",
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 19.2,
+       "w": 17.56,
+       "h": 3.4,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 52.56,
+       "y": 20.9,
+       "text": "20 ×",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 25.5,
+       "text": "plan a new route",
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 23.8,
+       "w": 1.2,
+       "h": 3.4,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 36.2,
+       "y": 25.5,
+       "text": "1 ×",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 0,
+       "y1": 14,
+       "x2": 98,
+       "y2": 14,
+       "width": 1,
+       "tone": "dark",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 99,
+       "y": 11,
+       "text": "small chip that's always on time",
+       "bold": true,
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 99,
+       "y": 18,
+       "text": "large computer that's clever",
+       "bold": true,
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 64,
+       "y": 31.5,
+       "text": "times per second (each step across is ten times more)",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Our robot doesn't have one loop but a whole family. Each gives orders to the one below, and can only do so if that one has as good as finished in the meantime. As a rule of thumb: five to ten times faster for each step inwards. The dashed line is also the border between two computers. Above it a small chip does one thing and is never late. Below it runs Linux, which is clever but now and then busy with something else. So let Linux say how fast, and let the chip make sure of it. If the chip hears nothing for half a second, it stops. The figures are typical, not fixed.",
+     "takeaway": "Put the fast things on the chip, and the clever things above it"
+    }
+   ]
+  },
+  {
+   "key": "move",
+   "title": "Choose a way",
+   "rule": "Change the map until the question becomes easy",
+   "question": "On which map is this a dot and a line?",
+   "notes": "The robot knows where it is and can hold a course. But which one? This part is about geometry, and that has a name for being dry. Here it's the other way round. First there are the possibilities of the body: what can two wheels do, and what can an arm? Then comes the best trick in robotics. You don't solve the difficult problem, but look for a different map on which it's easy. It works for the arm and it works for the wheels.",
+   "covers": [
+    "07 Kinematics & Dynamics",
+    "09 Motion Planning & Navigation"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Two wheels are enough to go anywhere, but not sideways",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 16,
+       "y": 1.5,
+       "text": "equally fast",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.5,
+       "text": "right one faster",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 1.5,
+       "text": "opposite",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         4.5,
+         13.0
+        ],
+        [
+         11.5,
+         13.0
+        ],
+        [
+         11.5,
+         19.0
+        ],
+        [
+         4.5,
+         19.0
+        ]
+       ],
+       "tone": "light",
+       "closed": true
+      },
+      {
+       "k": "line",
+       "x1": 6.2,
+       "y1": 12.4,
+       "x2": 9.8,
+       "y2": 12.4,
+       "width": 8,
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 6.2,
+       "y1": 19.6,
+       "x2": 9.8,
+       "y2": 19.6,
+       "width": 8,
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 13,
+       "y1": 16,
+       "x2": 28,
+       "y2": 16,
+       "width": 5,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         38.5,
+         17.0
+        ],
+        [
+         45.5,
+         17.0
+        ],
+        [
+         45.5,
+         23.0
+        ],
+        [
+         38.5,
+         23.0
+        ]
+       ],
+       "tone": "light",
+       "closed": true
+      },
+      {
+       "k": "line",
+       "x1": 40.2,
+       "y1": 16.4,
+       "x2": 43.8,
+       "y2": 16.4,
+       "width": 8,
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 40.2,
+       "y1": 23.6,
+       "x2": 43.8,
+       "y2": 23.6,
+       "width": 8,
+       "tone": "dark"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         47.0,
+         20.0
+        ],
+        [
+         49.34,
+         19.77
+        ],
+        [
+         51.59,
+         19.09
+        ],
+        [
+         53.67,
+         17.98
+        ],
+        [
+         55.49,
+         16.49
+        ],
+        [
+         56.98,
+         14.67
+        ],
+        [
+         58.09,
+         12.59
+        ],
+        [
+         58.77,
+         10.34
+        ],
+        [
+         59.0,
+         8.0
+        ]
+       ],
+       "tone": "primary",
+       "arrow": true,
+       "width": 5
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         80.5,
+         13.0
+        ],
+        [
+         87.5,
+         13.0
+        ],
+        [
+         87.5,
+         19.0
+        ],
+        [
+         80.5,
+         19.0
+        ]
+       ],
+       "tone": "light",
+       "closed": true
+      },
+      {
+       "k": "line",
+       "x1": 82.2,
+       "y1": 12.4,
+       "x2": 85.8,
+       "y2": 12.4,
+       "width": 8,
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 82.2,
+       "y1": 19.6,
+       "x2": 85.8,
+       "y2": 19.6,
+       "width": 8,
+       "tone": "dark"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         90.86,
+         13.5
+        ],
+        [
+         89.81,
+         11.58
+        ],
+        [
+         88.25,
+         10.06
+        ],
+        [
+         86.3,
+         9.07
+        ],
+        [
+         84.15,
+         8.7
+        ],
+        [
+         81.99,
+         8.98
+        ],
+        [
+         80.0,
+         9.89
+        ],
+        [
+         78.38,
+         11.34
+        ],
+        [
+         77.25,
+         13.21
+        ]
+       ],
+       "tone": "primary",
+       "width": 5
+      },
+      {
+       "k": "line",
+       "x1": 77.25,
+       "y1": 13.21,
+       "x2": 76.73,
+       "y2": 15.33,
+       "width": 5,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 29,
+       "text": "straight on",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 29,
+       "text": "a curve to the left",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 29,
+       "text": "turns on the spot",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 33,
+       "text": "speed = average of both; turning = difference ÷ distance between the wheels",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Seen from above, heading right. This is the base under most vacuum cleaners and delivery robots. It has only two motors, and yet it can get to any spot in any direction. Only, it can't move straight to the side. To stand ten centimetres further left it has to turn, drive and turn back, just as you do when parking. That difference, between where you can get to and which way you can move now, makes planning difficult. The sums go both ways. From the wheels to the movement you take the average and the difference. The controller does the opposite, and works out from the desired movement how fast each wheel has to go.",
+     "takeaway": "Ask where it can go now, not only where it can end up"
+    },
+    {
+     "type": "draw",
+     "title": "One cup, two ways to reach it, and one dead point",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 16,
+       "y": 1.5,
+       "text": "elbow up or elbow down",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 6,
+       "y1": 23,
+       "x2": 10.07,
+       "y2": 13.87,
+       "width": 8,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 10.07,
+       "y1": 13.87,
+       "x2": 19.0,
+       "y2": 15.0,
+       "width": 8,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 10.07,
+       "cy": 13.87,
+       "r": 1.1,
+       "tone": "white"
+      },
+      {
+       "k": "line",
+       "x1": 6,
+       "y1": 23,
+       "x2": 15.99,
+       "y2": 23.48,
+       "width": 8,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 15.99,
+       "y1": 23.48,
+       "x2": 19.0,
+       "y2": 15.0,
+       "width": 8,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 15.99,
+       "cy": 23.48,
+       "r": 1.1,
+       "tone": "white"
+      },
+      {
+       "k": "circle",
+       "cx": 6,
+       "cy": 23,
+       "r": 1.8,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 19.0,
+       "cy": 15.0,
+       "r": 1.7,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 14.5,
+       "text": "cup",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 51,
+       "y": 1.5,
+       "text": "arm stretched out",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 40,
+       "y1": 23,
+       "x2": 48.78,
+       "y2": 18.21,
+       "width": 8,
+       "tone": "warn"
+      },
+      {
+       "k": "line",
+       "x1": 48.78,
+       "y1": 18.21,
+       "x2": 56.67,
+       "y2": 13.89,
+       "width": 8,
+       "tone": "warn"
+      },
+      {
+       "k": "circle",
+       "cx": 48.78,
+       "cy": 18.21,
+       "r": 1.1,
+       "tone": "white"
+      },
+      {
+       "k": "circle",
+       "cx": 40,
+       "cy": 23,
+       "r": 1.8,
+       "tone": "dark"
+      },
+      {
+       "k": "line",
+       "x1": 56.67,
+       "y1": 13.89,
+       "x2": 52.67,
+       "y2": 6.89,
+       "width": 4,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 57.47,
+       "y1": 13.49,
+       "x2": 63.17,
+       "y2": 10.39,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true,
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 60.5,
+       "y": 18,
+       "text": "no way out here",
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 1.5,
+       "text": "what that means",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 8,
+       "text": "joints → hand:",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 11.5,
+       "text": "easy, one answer",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 17.5,
+       "text": "hand → joints:",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 21,
+       "text": "none, two or more",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 29,
+       "text": "same hand, different arm",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 51,
+       "y": 29,
+       "text": "joints would have to race",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "If you know the angles of the joints, working out where the hand is takes a little geometry. The other way round is what you need, and that's harder. To this cup the arm can go with its elbow up or down. An arm with six joints often has up to eight solutions, and if the cup is too far away there are none. Then the dead point. If the arm is fully stretched, no movement of the joints can push the hand further out. Close to it they'd have to turn absurdly fast for a tiny bit of movement. So give way a little there, and accept a small error instead of a wild swing.",
+     "takeaway": "Keep the elbow bent, for the robot as for yourself"
+    },
+    {
+     "type": "draw",
+     "title": "Turn the arm into a dot, and the lamp into an island",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 20,
+       "y": 1.2,
+       "text": "in the kitchen",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 1.2,
+       "text": "in the land of all postures",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 26,
+       "x2": 24.39,
+       "y2": 17.57,
+       "width": 3,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 24.39,
+       "y1": 17.57,
+       "x2": 31.65,
+       "y2": 13.16,
+       "width": 3,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 26,
+       "x2": 17.94,
+       "y2": 16.73,
+       "width": 3,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 17.94,
+       "y1": 16.73,
+       "x2": 26.43,
+       "y2": 17.28,
+       "width": 3,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 26,
+       "x2": 13.0,
+       "y2": 19.58,
+       "width": 3,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 13.0,
+       "y1": 19.58,
+       "x2": 20.26,
+       "y2": 15.17,
+       "width": 3,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 26,
+       "x2": 28.43,
+       "y2": 21.61,
+       "width": 7,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 28.43,
+       "y1": 21.61,
+       "x2": 34.3,
+       "y2": 15.47,
+       "width": 7,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 28.43,
+       "cy": 21.61,
+       "r": 1.1,
+       "tone": "white"
+      },
+      {
+       "k": "line",
+       "x1": 20,
+       "y1": 26,
+       "x2": 11.57,
+       "y2": 21.61,
+       "width": 7,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 11.57,
+       "y1": 21.61,
+       "x2": 5.7,
+       "y2": 15.47,
+       "width": 7,
+       "tone": "alt"
+      },
+      {
+       "k": "circle",
+       "cx": 11.57,
+       "cy": 21.61,
+       "r": 1.1,
+       "tone": "white"
+      },
+      {
+       "k": "circle",
+       "cx": 20,
+       "cy": 26,
+       "r": 1.8,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 23,
+       "cy": 11.5,
+       "r": 3,
+       "tone": "warn",
+       "label": "lamp",
+       "size": 12
+      },
+      {
+       "k": "text",
+       "x": 37,
+       "y": 27,
+       "text": "start",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 3.5,
+       "y": 27,
+       "text": "",
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 4,
+       "y": 21,
+       "text": "cup",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 55,
+       "y": 3,
+       "w": 40,
+       "h": 24,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 60.56,
+       "y": 6.27,
+       "w": 4.44,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 61.67,
+       "y": 7.36,
+       "w": 5.56,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 62.78,
+       "y": 8.45,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 63.89,
+       "y": 9.55,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 65.0,
+       "y": 10.64,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 67.22,
+       "y": 11.73,
+       "w": 5.56,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 68.33,
+       "y": 12.82,
+       "w": 5.56,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 69.44,
+       "y": 13.91,
+       "w": 5.56,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 70.56,
+       "y": 15.0,
+       "w": 5.56,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 70.56,
+       "y": 16.09,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 71.67,
+       "y": 17.18,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 72.78,
+       "y": 18.27,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 73.89,
+       "y": 19.36,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 75.0,
+       "y": 20.45,
+       "w": 7.78,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 77.22,
+       "y": 21.55,
+       "w": 6.67,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 80.56,
+       "y": 22.64,
+       "w": 3.33,
+       "h": 1.14,
+       "tone": "warn",
+       "line": false
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         61.11,
+         13.36
+        ],
+        [
+         64.44,
+         13.36
+        ],
+        [
+         67.78,
+         16.64
+        ],
+        [
+         71.11,
+         19.91
+        ],
+        [
+         74.44,
+         23.18
+        ],
+        [
+         77.78,
+         24.27
+        ],
+        [
+         81.11,
+         25.36
+        ],
+        [
+         84.44,
+         25.36
+        ],
+        [
+         85.56,
+         22.09
+        ],
+        [
+         86.67,
+         18.82
+        ],
+        [
+         88.89,
+         16.64
+        ]
+       ],
+       "tone": "dark",
+       "arrow": true,
+       "width": 4
+      },
+      {
+       "k": "circle",
+       "cx": 61.11,
+       "cy": 13.36,
+       "r": 1.2,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 88.89,
+       "cy": 16.64,
+       "r": 1.2,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 29.5,
+       "text": "angle of the shoulder →",
+       "italic": true,
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 33,
+       "text": "up and down: angle of the elbow",
+       "italic": true,
+       "size": 13,
+       "align": "center"
+      }
+     ],
+     "notes": "The arm has to go from right to left past a hanging lamp. In the kitchen that's difficult, as the whole arm must stay clear of it. So draw another map. Across is the angle of the shoulder, and up and down that of the elbow. Every posture of the arm is now one single dot. Every posture that touches the lamp becomes red, and together these form an island. Suddenly the problem is simple: walk from one dot to the other and stay out of the red. I calculated this picture. With six joints the map has six dimensions, which nobody can fill in completely. So planners scatter random dots and join those that are free.",
+     "takeaway": "Look for the map on which your problem is a dot"
+    },
+    {
+     "type": "draw",
+     "title": "Make the walls thicker, and the robot becomes a point",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 4,
+       "w": 42,
+       "h": 26,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 13.5,
+       "y": 6.6,
+       "w": 10.5,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 13.5,
+       "y": 9.2,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 21.9,
+       "y": 9.2,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.3,
+       "y": 9.2,
+       "w": 8.4,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 13.5,
+       "y": 11.8,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 21.9,
+       "y": 11.8,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.3,
+       "y": 11.8,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.6,
+       "y": 11.8,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 13.5,
+       "y": 14.4,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 21.9,
+       "y": 14.4,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.3,
+       "y": 14.4,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.6,
+       "y": 14.4,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 13.5,
+       "y": 17.0,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 21.9,
+       "y": 17.0,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.3,
+       "y": 17.0,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.6,
+       "y": 17.0,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 13.5,
+       "y": 19.6,
+       "w": 10.5,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.3,
+       "y": 19.6,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 36.6,
+       "y": 19.6,
+       "w": 2.1,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 30.3,
+       "y": 22.2,
+       "w": 8.4,
+       "h": 2.65,
+       "tone": "accent",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 15.6,
+       "y": 9.2,
+       "w": 6.3,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 15.6,
+       "y": 11.8,
+       "w": 6.3,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.4,
+       "y": 11.8,
+       "w": 4.2,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 15.6,
+       "y": 14.4,
+       "w": 6.3,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.4,
+       "y": 14.4,
+       "w": 4.2,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 15.6,
+       "y": 17.0,
+       "w": 6.3,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.4,
+       "y": 17.0,
+       "w": 4.2,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "rect",
+       "x": 32.4,
+       "y": 19.6,
+       "w": 4.2,
+       "h": 2.65,
+       "tone": "dark",
+       "line": false
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         6.15,
+         15.7
+        ],
+        [
+         8.25,
+         13.1
+        ],
+        [
+         10.35,
+         10.5
+        ],
+        [
+         12.45,
+         7.9
+        ],
+        [
+         14.55,
+         5.3
+        ],
+        [
+         16.65,
+         5.3
+        ],
+        [
+         18.75,
+         5.3
+        ],
+        [
+         20.85,
+         5.3
+        ],
+        [
+         22.95,
+         5.3
+        ],
+        [
+         25.05,
+         5.3
+        ],
+        [
+         27.15,
+         7.9
+        ],
+        [
+         29.25,
+         7.9
+        ],
+        [
+         31.35,
+         7.9
+        ],
+        [
+         33.45,
+         7.9
+        ],
+        [
+         35.55,
+         7.9
+        ],
+        [
+         37.65,
+         7.9
+        ],
+        [
+         39.75,
+         10.5
+        ],
+        [
+         41.85,
+         13.1
+        ],
+        [
+         41.85,
+         15.7
+        ]
+       ],
+       "tone": "primary",
+       "arrow": true,
+       "width": 5
+      },
+      {
+       "k": "circle",
+       "cx": 6.15,
+       "cy": 15.7,
+       "r": 1.2,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 41.85,
+       "cy": 19.6,
+       "r": 1.3,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 39.75,
+       "y": 23.76,
+       "text": "goal",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 4,
+       "text": "1  thicken",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 7.6,
+       "text": "add the radius of the robot to every wall",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 12.5,
+       "text": "2  search towards the goal",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 16.1,
+       "text": "first the squares that look shortest in total",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 21,
+       "text": "3  keep looking ahead",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 24.6,
+       "text": "steer yourself around a cat ten times a second",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30,
+       "text": "with a sense of direction 99 squares, without it 143",
+       "align": "left",
+       "italic": true,
+       "size": 14
+      }
+     ],
+     "notes": "The same trick, for the wheels. Here's the floor plan from above with two cupboards. Instead of checking everywhere whether the robot fits, you make the cupboards thicker by half its width. Then you may treat it as a point. Now look for the shortest way. Dijkstra's method searches evenly in all directions. A* adds an estimate of how far it still is to the goal, and looks there first. As long as that estimate is never too high, the way it finds is still the shortest. This is the slow plan. On top of it runs a fast one, which only looks a few metres ahead and swerves for the cat.",
+     "takeaway": "Plan far ahead slowly, and close by quickly"
+    }
+   ]
+  },
+  {
+   "key": "wire",
+   "title": "The links between them",
+   "rule": "Parts only work if they agree on time and terms",
+   "question": "What happens if this message comes late, or never?",
+   "notes": "Look at the red arrows. A robot is a small society of chips and programs, and they have to understand each other. Below, at the level of wires, it's about noise, distance and who may speak first. Above, at the level of programs, it's about who needs to know what. One rule holds at both levels: never close a fast loop over something that's sometimes late. So Wi-Fi is fine for “go to the kitchen”, but not for keeping your balance. And anyone who builds with messages can swap the real robot for a simulated one without the rest noticing.",
+   "covers": [
+    "05 Communication Protocols",
+    "10 ROS 2 & Simulation"
+   ],
+   "slides": [
+    {
+     "type": "table",
+     "title": "Four kinds of wire, each for a different job",
+     "header": [
+      "",
+      "Who talks",
+      "Wires",
+      "Good for"
+     ],
+     "rows": [
+      [
+       "UART",
+       "two",
+       "2",
+       "GPS, two boards"
+      ],
+      [
+       "I2C",
+       "many, by address",
+       "2",
+       "slow sensors nearby"
+      ],
+      [
+       "SPI",
+       "one leads, each has a line",
+       "3, plus 1 each",
+       "screens, fast sensors"
+      ],
+      [
+       "CAN",
+       "everyone, the most urgent first",
+       "2",
+       "motors through the body"
+      ]
+     ],
+     "notes": "All of these also need a shared ground. The universal asynchronous receiver-transmitter (UART) has no clock. Both sides have to agree on the speed, or you get nonsense. The inter-integrated circuit (I2C) bus gives each device an address, so two identical sensors quarrel. And it needs two resistors to pull the lines up. The serial peripheral interface (SPI) is fast, but costs a wire per device. The controller area network (CAN) comes from cars. It sends each bit as a difference between two twisted wires, so noise from motors drops out. If two start at once, the more important message simply goes on and the other waits. Nothing is lost.",
+     "takeaway": "Short and slow: I2C; through the whole robot: CAN"
+    },
+    {
+     "type": "draw",
+     "title": "Three ways in which parts of the program talk",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 16,
+       "y": 1.5,
+       "text": "topic: I keep calling",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.5,
+       "text": "service: I ask",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 1.5,
+       "text": "action: I give a task",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 1,
+       "y": 11,
+       "w": 11,
+       "h": 5,
+       "tone": "primary",
+       "label": "camera",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 12.3,
+       "y1": 13.5,
+       "x2": 20,
+       "y2": 7.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 20.5,
+       "y": 5,
+       "w": 11,
+       "h": 5,
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 12.3,
+       "y1": 13.5,
+       "x2": 20,
+       "y2": 13.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 20.5,
+       "y": 11,
+       "w": 11,
+       "h": 5,
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 12.3,
+       "y1": 13.5,
+       "x2": 20,
+       "y2": 19.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 20.5,
+       "y": 17,
+       "w": 11,
+       "h": 5,
+       "tone": "light"
+      },
+      {
+       "k": "rect",
+       "x": 35,
+       "y": 11,
+       "w": 11,
+       "h": 5,
+       "tone": "primary",
+       "label": "plan",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 11,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "label": "map",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 46.3,
+       "y1": 12.3,
+       "x2": 53.7,
+       "y2": 12.3,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 53.7,
+       "y1": 14.8,
+       "x2": 46.3,
+       "y2": 14.8,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 69,
+       "y": 11,
+       "w": 11,
+       "h": 5,
+       "tone": "primary",
+       "label": "plan",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 11,
+       "w": 11,
+       "h": 5,
+       "tone": "light",
+       "label": "wheels",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 80.3,
+       "y1": 8.5,
+       "x2": 87.7,
+       "y2": 8.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 87.7,
+       "y1": 12,
+       "x2": 80.3,
+       "y2": 12,
+       "width": 3,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 87.7,
+       "y1": 13.8,
+       "x2": 80.3,
+       "y2": 13.8,
+       "width": 3,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 87.7,
+       "y1": 15.6,
+       "x2": 80.3,
+       "y2": 15.6,
+       "width": 3,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 87.7,
+       "y1": 19,
+       "x2": 80.3,
+       "y2": 19,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 6,
+       "text": "“to the kitchen”",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 22,
+       "text": "“there!”",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 26,
+       "text": "whoever wants to can listen",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 26,
+       "text": "one question, one short answer",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 26,
+       "text": "reports on the way, can be stopped",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32,
+       "text": "images, readings   ·   “clear the map”   ·   driving, gripping",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "The Robot Operating System (ROS) isn't an operating system but an agreement about how parts talk, with many ready-made parts. There are three ways of talking. On a topic someone keeps calling without knowing who's listening. That makes it easy to put a recorder or a simulator in between. A service is a short question with an answer. For “drive to the kitchen” neither will do. It takes a minute, you want to hear how it's going, and be able to stop it. That's an action. One classic trap: if the sender says “may lose some” and the listener demands “nothing may be lost”, then nothing arrives, and hardly anyone tells you.",
+     "takeaway": "Long task? Then it has to be possible to stop it"
+    }
+   ]
+  },
+  {
+   "key": "learn",
+   "title": "Learn from examples",
+   "rule": "Learning is as good as the situations it met",
+   "question": "Has it ever been here, and who stops it?",
+   "notes": "Everything up to now was thought up by people. But try writing down how you take a cup out of a full dishwasher. Things that a child of four does without thinking turn out to be harder for computers than chess. That's known as Moravec's paradox. So now robots learn from examples and from trying. This has become far better in a few years, and this part shows why. It also shows what hasn't changed: data from real robots is scarce, the world is different from your practice room, and a mistake costs more than a wrong word.",
+   "covers": [
+    "11 Robot Learning",
+    "12 Physical AI & Foundation Models"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Copying goes wrong where the teacher never was",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "poly",
+       "pts": [
+        [
+         3,
+         10
+        ],
+        [
+         97,
+         10
+        ],
+        [
+         97,
+         18
+        ],
+        [
+         3,
+         18
+        ]
+       ],
+       "tone": "light",
+       "closed": true
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         3,
+         14
+        ],
+        [
+         25,
+         13.6
+        ],
+        [
+         50,
+         14.3
+        ],
+        [
+         75,
+         13.8
+        ],
+        [
+         96,
+         14
+        ]
+       ],
+       "tone": "primary",
+       "width": 5
+      },
+      {
+       "k": "text",
+       "x": 97,
+       "y": 7,
+       "text": "what the human showed",
+       "bold": true,
+       "align": "right",
+       "size": 14
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         3,
+         14
+        ],
+        [
+         20,
+         14.2
+        ],
+        [
+         36,
+         15.2
+        ],
+        [
+         50,
+         17.5
+        ],
+        [
+         62,
+         21.5
+        ],
+        [
+         73,
+         26.5
+        ],
+        [
+         80,
+         31
+        ]
+       ],
+       "tone": "warn",
+       "width": 5
+      },
+      {
+       "k": "text",
+       "x": 83,
+       "y": 29,
+       "text": "lost",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "line",
+       "x1": 52,
+       "y1": 17.8,
+       "x2": 58,
+       "y2": 16.5,
+       "width": 3,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 21,
+       "x2": 68,
+       "y2": 16.5,
+       "width": 3,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 71,
+       "y1": 25.2,
+       "x2": 77,
+       "y2": 16.5,
+       "width": 3,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 23.5,
+       "text": "a small mistake,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 27,
+       "text": "then a place with no example,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 28,
+       "y": 30.5,
+       "text": "so a larger mistake",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 67,
+       "y": 20.5,
+       "text": "",
+       "align": "left",
+       "size": 13
+      }
+     ],
+     "notes": "The simplest way of learning is copying. A human steers the arm fifty times, and the robot learns which movement goes with which picture. That works, until it's a centimetre off. In that place the human never was, as they did it well. So there's no example for it, its next guess is worse, and it drifts further. The cure is in the short arrows. Let the robot do it itself, and have the human show what to do from there. Examples of recovery are worth more than another perfect one. It also helps to let it predict one second of movement at once instead of every small step, for then there are fewer moments to go astray.",
+     "takeaway": "Show how to recover, and not only how it's done"
+    },
+    {
+     "type": "draw",
+     "title": "The average of two good answers can be a crash",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 25,
+       "y": 1.5,
+       "text": "learn the average",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 1.5,
+       "text": "learn to choose one",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 27,
+       "cy": 16,
+       "r": 4,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 4,
+       "cy": 16,
+       "r": 1.3,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 46,
+       "cy": 16,
+       "r": 1.6,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 46,
+       "y": 20.5,
+       "text": "cup",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 77,
+       "cy": 16,
+       "r": 4,
+       "tone": "dark"
+      },
+      {
+       "k": "circle",
+       "cx": 54,
+       "cy": 16,
+       "r": 1.3,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 96,
+       "cy": 16,
+       "r": 1.6,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 96,
+       "y": 20.5,
+       "text": "cup",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         5.5,
+         15
+        ],
+        [
+         15,
+         9
+        ],
+        [
+         27,
+         7.5
+        ],
+        [
+         38,
+         10
+        ],
+        [
+         44.5,
+         14.8
+        ]
+       ],
+       "tone": "muted",
+       "width": 4
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         5.5,
+         17
+        ],
+        [
+         15,
+         23
+        ],
+        [
+         27,
+         24.5
+        ],
+        [
+         38,
+         22
+        ],
+        [
+         44.5,
+         17.2
+        ]
+       ],
+       "tone": "muted",
+       "width": 4
+      },
+      {
+       "k": "line",
+       "x1": 5.8,
+       "y1": 16,
+       "x2": 22.5,
+       "y2": 16,
+       "width": 6,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 27,
+       "y": 29,
+       "text": "half go left, half go right,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 27,
+       "y": 32.5,
+       "text": "so straight on",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         54,
+         15.6
+        ],
+        [
+         64,
+         7.8
+        ],
+        [
+         77,
+         6.4
+        ],
+        [
+         88,
+         9.54
+        ],
+        [
+         94.5,
+         15
+        ]
+       ],
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         54,
+         16.0
+        ],
+        [
+         64,
+         9.4
+        ],
+        [
+         77,
+         8
+        ],
+        [
+         88,
+         10.5
+        ],
+        [
+         94.5,
+         15
+        ]
+       ],
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         54,
+         16.4
+        ],
+        [
+         64,
+         11.0
+        ],
+        [
+         77,
+         9.6
+        ],
+        [
+         88,
+         11.46
+        ],
+        [
+         94.5,
+         15
+        ]
+       ],
+       "tone": "primary",
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         54,
+         15.6
+        ],
+        [
+         64,
+         21.0
+        ],
+        [
+         77,
+         22.4
+        ],
+        [
+         88,
+         20.54
+        ],
+        [
+         94.5,
+         17
+        ]
+       ],
+       "tone": "alt",
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         54,
+         16.0
+        ],
+        [
+         64,
+         22.6
+        ],
+        [
+         77,
+         24
+        ],
+        [
+         88,
+         21.5
+        ],
+        [
+         94.5,
+         17
+        ]
+       ],
+       "tone": "alt",
+       "width": 3
+      },
+      {
+       "k": "curve",
+       "pts": [
+        [
+         54,
+         16.4
+        ],
+        [
+         64,
+         24.2
+        ],
+        [
+         77,
+         25.6
+        ],
+        [
+         88,
+         22.46
+        ],
+        [
+         94.5,
+         17
+        ]
+       ],
+       "tone": "alt",
+       "width": 3
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 29,
+       "text": "begin with noise, and shape it",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 77,
+       "y": 32.5,
+       "text": "into one of the real ways",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Between the arm and the cup stands a vase. Half of the examples go past it on the left, the other half on the right. Both are fine. A network that learns to be as little wrong as possible on average takes the middle, straight through the vase. That's not a small flaw but a wrong question. You don't want the mean, you want one of the possibilities. So these days robots use the same technique as image generators. They begin with random noise and shape it step by step into one believable movement. Sometimes it comes out left, sometimes right, but never in between. The same mistake turns up in people: a compromise between two good plans.",
+     "takeaway": "With several good answers, never take the average"
+    },
+    {
+     "type": "draw",
+     "title": "Practise in a thousand wrong worlds to fit the real one",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "one precise simulation",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 17,
+       "cy": 16,
+       "r": 6,
+       "tone": "primary"
+      },
+      {
+       "k": "circle",
+       "cx": 36,
+       "cy": 18,
+       "r": 2.6,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 17,
+       "y": 25,
+       "text": "what it can do",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 36,
+       "y": 23,
+       "text": "reality",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 23.5,
+       "y1": 16.5,
+       "x2": 33,
+       "y2": 17.6,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 1.5,
+       "text": "a thousand varied ones",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "circle",
+       "cx": 60,
+       "cy": 11.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 68,
+       "cy": 9.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 77,
+       "cy": 9.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 85,
+       "cy": 12.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 59,
+       "cy": 19.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 67,
+       "cy": 20.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 76,
+       "cy": 21.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 85,
+       "cy": 20.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 72,
+       "cy": 15.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 80,
+       "cy": 15.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 64,
+       "cy": 15.5,
+       "r": 5.2,
+       "tone": "light"
+      },
+      {
+       "k": "circle",
+       "cx": 80,
+       "cy": 18,
+       "r": 2.6,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 28.5,
+       "text": "friction, weight, delay and light: always different",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 29.5,
+       "text": "falls over on the first carpet",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 32.5,
+       "text": "reality is just one more",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Learning to walk by trying takes years of falling, and a real robot breaks. In a simulation thousands practise at once, and a few years pass in an hour. But no simulation is right. The floor there is a bit smoother, the motor a bit quicker. Train on one world, and it learns the mistakes of that world by heart. The solution is the reverse of what you'd expect. Don't make it more precise but more varied. Give it a different weight, friction and delay each time. Anyone who can walk in all of those can manage the real one. Don't overdo it, or it learns to shuffle carefully, because that works everywhere.",
+     "takeaway": "Vary what you don't know precisely"
+    },
+    {
+     "type": "draw",
+     "title": "A large model thinks slowly, so it plans ahead",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 4,
+       "text": "think",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 1.5,
+       "w": 9,
+       "h": 5,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 40,
+       "y": 1.5,
+       "w": 9,
+       "h": 5,
+       "tone": "alt"
+      },
+      {
+       "k": "rect",
+       "x": 66,
+       "y": 1.5,
+       "w": 9,
+       "h": 5,
+       "tone": "alt"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 14.5,
+       "text": "move",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 23,
+       "y": 12,
+       "w": 26,
+       "h": 5,
+       "tone": "primary",
+       "label": "one second of movement",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 23,
+       "y1": 6.8,
+       "x2": 23.3,
+       "y2": 11.7,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 49,
+       "y": 12,
+       "w": 26,
+       "h": 5,
+       "tone": "accent",
+       "label": "one second of movement",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 49,
+       "y1": 6.8,
+       "x2": 49.3,
+       "y2": 11.7,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 75,
+       "y": 12,
+       "w": 21,
+       "h": 5,
+       "tone": "primary",
+       "label": "the next one",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 75,
+       "y1": 6.8,
+       "x2": 75.3,
+       "y2": 11.7,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 25,
+       "text": "stay safe",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 22.5,
+       "w": 84,
+       "h": 5,
+       "tone": "warn",
+       "label": "simple rules on the chip: speed, force, stop",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32.3,
+       "text": "0.1 s of thinking must never mean 0.1 s of standing still",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 9.5,
+       "x2": 98,
+       "y2": 9.5,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "line",
+       "x1": 14,
+       "y1": 20,
+       "x2": 98,
+       "y2": 20,
+       "width": 1,
+       "tone": "muted"
+      }
+     ],
+     "notes": "The newest step: take a large model that already knows pictures and language from the internet, and teach it movement as well. These are called vision-language-action (VLA) models. You say “get the blue cup”, and it knows what blue and cup are without anyone having shown it with this arm. But such a model needs about a tenth of a second for each thought, and an arm wants orders hundreds of times a second. So it gives a whole second at once, and begins on the next one before that's used up. And because nobody can guarantee what it comes up with, the lowest layer stays old-fashioned. A few simple rules on a separate chip, that always win.",
+     "takeaway": "The cleverer the top, the simpler the brake has to be"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "“Get me the blue cup”: who does what",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0.3,
+     "w": 22,
+     "h": 4.8,
+     "tone": "alt",
+     "label": "understand",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 25,
+     "y": 2.7,
+     "text": "which cup, and where might it be?",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "text",
+     "x": 99,
+     "y": 2.7,
+     "text": "once",
+     "bold": true,
+     "align": "right",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 6.1,
+     "w": 22,
+     "h": 4.8,
+     "tone": "accent",
+     "label": "drive there",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 25,
+     "y": 8.5,
+     "text": "shortest way, thick walls, around the cat",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "text",
+     "x": 99,
+     "y": 8.5,
+     "text": "10 × a second",
+     "bold": true,
+     "align": "right",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 11.9,
+     "w": 22,
+     "h": 4.8,
+     "tone": "primary",
+     "label": "find the cup",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 25,
+     "y": 14.3,
+     "text": "camera: where is it compared with my hand?",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "text",
+     "x": 99,
+     "y": 14.3,
+     "text": "30 × a second",
+     "bold": true,
+     "align": "right",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 17.7,
+     "w": 22,
+     "h": 4.8,
+     "tone": "accent",
+     "label": "reach",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 25,
+     "y": 20.1,
+     "text": "elbow bent, past the lamp",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "text",
+     "x": 99,
+     "y": 20.1,
+     "text": "200 × a second",
+     "bold": true,
+     "align": "right",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 23.5,
+     "w": 22,
+     "h": 4.8,
+     "tone": "light",
+     "label": "take hold",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 25,
+     "y": 25.9,
+     "text": "softly: control force, not place",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "text",
+     "x": 99,
+     "y": 25.9,
+     "text": "1 000 × a second",
+     "bold": true,
+     "align": "right",
+     "size": 14
+    },
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 29.3,
+     "w": 22,
+     "h": 4.8,
+     "tone": "warn",
+     "label": "always",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 25,
+     "y": 31.7,
+     "text": "too much force or no message: stop",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "text",
+     "x": 99,
+     "y": 31.7,
+     "text": "the chip",
+     "bold": true,
+     "align": "right",
+     "size": 14
+    }
+   ],
+   "notes": "Here's the whole loop at work on our one task. Notice how the numbers on the right go up as we come closer to the cup. Far away there's time to think, and at the moment of touching there's none. Notice “take hold” as well. Up to there the robot controls where its hand is. If it went on doing so, then an error of two millimetres would crush the cup or push the table away. So on contact it switches, and controls how hard it pushes, as if there were a spring between it and the cup. And the last row isn't a step but is always there, no matter what the others want.",
+   "takeaway": "The closer to the cup, the faster the loop"
+  },
+  {
+   "type": "table",
+   "title": "It doesn't work: where do you look first?",
+   "header": [
+    "What you see",
+    "Look first at"
+   ],
+   "rows": [
+    [
+     "restarts when it starts to drive",
+     "the supply"
+    ],
+    [
+     "nonsense on the serial line",
+     "speed setting, shared ground"
+    ],
+    [
+     "shakes around its goal",
+     "delay, then too strong"
+    ],
+    [
+     "stops just short of it",
+     "the patient part, I"
+    ],
+    [
+     "shoots off after being stuck",
+     "I kept adding up"
+    ],
+    [
+     "turns away slowly",
+     "counting without recognising"
+    ],
+    [
+     "no data, no error",
+     "settings of both sides"
+    ]
+   ],
+   "notes": "Seven complaints that everyone who builds robots gets to know, and each goes back to one picture from this deck. The order in which you look matters. Begin at the bottom, with voltage and wires, and only then go up to control, maps and learning. It's tempting to do the opposite, because the program is what you can change from your chair. But a clever model on a sagging battery stays a robot that restarts. Change one thing at a time, record everything the sensors say, and play it back at your desk. Then you can look at the same mistake a hundred times without the robot falling a hundred times.",
+   "takeaway": "Begin at the battery, and work upwards"
+  }
+ ],
+ "leftOut": {
+  "01 Electronics Fundamentals: resistor and regulator sums": "look them up when you build",
+  "02 Microcontrollers & Embedded Linux: pins and boards": "differs per board; the datasheet is the source",
+  "07 Kinematics & Dynamics: matrix notation": "needed to program it, not to understand it",
+  "12 Physical AI & Foundation Models: names of models": "out of date within a year; the ideas stay"
+ }
+}
