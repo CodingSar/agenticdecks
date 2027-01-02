@@ -60,6 +60,19 @@ Every deck uses two shared note types with one stylesheet (light and dark mode):
 - **Agentic Basic:** Front, Back, Image, Analogy (amber box), Extra/context (blue box), Source (pill label), Reverse (optional image→name card, used for ArchiMate notation and architecture-style diagrams).
 - **Agentic Cloze:** Text, Image, Analogy, Extra, Source.
 
+## Presentations
+
+`presentations/out/` holds 89 PowerPoint files (3,849 slides) with native, editable diagrams and charts, and the full explanation in the speaker notes:
+
+| Folder | Contents | Files | Slides |
+|---|---|---|---|
+| `cs/` | Computer Science from First Principles, one file per layer | 16 | 1,180 |
+| `math/` | Mathematics from First Principles, one file per layer | 16 | 1,117 |
+| `medicine/` | Medicine from First Principles, one file per layer | 16 | 479 |
+| `decks/` | Anki decks, one file per deck (without Spanish, TOGAF, ArchiMate and Music History) | 41 | 1,073 |
+
+The sources are in `presentations/specs/`. How they are built and checked is in `presentations/PLAN.md`.
+
 ## Importing into Anki
 
 The original note types were replaced, so importing over the old decks won't update them in place.
