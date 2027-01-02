@@ -31,7 +31,7 @@ function loadDeck(name) {
   }
   const areas = [...map.values()].sort((a, b) => a.key.localeCompare(b.key));
   const theme = Object.keys(GROUPS).find((g) => GROUPS[g].includes(name)); if (!theme) throw new Error(`${name} is not in the list of decks to present`);
-  return { id: name, deck: true, theme, lang: DUTCH.includes(name) ? "nl" : "en", title: d.deck_name, about: plain(d.description), areas, leaves: [], cards: d.notes.length };
+  return { id: name, deck: true, theme, lang: DUTCH.includes(name) ? "nl" : "en", title: d.deck_name.replace(" (Dutch Government Architecture)", ""), about: plain(d.description), areas, leaves: [], cards: d.notes.length };
 }
 module.exports = { loadDeck, GROUPS, DUTCH };
 
