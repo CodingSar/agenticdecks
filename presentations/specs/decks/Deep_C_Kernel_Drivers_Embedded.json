@@ -1,0 +1,3950 @@
+{
+ "deck": "Deep_C_Kernel_Drivers_Embedded",
+ "title": "Deep C: Kernel, Drivers, Embedded",
+ "thesis": "C trusts you: the compiler, memory, other code, the kernel and the hardware each have rules, and a bug is a broken promise",
+ "model": {
+  "title": "One byte's journey, past parties with their own rules",
+  "takeaway": "Nearly every deep bug is a promise somebody broke",
+  "notes": "A thermometer chip sends one byte. It arrives in a register, an interrupt picks it up, it waits in a buffer, the kernel carries it over a border, and a program shows 21 degrees. Four steps, and it seems simple. But each party on the way has its own rules. The hardware changes things behind your back. The interrupt cuts in whenever it likes. The kernel wants back whatever you borrowed. And above and below lie two that you don't see: the compiler, which rewrites your text, and memory, where everything has a place and a lifetime. C doesn't check whether you keep to all of this. It trusts you, and that's what makes it fast and dangerous.",
+  "w": 100,
+  "h": 35,
+  "items": [
+   {
+    "k": "rect",
+    "x": 2,
+    "y": 0.5,
+    "w": 96,
+    "h": 6,
+    "tone": "primary",
+    "label": "The compiler rewrites every line, within the rules",
+    "size": 15,
+    "part": "comp"
+   },
+   {
+    "k": "line",
+    "x1": 13,
+    "y1": 7,
+    "x2": 13,
+    "y2": 10.7,
+    "width": 3,
+    "tone": "primary",
+    "arrow": true,
+    "part": "comp"
+   },
+   {
+    "k": "line",
+    "x1": 39,
+    "y1": 7,
+    "x2": 39,
+    "y2": 10.7,
+    "width": 3,
+    "tone": "primary",
+    "arrow": true,
+    "part": "comp"
+   },
+   {
+    "k": "line",
+    "x1": 65,
+    "y1": 7,
+    "x2": 65,
+    "y2": 10.7,
+    "width": 3,
+    "tone": "primary",
+    "arrow": true,
+    "part": "comp"
+   },
+   {
+    "k": "rect",
+    "x": 2,
+    "y": 11.5,
+    "w": 22,
+    "h": 8,
+    "tone": "warn",
+    "label": "Hardware",
+    "size": 15,
+    "part": "hard"
+   },
+   {
+    "k": "line",
+    "x1": 24.5,
+    "y1": 15.5,
+    "x2": 27.5,
+    "y2": 15.5,
+    "width": 4,
+    "arrow": true
+   },
+   {
+    "k": "rect",
+    "x": 28,
+    "y": 11.5,
+    "w": 22,
+    "h": 8,
+    "tone": "accent",
+    "label": "Sharing",
+    "size": 15,
+    "part": "share"
+   },
+   {
+    "k": "line",
+    "x1": 50.5,
+    "y1": 15.5,
+    "x2": 53.5,
+    "y2": 15.5,
+    "width": 4,
+    "arrow": true
+   },
+   {
+    "k": "rect",
+    "x": 54,
+    "y": 11.5,
+    "w": 22,
+    "h": 8,
+    "tone": "alt",
+    "label": "Kernel",
+    "size": 15,
+    "part": "kern"
+   },
+   {
+    "k": "line",
+    "x1": 76.5,
+    "y1": 15.5,
+    "x2": 79.5,
+    "y2": 15.5,
+    "width": 4,
+    "arrow": true
+   },
+   {
+    "k": "rect",
+    "x": 80,
+    "y": 11.5,
+    "w": 18,
+    "h": 8,
+    "tone": "dark",
+    "label": "21 °C",
+    "size": 17
+   },
+   {
+    "k": "rect",
+    "x": 2,
+    "y": 22.5,
+    "w": 96,
+    "h": 5.5,
+    "tone": "light",
+    "label": "Memory: each thing has a shape, a place and a lifetime",
+    "size": 15,
+    "part": "mem"
+   },
+   {
+    "k": "rect",
+    "x": 2,
+    "y": 29.5,
+    "w": 96,
+    "h": 5,
+    "tone": "white",
+    "label": "Build and start: puts it all there before main()",
+    "size": 15,
+    "part": "start"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "key": "comp",
+   "title": "The compiler",
+   "rule": "It's allowed to believe every promise you made",
+   "question": "Which promise did I make here without noticing?",
+   "notes": "People often think of C as a kind of readable machine code: what it says is what happens. That was so, once. A modern compiler reads your text as a description of a result, and looks for the fastest route to it. In doing so it uses everything the standard lets it assume. Numbers with a sign don't overflow. Pointers of different types don't point to the same thing. Nothing is used before it exists. If you break such a promise, you don't get an error message. You get a program that's right about something you didn't mean.",
+   "covers": [
+    "01 Undefined Behaviour & Integers",
+    "02 Pointers, Qualifiers & Declarations"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The compiler may remove the check you relied on",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 20,
+       "y": 1.5,
+       "text": "what you wrote",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 5,
+       "w": 36,
+       "h": 4.6,
+       "tone": "white",
+       "label": "1   sk = tun->sk;",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 11,
+       "w": 36,
+       "h": 4.6,
+       "tone": "white",
+       "label": "2   if (!tun) return error;",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 17,
+       "w": 36,
+       "h": 4.6,
+       "tone": "white",
+       "label": "3   use(sk);",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 39,
+       "y1": 13,
+       "x2": 45,
+       "y2": 13,
+       "width": 4,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 1.5,
+       "text": "what it concludes",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 7.3,
+       "text": "line 1 uses tun,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 10.5,
+       "text": "so tun isn't NULL,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 13.7,
+       "text": "or else anything goes,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 56,
+       "y": 16.9,
+       "text": "so line 2 is never true",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 67,
+       "y1": 13,
+       "x2": 71,
+       "y2": 13,
+       "width": 4,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 85,
+       "y": 1.5,
+       "text": "what runs",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 5,
+       "w": 26,
+       "h": 4.6,
+       "tone": "white",
+       "label": "1   sk = tun->sk;",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 11,
+       "w": 26,
+       "h": 4.6,
+       "tone": "warn",
+       "label": "gone",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 17,
+       "w": 26,
+       "h": 4.6,
+       "tone": "white",
+       "label": "3   use(sk);",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 27,
+       "text": "“undefined” doesn't mean “something strange happens”",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31.3,
+       "text": "it means: you promised that this never happens",
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "This really happened in the Linux kernel, in 2009. The programmer used a pointer first and only then checked whether it was empty. Using an empty pointer is undefined behaviour. The standard sets no requirements at all for that case. So the compiler may assume that it doesn't occur, and then the check is superfluous. It removed it, and the hole could be used to take over a computer. The compiler isn't being mean. It uses your promises to make faster code. The same goes for “if x + 1 is smaller than x”: for an ordinary int it may drop that, as overflow is not allowed to happen. So check before you do it, and not after.",
+     "takeaway": "Check first, and only then use it"
+    },
+    {
+     "type": "draw",
+     "title": "A counter is a wheel, so measure the distance on it",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "circle",
+       "cx": 25,
+       "cy": 17,
+       "r": 11.5,
+       "tone": "light"
+      },
+      {
+       "k": "line",
+       "x1": 25.0,
+       "y1": 6.4,
+       "x2": 25.0,
+       "y2": 5.5,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 25.0,
+       "y": 3.8,
+       "text": "0",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 32.5,
+       "y1": 9.5,
+       "x2": 33.13,
+       "y2": 8.87,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 34.76,
+       "y": 7.67,
+       "text": "32",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 35.6,
+       "y1": 17.0,
+       "x2": 36.5,
+       "y2": 17.0,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 38.8,
+       "y": 17.0,
+       "text": "64",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 32.5,
+       "y1": 24.5,
+       "x2": 33.13,
+       "y2": 25.13,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 34.76,
+       "y": 26.33,
+       "text": "96",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 25.0,
+       "y1": 27.6,
+       "x2": 25.0,
+       "y2": 28.5,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 25.0,
+       "y": 30.2,
+       "text": "128",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 17.5,
+       "y1": 24.5,
+       "x2": 16.87,
+       "y2": 25.13,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 15.24,
+       "y": 26.33,
+       "text": "160",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 14.4,
+       "y1": 17.0,
+       "x2": 13.5,
+       "y2": 17.0,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 11.2,
+       "y": 17.0,
+       "text": "192",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 17.5,
+       "y1": 9.5,
+       "x2": 16.87,
+       "y2": 8.87,
+       "width": 3,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 15.24,
+       "y": 7.67,
+       "text": "224",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         25,
+         17
+        ],
+        [
+         21.17,
+         7.76
+        ],
+        [
+         22.57,
+         7.3
+        ],
+        [
+         24.02,
+         7.05
+        ],
+        [
+         25.49,
+         7.01
+        ],
+        [
+         26.95,
+         7.19
+        ],
+        [
+         28.37,
+         7.58
+        ],
+        [
+         29.71,
+         8.18
+        ]
+       ],
+       "tone": "accent",
+       "closed": true
+      },
+      {
+       "k": "line",
+       "x1": 25,
+       "y1": 17,
+       "x2": 20.6,
+       "y2": 6.38,
+       "width": 5,
+       "tone": "primary"
+      },
+      {
+       "k": "line",
+       "x1": 25,
+       "y1": 17,
+       "x2": 30.42,
+       "y2": 6.86,
+       "width": 5,
+       "tone": "warn"
+      },
+      {
+       "k": "text",
+       "x": 19.8,
+       "y": 2.6,
+       "text": "start 240",
+       "bold": true,
+       "align": "right",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 30.5,
+       "y": 2.6,
+       "text": "now 20",
+       "bold": true,
+       "align": "left",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 4,
+       "text": "wrong:  now > start + 30",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 8,
+       "text": "the end becomes 14, so at 250 it's already “late”",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 15,
+       "text": "right:  now − start > 30",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 19,
+       "text": "at 250 that's 10, not yet; at 20 it's 36, yes",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 26,
+       "text": "only without a sign: with one, it's a cliff",
+       "align": "left",
+       "size": 14,
+       "italic": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30,
+       "text": "and the compiler assumes you never fall",
+       "align": "left",
+       "size": 14,
+       "italic": true
+      }
+     ],
+     "notes": "A counter of one byte runs to 255 and then begins at 0 again. The millisecond counter of an Arduino does exactly the same, after about 49.7 days. If you work out an end time and compare it, things go wrong around that jump. But if you subtract, the wheel looks after itself. 20 minus 240 is minus 220, and on a wheel of 256 that's the same as 36. That's just how long it's been. So always compare the distance, and never the positions. Use the full width for this, as with uint32_t; the small wheel is only for the drawing. And no sign, for a number with a sign isn't allowed to overflow at all.",
+     "takeaway": "Subtract first, and only then compare"
+    },
+    {
+     "type": "table",
+     "title": "Four sums that come out differently from what you think",
+     "header": [
+      "You write",
+      "What happens",
+      "Write this"
+     ],
+     "rows": [
+      [
+       "len = −1; len < 64",
+       "true, then becomes huge",
+       "length without a sign"
+      ],
+      [
+       "for (u = n; u >= 0; u--)",
+       "never ends",
+       "count with a sign"
+      ],
+      [
+       "1 << 31",
+       "runs into the sign",
+       "1U << 31"
+      ],
+      [
+       "malloc(n * size)",
+       "wraps, too little room",
+       "calloc(n, size)"
+      ]
+     ],
+     "notes": "Two rules lie behind nearly all of these. First: anything smaller than an int is made into an int before you calculate with it. Second: if you mix with and without a sign at the same size, the sign loses. Minus one then becomes the largest number there is. So “−1 < 1U” is false, and a length of minus one passes your check, and is then four billion for the copy function. The last row is a classic among security holes. If somebody else picks n, they can choose it so that the product wraps to something small. You then reserve ten bytes and write a thousand. So let the library do that sum: it notices.",
+     "takeaway": "Lengths and bits never have a sign"
+    }
+   ]
+  },
+  {
+   "key": "mem",
+   "title": "Memory",
+   "rule": "Every object has a shape, a place and a lifetime",
+   "question": "Who'll be the last to touch this?",
+   "notes": "To C, memory is one long row of bytes. Yet three things differ for everything you put in it. Its shape: how large, and with which gaps. Its place: on the stack, which in the kernel is only 16 kilobytes, or in a piece that you asked for. And its lifetime: from when until when may somebody use it? If you can answer those three, you've prevented most memory errors. This part draws each of them once.",
+   "covers": [
+    "03 Memory Layout & ABI"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "The same three fields: 12 bytes or 8",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 2,
+       "y": 2,
+       "text": "char, int, char",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 2.0,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "accent",
+       "label": "c1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 8.7,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 15.4,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 22.1,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 28.8,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 35.5,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 42.2,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 48.9,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 55.6,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "accent",
+       "label": "c2",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 62.3,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 69.0,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 75.7,
+       "y": 5,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 84,
+       "y": 8,
+       "text": "12 bytes",
+       "bold": true,
+       "align": "left",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 2,
+       "y": 16,
+       "text": "int, char, char",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 2.0,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 8.7,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 15.4,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 22.1,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "primary",
+       "label": "i",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 28.8,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "accent",
+       "label": "c1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 35.5,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "accent",
+       "label": "c2",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 42.2,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 48.9,
+       "y": 19,
+       "w": 6.4,
+       "h": 6,
+       "tone": "white",
+       "label": "",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 57.5,
+       "y": 22,
+       "text": "8 bytes",
+       "bold": true,
+       "align": "left",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 2,
+       "y": 31,
+       "text": "white = filler: old contents that nobody cleaned up",
+       "align": "left",
+       "italic": true,
+       "size": 14
+      }
+     ],
+     "notes": "A processor likes to fetch a whole number from an address that divides by four. So the compiler puts empty bytes in between. It doesn't change your order, since it isn't allowed to. So you have to do that yourself: put the largest fields first. For one object it hardly matters, but for a million it does. Worse is what's in the white bytes: whatever was there before. If a driver copies such a struct to a user's program, it gives away a few bytes of kernel memory. Setting all the fields isn't enough, as you can't name the gaps. So clear the whole block first with memset, and then fill it in.",
+     "takeaway": "Large fields first, and clear it before you give it away"
+    },
+    {
+     "type": "draw",
+     "title": "Who may still use it after the function has returned?",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 3,
+       "x2": 50,
+       "y2": 28,
+       "width": 3,
+       "tone": "dark",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 1.2,
+       "text": "the function returns",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 7,
+       "text": "local variable",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 5,
+       "w": 28,
+       "h": 4,
+       "tone": "accent",
+       "label": "gone here",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 12.5,
+       "text": "static variable",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 10.5,
+       "w": 74,
+       "h": 4,
+       "tone": "primary",
+       "label": "as long as the program",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 18,
+       "text": "kmalloc",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 16,
+       "w": 56,
+       "h": 4,
+       "tone": "alt",
+       "label": "until someone calls kfree",
+       "size": 13
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 25,
+       "text": "the chip writes",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 36,
+       "y": 23,
+       "w": 34,
+       "h": 4,
+       "tone": "warn",
+       "label": "direct memory access",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 50.5,
+       "y": 5,
+       "w": 28,
+       "h": 4,
+       "tone": "white",
+       "label": "someone else's data by now",
+       "size": 13,
+       "dash": true
+      },
+      {
+       "k": "line",
+       "x1": 69,
+       "y1": 22.6,
+       "x2": 69,
+       "y2": 9.6,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31.5,
+       "text": "a local buffer handed to a chip: it writes into someone else's data",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "Every object has a lifetime, and C doesn't keep an eye on it for you. A local variable lives on the stack, and that space is used again as soon as the function returns. As long as only you use it, that's fine. But hand its address to something that goes on working later, such as an interrupt, a timer or a chip that writes into memory by itself. Then the chip fills in your answer at a place where something else lives by now. Nothing happens at that moment. An hour later something quite different breaks. That's why these are the hardest bugs there are. So for every pointer you hand over, ask who'll be the last to use it.",
+     "takeaway": "The last user decides where it has to live"
+    },
+    {
+     "type": "draw",
+     "title": "Bytes from outside have a different order and place",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 3,
+       "text": "arrives:",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 0.5,
+       "w": 7.4,
+       "h": 6,
+       "tone": "white",
+       "label": "08",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 22,
+       "y": 0.5,
+       "w": 7.4,
+       "h": 6,
+       "tone": "accent",
+       "label": "01",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 0.5,
+       "w": 7.4,
+       "h": 6,
+       "tone": "accent",
+       "label": "2C",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 0.5,
+       "w": 7.4,
+       "h": 6,
+       "tone": "white",
+       "label": "7F",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 48,
+       "y": 3.5,
+       "text": "length = 01 2C, most significant first: 300",
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 13,
+       "text": "just look at it as a number",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 16,
+       "w": 42,
+       "h": 9,
+       "tone": "warn",
+       "label": "2C 01 read as 11 265",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 28.5,
+       "text": "wrong order; and on some chips",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 25,
+       "y": 31.8,
+       "text": "it crashes, as 1 isn't even",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 12,
+       "x2": 50,
+       "y2": 33,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 13,
+       "text": "put it together from bytes",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 16,
+       "w": 42,
+       "h": 9,
+       "tone": "primary",
+       "label": "b[1] << 8 | b[2]  =  300",
+       "size": 16
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 28.5,
+       "text": "works on every chip,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 75,
+       "y": 31.8,
+       "text": "wherever it happens to be",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Our byte rarely comes alone. Here's a small message, with its length in two bytes. On the network the most significant byte comes first, just as we write numbers. Most processors store it the other way round. If you lay a struct over the bytes, you get 11 265 instead of 300. And there's more wrong with it. The number begins at position 1, and some small processors can't read a number from an odd address and stop. There can also be gaps in your struct. All of that disappears if you build the number out of single bytes. The compiler recognises the pattern and makes one fast instruction of it.",
+     "takeaway": "Never lay a struct over something that came from outside"
+    }
+   ]
+  },
+  {
+   "key": "start",
+   "title": "Build and start",
+   "rule": "main() isn't the beginning, and source isn't what runs",
+   "question": "Who put this here, and when?",
+   "notes": "Between your text and a chip that works there are two steps that many people never see. The linker collects all the pieces and gives everything an address. The startup code puts it there. On a PC both are hidden. On a small chip they're files in your own project, and every mistake in them is yours as well. In the map that the linker can write out you can see where each function and variable ended up, and who's using up your memory. Look at it once a month.",
+   "covers": [
+    "04 Toolchain, Linking & Startup"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Before main() somebody has to move the furniture in",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 20,
+       "y": 1.3,
+       "text": "flash: keeps it without power",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 80,
+       "y": 1.3,
+       "text": "working memory: empty at the start",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 4,
+       "w": 32,
+       "h": 4.6,
+       "tone": "dark",
+       "label": "first stack address, reset",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 9,
+       "w": 32,
+       "h": 7,
+       "tone": "primary",
+       "label": "your code",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 16.4,
+       "w": 32,
+       "h": 4.6,
+       "tone": "alt",
+       "label": "fixed tables (const)",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 21.4,
+       "w": 32,
+       "h": 4.6,
+       "tone": "accent",
+       "label": "starting values",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 21.4,
+       "w": 32,
+       "h": 4.6,
+       "tone": "accent",
+       "label": "variables with a value",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 16.4,
+       "w": 32,
+       "h": 4.6,
+       "tone": "light",
+       "label": "the rest: set to zero",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 4,
+       "w": 32,
+       "h": 5,
+       "tone": "warn",
+       "label": "stack",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 80,
+       "y1": 9.5,
+       "x2": 80,
+       "y2": 15.5,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 36.8,
+       "y1": 23.7,
+       "x2": 63.2,
+       "y2": 23.7,
+       "width": 5,
+       "tone": "accent",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 20.8,
+       "text": "1  copy",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 17,
+       "text": "2  clear",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 6.3,
+       "text": "0  the chip does this",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30.3,
+       "text": "3  only then main()",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      }
+     ],
+     "notes": "On your laptop an operating system prepares everything. On a small chip there's nobody. When it gets power, it only does two things. It reads where the stack begins, and where the first function is. That function is yours. It has to copy the starting values of your variables from flash to working memory, and set the rest to zero. Only then does what C promises hold. Forget step one, and your “int x = 5” contains rubbish. Notice also that starting values take up space twice, in both memories. So make large tables const, and they just stay in flash. The red stack grows towards your variables, and on a small chip nobody warns you when they meet.",
+     "takeaway": "Working memory = variables + stack; flash = code + starting values"
+    },
+    {
+     "type": "draw",
+     "title": "“It worked until I turned on optimisation”",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "without: reads every time",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "with: reads once",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 6,
+       "w": 16,
+       "h": 7,
+       "tone": "primary",
+       "label": "the loop",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 6,
+       "w": 16,
+       "h": 7,
+       "tone": "accent",
+       "label": "ready = 0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 30,
+       "y": 19,
+       "w": 16,
+       "h": 6,
+       "tone": "warn",
+       "label": "interrupt",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 38,
+       "y1": 18.5,
+       "x2": 38,
+       "y2": 13.5,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 41.5,
+       "y": 16,
+       "text": "= 1",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 6,
+       "w": 16,
+       "h": 7,
+       "tone": "primary",
+       "label": "the loop",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 6,
+       "w": 16,
+       "h": 7,
+       "tone": "accent",
+       "label": "ready = 0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 19,
+       "w": 16,
+       "h": 6,
+       "tone": "warn",
+       "label": "interrupt",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 90,
+       "y1": 18.5,
+       "x2": 90,
+       "y2": 13.5,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 93.5,
+       "y": 16,
+       "text": "= 1",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 29.5,
+       "y1": 7.5,
+       "x2": 18.5,
+       "y2": 7.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 29.5,
+       "y1": 9.5,
+       "x2": 18.5,
+       "y2": 9.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 29.5,
+       "y1": 11.5,
+       "x2": 18.5,
+       "y2": 11.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 81.5,
+       "y1": 8,
+       "x2": 70.5,
+       "y2": 8,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 16.5,
+       "text": "remembers 0,",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 20,
+       "text": "waits for ever",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 10,
+       "y": 16.5,
+       "text": "sees it, and goes on",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 2,
+       "x2": 50,
+       "y2": 26,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30.5,
+       "text": "the bug was there all along: three suspects",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 34,
+       "text": "no volatile   ·   shared without protection   ·   undefined behaviour",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "The main program waits for a flag which the interrupt sets. Without optimisation the processor fetches the flag from memory every time. With optimisation the compiler looks at the loop and thinks: nothing in here changes that flag, so once is enough. It's right, because you didn't tell it about the interrupt. The word volatile does exactly that: it says that somebody else may change this, so really read it every time. Don't switch optimisation off because of it, and don't blame the compiler. In nearly all cases the bug was yours and only becomes visible now. Turn on all the warnings and the checkers, and look at these three suspects first.",
+     "takeaway": "If optimisation breaks it, it was already broken"
+    }
+   ]
+  },
+  {
+   "key": "share",
+   "title": "Sharing",
+   "rule": "Someone can come between any two steps",
+   "question": "What if it happens exactly here?",
+   "notes": "As soon as an interrupt exists, you're no longer alone, not even on a chip with one core. Between any two instructions the world can change. You can't test for that, as it goes wrong once in a million times. You can only reason about it. The steps are always the same: what's shared, who writes to it, and what would happen if someone cut in right here? These four pictures give the answers in the order in which you need them.",
+   "covers": [
+    "05 Concurrency & Interrupt Context"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "count++ is three steps, and someone can come between",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 6,
+       "text": "main program",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 17,
+       "text": "interrupt",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 28,
+       "text": "count in memory",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 4,
+       "w": 17,
+       "h": 4.4,
+       "tone": "primary",
+       "label": "read: 7",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 4,
+       "w": 17,
+       "h": 4.4,
+       "tone": "primary",
+       "label": "7 + 1",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 4,
+       "w": 17,
+       "h": 4.4,
+       "tone": "primary",
+       "label": "write: 8",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 15,
+       "w": 24,
+       "h": 4.4,
+       "tone": "warn",
+       "label": "7 + 1, write: 8",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 33,
+       "y1": 8.8,
+       "x2": 39,
+       "y2": 14.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 60.5,
+       "y1": 14.5,
+       "x2": 66,
+       "y2": 8.8,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 20,
+       "y": 26,
+       "w": 30,
+       "h": 4.4,
+       "tone": "light",
+       "label": "7",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 50.5,
+       "y": 26,
+       "w": 31,
+       "h": 4.4,
+       "tone": "light",
+       "label": "8",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 82,
+       "y": 26,
+       "w": 17,
+       "h": 4.4,
+       "tone": "accent",
+       "label": "8",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 56,
+       "y1": 19.8,
+       "x2": 56,
+       "y2": 25.5,
+       "width": 3,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 90.5,
+       "y1": 8.8,
+       "x2": 90.5,
+       "y2": 25.5,
+       "width": 3,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 55,
+       "y": 33,
+       "text": "two counted, and only one shows",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "Two bytes arrive, one is counted by the main program and one by the interrupt. The counter should go from 7 to 9, and it's 8. In C, count++ looks like one thing. To the processor it's fetching, adding and putting back. If the interrupt comes in exactly between, it does its work properly, and then the main program writes its old result over it. It goes well a thousand times and wrong once, and never while you're watching. Volatile doesn't help against this, since it only makes sure that the three steps really happen. You have to make it one step: an atomic operation, or keep the interrupt out for a moment.",
+     "takeaway": "Ask at every shared line: what if someone cuts in here?"
+    },
+    {
+     "type": "draw",
+     "title": "A ring where nobody has to wait for the other",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "circle",
+       "cx": 26.02,
+       "cy": 6.8,
+       "r": 3.1,
+       "tone": "white",
+       "label": ""
+      },
+      {
+       "k": "circle",
+       "cx": 31.7,
+       "cy": 12.48,
+       "r": 3.1,
+       "tone": "accent",
+       "label": "a"
+      },
+      {
+       "k": "circle",
+       "cx": 31.7,
+       "cy": 20.52,
+       "r": 3.1,
+       "tone": "accent",
+       "label": "b"
+      },
+      {
+       "k": "circle",
+       "cx": 26.02,
+       "cy": 26.2,
+       "r": 3.1,
+       "tone": "accent",
+       "label": "c"
+      },
+      {
+       "k": "circle",
+       "cx": 17.98,
+       "cy": 26.2,
+       "r": 3.1,
+       "tone": "warn",
+       "label": "d"
+      },
+      {
+       "k": "circle",
+       "cx": 12.3,
+       "cy": 20.52,
+       "r": 3.1,
+       "tone": "white",
+       "label": ""
+      },
+      {
+       "k": "circle",
+       "cx": 12.3,
+       "cy": 12.48,
+       "r": 3.1,
+       "tone": "white",
+       "label": ""
+      },
+      {
+       "k": "circle",
+       "cx": 17.98,
+       "cy": 6.8,
+       "r": 3.1,
+       "tone": "white",
+       "label": ""
+      },
+      {
+       "k": "text",
+       "x": 22,
+       "y": 14.8,
+       "text": "only the full ones",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 22,
+       "y": 18,
+       "text": "may be read",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 41,
+       "y": 12.5,
+       "text": "← tail: only the reader moves it",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 41,
+       "y": 27.5,
+       "text": "← head: only the interrupt moves it",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 70,
+       "y": 2.5,
+       "text": "putting one in:",
+       "bold": true,
+       "align": "left",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 5.5,
+       "w": 27,
+       "h": 4.6,
+       "tone": "warn",
+       "label": "1  first the data: d",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 83.5,
+       "y1": 10.5,
+       "x2": 83.5,
+       "y2": 17.5,
+       "width": 3,
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 70,
+       "y": 18,
+       "w": 27,
+       "h": 4.6,
+       "tone": "primary",
+       "label": "2  then head + 1",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 33,
+       "text": "the other way round, and the reader gets an old letter",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "The best way to share is not to share. In this ring every position has one owner. Head belongs to the interrupt, and tail to the main program. Each only reads the other's. So nobody can overwrite anything, and no lock is needed. One thing does matter: the order. First put the letter in its place, and only then move head along. Because as soon as head moves, the reader may come. On a processor with several cores, and on ARM in general, you have to ask for that order explicitly, as the hardware may turn two writes round too. Pick a size that's a power of two, and going round becomes one cheap operation.",
+     "takeaway": "One owner for each variable, and the signpost last"
+    },
+    {
+     "type": "draw",
+     "title": "volatile tells the compiler something, and nobody else",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 42,
+       "y": 2,
+       "text": "really read or written",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 66,
+       "y": 2,
+       "text": "no one cuts in",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 88,
+       "y": 2,
+       "text": "others see the order",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 5.5,
+       "w": 26,
+       "h": 6.4,
+       "tone": "warn",
+       "label": "volatile",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 31.5,
+       "y": 5.5,
+       "w": 21,
+       "h": 6.4,
+       "tone": "light",
+       "label": "✓",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 55.5,
+       "y": 5.5,
+       "w": 21,
+       "h": 6.4,
+       "tone": "white",
+       "label": "no",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 77.5,
+       "y": 5.5,
+       "w": 21,
+       "h": 6.4,
+       "tone": "white",
+       "label": "no",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 13.1,
+       "w": 26,
+       "h": 6.4,
+       "tone": "accent",
+       "label": "atomic add",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 31.5,
+       "y": 13.1,
+       "w": 21,
+       "h": 6.4,
+       "tone": "light",
+       "label": "✓",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 55.5,
+       "y": 13.1,
+       "w": 21,
+       "h": 6.4,
+       "tone": "light",
+       "label": "✓",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 77.5,
+       "y": 13.1,
+       "w": 21,
+       "h": 6.4,
+       "tone": "light",
+       "label": "depends",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 20.7,
+       "w": 26,
+       "h": 6.4,
+       "tone": "primary",
+       "label": "lock",
+       "size": 15
+      },
+      {
+       "k": "rect",
+       "x": 31.5,
+       "y": 20.7,
+       "w": 21,
+       "h": 6.4,
+       "tone": "light",
+       "label": "✓",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 55.5,
+       "y": 20.7,
+       "w": 21,
+       "h": 6.4,
+       "tone": "light",
+       "label": "✓",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 77.5,
+       "y": 20.7,
+       "w": 21,
+       "h": 6.4,
+       "tone": "light",
+       "label": "✓",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30,
+       "text": "use volatile for registers of a chip, and for a simple flag",
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 33.7,
+       "text": "for everything else there's something better",
+       "italic": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "This is the most misunderstood word in C. Volatile says to the compiler: do every read and write that I write down, exactly as often and in that order among themselves. That's all. It doesn't make three steps into one. And it says nothing to other cores, which may see your writes in another order. That works by luck on a PC, since Intel hardware is strict, and then it breaks on ARM. An atomic operation does make it one step. Whether it also fixes the order depends on which one you take. A lock arranges all three, and that's why you start with it. In the kernel, volatile on ordinary variables is nearly always a sign of a mistake.",
+     "takeaway": "Begin with a lock, and only leave it out with a reason"
+    },
+    {
+     "type": "draw",
+     "title": "Where you are decides whether you may wait",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 2,
+       "w": 35,
+       "h": 8,
+       "tone": "primary",
+       "label": "ordinary kernel code",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 6,
+       "text": "on behalf of a program",
+       "align": "left",
+       "italic": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 4.3,
+       "text": "may sleep",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 7.8,
+       "text": "mutex, or wait for data",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 12,
+       "w": 35,
+       "h": 8,
+       "tone": "accent",
+       "label": "deferred work of an interrupt",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 16,
+       "text": "soon after it",
+       "align": "left",
+       "italic": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 14.3,
+       "text": "may not sleep",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 17.8,
+       "text": "spinlock: wait briefly, awake",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 22,
+       "w": 35,
+       "h": 8,
+       "tone": "warn",
+       "label": "the interrupt itself",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 26,
+       "text": "everything stands still",
+       "align": "left",
+       "italic": true,
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 24.3,
+       "text": "may not sleep",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 62,
+       "y": 27.8,
+       "text": "spinlock, a few microseconds",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 33,
+       "text": "share a lock with an interrupt? then switch that interrupt off while you hold it",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Sleeping means: I wait, let somebody else go first. Ordinary kernel code may do that. An interrupt may not, as it isn't anybody: it borrowed the processor, and there's nothing to come back to. If you do it all the same, you get “scheduling while atomic”, or the machine hangs. It's also about things that may sleep behind your back, such as asking for memory in the normal way. And the last line is a famous trap. You hold the lock, the interrupt comes in on the same core and wants the same lock. It waits for you, and you wait until it's finished. That's for ever, so use the variant that keeps interrupts out.",
+     "takeaway": "First ask: in whose time am I running?"
+    }
+   ]
+  },
+  {
+   "key": "kern",
+   "title": "Kernel",
+   "rule": "What you take you give back, in reverse, and only once",
+   "question": "What if it fails at exactly this line?",
+   "notes": "In the kernel there's nobody to clean up after you. If an ordinary program stops, the system takes everything back. If a driver forgets something, it's lost until the next start, and a wrong pointer takes the whole machine with it. So kernel code has fixed habits which look strange at first: goto for cleaning up, pointers that contain error numbers, and links inside objects. Each is an answer to a question that comes back in every driver. Look for the habit first, and don't invent something of your own.",
+   "covers": [
+    "06 Kernel C Idioms",
+    "07 Linux Driver Programming"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "Put the link in the object, and calculate your way back",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 4,
+       "y": 4,
+       "w": 20,
+       "h": 14,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 14,
+       "y": 6.3,
+       "text": "sensor A",
+       "bold": true,
+       "size": 13,
+       "tone": "dark",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 7,
+       "y": 11,
+       "w": 14,
+       "h": 4.6,
+       "tone": "primary",
+       "label": "list",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 40,
+       "y": 4,
+       "w": 20,
+       "h": 14,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 6.3,
+       "text": "sensor B",
+       "bold": true,
+       "size": 13,
+       "tone": "dark",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 43,
+       "y": 11,
+       "w": 14,
+       "h": 4.6,
+       "tone": "primary",
+       "label": "list",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 76,
+       "y": 4,
+       "w": 20,
+       "h": 14,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 86,
+       "y": 6.3,
+       "text": "sensor C",
+       "bold": true,
+       "size": 13,
+       "tone": "dark",
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 79,
+       "y": 11,
+       "w": 14,
+       "h": 4.6,
+       "tone": "primary",
+       "label": "list",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 21.5,
+       "y1": 13.3,
+       "x2": 42.5,
+       "y2": 13.3,
+       "width": 4,
+       "tone": "primary",
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "line",
+       "x1": 57.5,
+       "y1": 13.3,
+       "x2": 78.5,
+       "y2": 13.3,
+       "width": 4,
+       "tone": "primary",
+       "arrow": true,
+       "both": true
+      },
+      {
+       "k": "poly",
+       "pts": [
+        [
+         50,
+         24.5
+        ],
+        [
+         50,
+         16.2
+        ]
+       ],
+       "tone": "warn",
+       "arrow": true,
+       "width": 4
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 26.5,
+       "text": "I only have a pointer to this",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 39,
+       "y1": 11,
+       "x2": 39,
+       "y2": 4.3,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 32,
+       "y": 7.5,
+       "text": "− 24",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32.3,
+       "text": "pointer to the link − its place in the struct = pointer to the object",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "In most languages a list is a box with your things in it. The kernel does it the other way round: the thing has a link in it, and the links hold on to each other. So one piece of list code works for everything, without asking for extra memory. But then you have a pointer to the middle of an object. The macro container_of calculates back: the compiler knows that the link sits 24 bytes from the beginning, so subtract that. You see this everywhere. When someone opens a device, the kernel hands you a small general part, and with the same trick you find your own driver around it. It's how C does inheritance.",
+     "takeaway": "Given a part? Calculate back to the whole"
+    },
+    {
+     "type": "draw",
+     "title": "Go up the stairs, and down in exactly reverse order",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 3,
+       "y": 22,
+       "w": 12.5,
+       "h": 5.2,
+       "tone": "primary",
+       "label": "memory",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 16,
+       "y": 16,
+       "w": 12.5,
+       "h": 5.2,
+       "tone": "primary",
+       "label": "clock",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 10,
+       "w": 12.5,
+       "h": 5.2,
+       "tone": "primary",
+       "label": "buffer",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 42,
+       "y": 4,
+       "w": 14,
+       "h": 5.2,
+       "tone": "warn",
+       "label": "interrupt ✕",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 59,
+       "y": 10,
+       "w": 12.5,
+       "h": 5.2,
+       "tone": "alt",
+       "label": "buffer",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 72,
+       "y": 16,
+       "w": 12.5,
+       "h": 5.2,
+       "tone": "alt",
+       "label": "clock",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 85,
+       "y": 22,
+       "w": 12.5,
+       "h": 5.2,
+       "tone": "alt",
+       "label": "memory",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 56.5,
+       "y1": 7,
+       "x2": 61,
+       "y2": 9.5,
+       "width": 4,
+       "tone": "warn",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 16,
+       "y": 10,
+       "text": "take",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 88,
+       "y": 10,
+       "text": "give back",
+       "bold": true,
+       "size": 16,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 31,
+       "text": "the interrupt comes last: once it's on, it can come at once",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "When your driver meets its device it takes things one at a time: memory, a clock, a buffer, an interrupt. Each step can fail. Then you have to give back exactly what you already had, in reverse order, and nothing more. In C this is done with goto and a row of labels at the bottom, and this is one of the few places where goto is good style. Nowadays you can have the kernel do it: functions starting with devm_ clean up after themselves when the device goes. The order stays your concern. Ask for the interrupt last, because from that moment on your handler can run, and it has to find everything ready.",
+     "takeaway": "Interrupt on last, and off first"
+    },
+    {
+     "type": "draw",
+     "title": "The device is gone, but the file is still open",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 5.3,
+       "text": "device plugged in",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 28.0,
+       "y": 3,
+       "w": 39.6,
+       "h": 4.6,
+       "tone": "primary"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 12.3,
+       "text": "program has the file open",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 43.4,
+       "y": 10,
+       "w": 46.2,
+       "h": 4.6,
+       "tone": "accent"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 19.3,
+       "text": "deferred work still running",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 56.6,
+       "y": 17,
+       "w": 17.6,
+       "h": 4.6,
+       "tone": "alt"
+      },
+      {
+       "k": "line",
+       "x1": 67.6,
+       "y1": 1,
+       "x2": 67.6,
+       "y2": 23.5,
+       "width": 3,
+       "tone": "warn",
+       "dash": true
+      },
+      {
+       "k": "text",
+       "x": 81,
+       "y": 5.3,
+       "text": "unplugged",
+       "bold": true,
+       "size": 14,
+       "tone": "warn",
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 27,
+       "text": "users",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 28,
+       "y": 24.7,
+       "w": 15.4,
+       "h": 4.6,
+       "tone": "light",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 43.4,
+       "y": 24.7,
+       "w": 13.2,
+       "h": 4.6,
+       "tone": "light",
+       "label": "2",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 56.6,
+       "y": 24.7,
+       "w": 11,
+       "h": 4.6,
+       "tone": "light",
+       "label": "3",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 67.6,
+       "y": 24.7,
+       "w": 6.6,
+       "h": 4.6,
+       "tone": "light",
+       "label": "2",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 74.2,
+       "y": 24.7,
+       "w": 15.4,
+       "h": 4.6,
+       "tone": "light",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 91,
+       "y": 27,
+       "text": "0: free it",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 33,
+       "text": "whoever leaves last, turns off the light",
+       "italic": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "Someone pulls out the thermometer. The simplest idea is to free the memory of the driver at that moment. But there's a program that still has the file open, and a task that's still running. The next time it reads, it reads memory that by now belongs to somebody else. So the object keeps count of how many users it has. Everyone who holds on to it adds one first, and subtracts one when finished. Whoever reaches zero frees it. A lock doesn't solve this. A lock protects the contents for a moment, and a counter protects its existence. And before you let go, stop everything that could still come: the interrupt, the timers, the deferred work.",
+     "takeaway": "A lock guards the contents, a counter guards the existence"
+    },
+    {
+     "type": "draw",
+     "title": "Between program and kernel there's a border",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "rect",
+       "x": 0,
+       "y": 3,
+       "w": 36,
+       "h": 25,
+       "tone": "light"
+      },
+      {
+       "k": "text",
+       "x": 18,
+       "y": 5.5,
+       "text": "the program",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 64,
+       "y": 3,
+       "w": 36,
+       "h": 25,
+       "tone": "white"
+      },
+      {
+       "k": "text",
+       "x": 82,
+       "y": 5.5,
+       "text": "the kernel",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 48.5,
+       "y": 1,
+       "w": 3,
+       "h": 29,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 5,
+       "y": 10,
+       "w": 26,
+       "h": 5,
+       "tone": "accent",
+       "label": "length: 16 … no, 9 000!",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 32,
+       "y1": 12.5,
+       "x2": 67,
+       "y2": 12.5,
+       "width": 5,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 10,
+       "w": 28,
+       "h": 5,
+       "tone": "primary",
+       "label": "copy once, then check",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 20,
+       "w": 28,
+       "h": 5,
+       "tone": "alt",
+       "label": "clear first, then fill",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 67,
+       "y1": 22.5,
+       "x2": 32,
+       "y2": 22.5,
+       "width": 5,
+       "tone": "alt",
+       "arrow": true
+      },
+      {
+       "k": "rect",
+       "x": 5,
+       "y": 20,
+       "w": 26,
+       "h": 5,
+       "tone": "light",
+       "label": "the answer",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 41.5,
+       "y": 9.5,
+       "text": "in",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 41.5,
+       "y": 19.5,
+       "text": "out",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32.8,
+       "text": "a pointer from outside is only a claim",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "Everything that comes from a program may be wrong, or meant to harm. A pointer may point to nothing, or to the kernel's own memory. So you never use it directly, but have copy_from_user do it, which checks. Then there's a subtler trap. You read the length and approve it, and after that you read the message, length included, a second time. In between, another thread of the program has changed the length. So copy once, and from then on only look at your own copy. On the way out the danger is the other way round. The gaps in a struct still contain old kernel data. So clear it before you fill it in.",
+     "takeaway": "Copy once, check your copy, and send nothing by accident"
+    }
+   ]
+  },
+  {
+   "key": "hard",
+   "title": "Hardware",
+   "rule": "The chip doesn't wait, and a read can change something",
+   "question": "What does the datasheet say that this does?",
+   "notes": "Down here the rules of C stop. An address can be a light, a clock or a motor. Reading can throw something away, and writing the same twice can do two things. And anything can go wrong that couldn't in software: a cable that's loose, a clock that's switched off. If a new chip answers only zeros, then in nine cases out of ten its clock is off. So never wait without a limit for hardware. Every loop that waits needs a moment at which it gives up, and then says so.",
+   "covers": [
+    "08 Embedded & Bare Metal"
+   ],
+   "slides": [
+    {
+     "type": "draw",
+     "title": "A register looks like a variable, but it has habits",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "this is a list of events",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 7.5,
+       "text": "waiting",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 24,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 39,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 15,
+       "text": "you write",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "accent",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 24,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "accent",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "accent",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 39,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 22.5,
+       "text": "left",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 14,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 19,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 24,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 34,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 39,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 28.8,
+       "text": "status |= one bit",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 24,
+       "y": 32.3,
+       "text": "you clear what you never handled",
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 2,
+       "x2": 50,
+       "y2": 33,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "a 1 means “seen it”",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 54,
+       "y": 7.5,
+       "text": "waiting",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 73,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 78,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 83,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 93,
+       "y": 5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 54,
+       "y": 15,
+       "text": "you write",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 73,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 78,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 83,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "primary",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 93,
+       "y": 12.5,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 54,
+       "y": 22.5,
+       "text": "left",
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 68,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 73,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 78,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 83,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 88,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "warn",
+       "label": "1",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 93,
+       "y": 20,
+       "w": 4.6,
+       "h": 5,
+       "tone": "white",
+       "label": "0",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 28.8,
+       "text": "status = one bit",
+       "bold": true,
+       "size": 14,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 32.3,
+       "text": "only what you handled is gone",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "Registers sit at an address, just like variables, but reading and writing does something. In many status registers each bit means “something happened”, and you clear it by writing a 1. Now suppose you do what you always do: read, add your bit, and write back. Then you write back all the ones you read, and so you throw away the other two events as well. Those bytes never come. Just write the one bit instead. So always read in the datasheet what writing to a register means. Use readl and writel in the kernel, and volatile on a small chip, so that the compiler leaves every access alone.",
+     "takeaway": "Look up what a write does before you write"
+    },
+    {
+     "type": "draw",
+     "title": "Chip and processor each look at their own copy",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 24,
+       "y": 1.5,
+       "text": "receiving, and you read at once",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 6,
+       "w": 17,
+       "h": 7,
+       "tone": "primary",
+       "label": "processor",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 2,
+       "y": 17,
+       "w": 17,
+       "h": 7,
+       "tone": "warn",
+       "label": "old",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 10.5,
+       "y": 27,
+       "text": "its own fast copy",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 17,
+       "w": 17,
+       "h": 7,
+       "tone": "accent",
+       "label": "new",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 37.5,
+       "y": 27,
+       "text": "memory",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 29,
+       "y": 6,
+       "w": 17,
+       "h": 7,
+       "tone": "dark",
+       "label": "chip",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 37.5,
+       "y1": 13.5,
+       "x2": 37.5,
+       "y2": 16.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 10.5,
+       "y1": 16.5,
+       "x2": 10.5,
+       "y2": 13.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 1.5,
+       "text": "throw your copy away first",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 6,
+       "w": 17,
+       "h": 7,
+       "tone": "primary",
+       "label": "processor",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 54,
+       "y": 17,
+       "w": 17,
+       "h": 7,
+       "tone": "accent",
+       "label": "new",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 62.5,
+       "y": 27,
+       "text": "its own fast copy",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 81,
+       "y": 17,
+       "w": 17,
+       "h": 7,
+       "tone": "accent",
+       "label": "new",
+       "size": 15
+      },
+      {
+       "k": "text",
+       "x": 89.5,
+       "y": 27,
+       "text": "memory",
+       "size": 13,
+       "align": "center"
+      },
+      {
+       "k": "rect",
+       "x": 81,
+       "y": 6,
+       "w": 17,
+       "h": 7,
+       "tone": "dark",
+       "label": "chip",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 89.5,
+       "y1": 13.5,
+       "x2": 89.5,
+       "y2": 16.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 62.5,
+       "y1": 16.5,
+       "x2": 62.5,
+       "y2": 13.5,
+       "width": 4,
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 80.5,
+       "y1": 20.5,
+       "x2": 71.5,
+       "y2": 20.5,
+       "width": 4,
+       "tone": "primary",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 2,
+       "x2": 50,
+       "y2": 29,
+       "width": 1,
+       "tone": "muted"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 32.5,
+       "text": "before sending: write your copy out first. Before reading: throw it away.",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      }
+     ],
+     "notes": "With direct memory access (DMA) a chip puts its data into memory without the processor. That's fast, and nobody has to fetch each byte. But the processor works with its own copy of memory, the cache. Nobody tells it that memory has changed, so it goes on reading the old contents. Sending is the other way round: you've filled in the message, but it's still in the cache, and the chip sends out something old. In Linux you solve this with ownership. Between “map” and “unmap” the buffer belongs to the chip, and you keep off. Give the buffer its own cache lines, or a neighbour's data will be thrown away too.",
+     "takeaway": "A buffer has one owner at a time: say when it changes"
+    },
+    {
+     "type": "draw",
+     "title": "An interrupt should be short, as everyone is waiting",
+     "w": 100,
+     "h": 35,
+     "items": [
+      {
+       "k": "text",
+       "x": 0,
+       "y": 7,
+       "text": "all in one go",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 24,
+       "y1": 10.3,
+       "x2": 98,
+       "y2": 10.3,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "text",
+       "x": 0,
+       "y": 21,
+       "text": "do the rest later",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 24,
+       "y1": 24.3,
+       "x2": 98,
+       "y2": 24.3,
+       "width": 2,
+       "tone": "dark"
+      },
+      {
+       "k": "rect",
+       "x": 26,
+       "y": 4,
+       "w": 46,
+       "h": 6,
+       "tone": "warn",
+       "label": "fetch, calculate, store, report",
+       "size": 14
+      },
+      {
+       "k": "line",
+       "x1": 34,
+       "y1": 1,
+       "x2": 34,
+       "y2": 3.6,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 46,
+       "y1": 1,
+       "x2": 46,
+       "y2": 3.6,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 58,
+       "y1": 1,
+       "x2": 58,
+       "y2": 3.6,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 74,
+       "y": 7,
+       "text": "three came too late",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "rect",
+       "x": 26,
+       "y": 18,
+       "w": 4,
+       "h": 6,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 38,
+       "y": 18,
+       "w": 4,
+       "h": 6,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 50,
+       "y": 18,
+       "w": 4,
+       "h": 6,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 62,
+       "y": 18,
+       "w": 4,
+       "h": 6,
+       "tone": "warn"
+      },
+      {
+       "k": "rect",
+       "x": 30.4,
+       "y": 18,
+       "w": 7.2,
+       "h": 6,
+       "tone": "accent",
+       "label": "rest",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 42.4,
+       "y": 18,
+       "w": 7.2,
+       "h": 6,
+       "tone": "accent",
+       "label": "rest",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 54.4,
+       "y": 18,
+       "w": 7.2,
+       "h": 6,
+       "tone": "accent",
+       "label": "rest",
+       "size": 13
+      },
+      {
+       "k": "rect",
+       "x": 66.4,
+       "y": 18,
+       "w": 7.2,
+       "h": 6,
+       "tone": "accent",
+       "label": "rest",
+       "size": 13
+      },
+      {
+       "k": "line",
+       "x1": 38,
+       "y1": 15,
+       "x2": 38,
+       "y2": 17.6,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 50,
+       "y1": 15,
+       "x2": 50,
+       "y2": 17.6,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "line",
+       "x1": 62,
+       "y1": 15,
+       "x2": 62,
+       "y2": 17.6,
+       "width": 3,
+       "tone": "dark",
+       "arrow": true
+      },
+      {
+       "k": "text",
+       "x": 76,
+       "y": 21,
+       "text": "all on time",
+       "bold": true,
+       "align": "left",
+       "size": 14
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 30,
+       "text": "short: say “seen it”, save the byte, wake someone up",
+       "bold": true,
+       "size": 15,
+       "align": "center"
+      },
+      {
+       "k": "text",
+       "x": 50,
+       "y": 33.7,
+       "text": "rest: calculate, sleep, talk to slow buses",
+       "size": 14,
+       "align": "center"
+      }
+     ],
+     "notes": "While your handler runs, others of the same or lower importance have to wait. So its longest time is a delay for everyone. At 115 200 bits a second a byte comes every 87 microseconds. If you're busy for longer and the chip can only hold one, you lose one. So do the minimum: tell the hardware that you've seen it, save the byte in the ring, and wake somebody up. The rest happens in a thread, which may sleep and may be interrupted. On a small chip that somebody is the main loop. And let only that loop reset the watchdog. If an interrupt does it, it goes on even when your program hung long ago.",
+     "takeaway": "Do now what can't wait, and the rest later"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "type": "draw",
+   "title": "One byte, seven moments at which it can be lost",
+   "w": 100,
+   "h": 35,
+   "items": [
+    {
+     "k": "rect",
+     "x": 0,
+     "y": 0.2,
+     "w": 25,
+     "h": 4.3,
+     "tone": "warn",
+     "label": "arrives",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 2.4,
+     "text": "is the clock on? picked up in time?",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 26,
+     "y1": 2.4,
+     "x2": 48.5,
+     "y2": 2.4,
+     "width": 1,
+     "tone": "muted"
+    },
+    {
+     "k": "rect",
+     "x": 3,
+     "y": 5.2,
+     "w": 25,
+     "h": 4.3,
+     "tone": "warn",
+     "label": "interrupt",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 7.4,
+     "text": "read once, clear only your bit",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 29,
+     "y1": 7.4,
+     "x2": 48.5,
+     "y2": 7.4,
+     "width": 1,
+     "tone": "muted"
+    },
+    {
+     "k": "rect",
+     "x": 6,
+     "y": 10.2,
+     "w": 25,
+     "h": 4.3,
+     "tone": "accent",
+     "label": "into the ring",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 12.4,
+     "text": "data first, then head; full is possible",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 32,
+     "y1": 12.4,
+     "x2": 48.5,
+     "y2": 12.4,
+     "width": 1,
+     "tone": "muted"
+    },
+    {
+     "k": "rect",
+     "x": 9,
+     "y": 15.2,
+     "w": 25,
+     "h": 4.3,
+     "tone": "alt",
+     "label": "driver reads",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 17.4,
+     "text": "may I sleep here?",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 35,
+     "y1": 17.4,
+     "x2": 48.5,
+     "y2": 17.4,
+     "width": 1,
+     "tone": "muted"
+    },
+    {
+     "k": "rect",
+     "x": 12,
+     "y": 20.2,
+     "w": 25,
+     "h": 4.3,
+     "tone": "alt",
+     "label": "over the border",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 22.4,
+     "text": "copy, and how much didn't fit?",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 38,
+     "y1": 22.4,
+     "x2": 48.5,
+     "y2": 22.4,
+     "width": 1,
+     "tone": "muted"
+    },
+    {
+     "k": "rect",
+     "x": 15,
+     "y": 25.2,
+     "w": 25,
+     "h": 4.3,
+     "tone": "primary",
+     "label": "program calculates",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 27.4,
+     "text": "with a sign or without?",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 41,
+     "y1": 27.4,
+     "x2": 48.5,
+     "y2": 27.4,
+     "width": 1,
+     "tone": "muted"
+    },
+    {
+     "k": "rect",
+     "x": 18,
+     "y": 30.2,
+     "w": 25,
+     "h": 4.3,
+     "tone": "alt",
+     "label": "device unplugged",
+     "size": 14
+    },
+    {
+     "k": "text",
+     "x": 50,
+     "y": 32.4,
+     "text": "who still has it?",
+     "align": "left",
+     "size": 15
+    },
+    {
+     "k": "line",
+     "x1": 44,
+     "y1": 32.4,
+     "x2": 48.5,
+     "y2": 32.4,
+     "width": 1,
+     "tone": "muted"
+    }
+   ],
+   "notes": "Here's the whole journey again, with the one question for each step. Use it to go through a driver, your own or somebody else's. You don't read the code from top to bottom then, but follow one byte. At each step you ask what could go wrong here, and who'd notice. Pay special attention to the third. A ring can be full. What do you do then: throw away the new one, or the oldest? Both can be right, but you have to choose, and count how often it happens. A counter of lost bytes costs four bytes of memory, and saves you weeks of searching later.",
+   "takeaway": "Read a driver by following one byte"
+  },
+  {
+   "type": "table",
+   "title": "What you see, and where to look first",
+   "header": [
+    "What you see",
+    "Suspect"
+   ],
+   "rows": [
+    [
+     "works only without optimisation",
+     "volatile, sharing, undefined"
+    ],
+    [
+     "wrong once a day",
+     "a shared step without protection"
+    ],
+    [
+     "all registers read 0",
+     "its clock is off"
+    ],
+    [
+     "fault at address 0x18",
+     "field of an empty pointer"
+    ],
+    [
+     "something else breaks later",
+     "used after freeing"
+    ],
+    [
+     "old data after receiving",
+     "the processor's own copy"
+    ],
+    [
+     "restarts by itself",
+     "watchdog, or full stack"
+    ]
+   ],
+   "notes": "Deep C isn't about knowing everything, but about guessing well where to begin. Each row belongs to one picture from this deck. The fourth is a nice trick. If the kernel says that address 0x18 was used, then the pointer was empty and the field sat 24 bytes from the beginning. So you know right away which field it was. And don't search by staring. Tools find most of these for you: one for memory errors (KASAN), one for locks (lockdep), and one for shared access (KCSAN). Switch them on while you develop, even though it's slower. On a small chip, a breakpoint on a memory address shows you exactly who overwrites it.",
+   "takeaway": "Let the tools search, and use your head for the order"
+  }
+ ],
+ "leftOut": {
+  "06 Kernel C Idioms: print functions and macros": "look them up in the kernel's documentation",
+  "07 Linux Driver Programming: names of functions per subsystem": "they change with each version; the patterns stay",
+  "08 Embedded & Bare Metal: coding standards": "a matter of tools and contracts"
+ }
+}
