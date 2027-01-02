@@ -56,3 +56,10 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/11` `clinical-chemistry-and-reference-ranges.md` | Clotting factors have a half-life of hours | True of factor VII; others last days | Leaves it out |
 | `medicine/09` `biologics-and-advanced-therapies.md` | Rituximab works "against CD19-positive B-cells" | Rituximab binds CD20; CD19 is the usual target of engineered T-cells | Leaves it out |
 | `medicine/09` `fluids-nutrition-and-blood-products.md` | Plasma is a quarter (~3 L) of the fluid outside cells | 3 L of 14 L is 21% | Uses 21% |
+| `medicine/14` `frailty-multimorbidity-and-polypharmacy.md` | Maximal heart rate and other reserves fall by about half between 30 and 80 | Maximal heart rate falls by about a quarter, as far as known | Gives no number |
+| `medicine/14` `neurodevelopmental-personality-and-eating-disorders.md` | Anorexia has the highest mortality of any psychiatric disorder | Opioid dependence is probably higher, if counted as one | Leaves it out |
+| `medicine/14` `fertility-contraception-and-menopause.md` | Emergency contraception delays ovulation "or prevents implantation" | Holds for the copper device; for the tablets it is disputed | Leaves it out |
+| `medicine/15` `health-informatics-and-artificial-intelligence.md` | About nine false sepsis alarms for every true one | At 90% and 90% with 1% ill it is 99 to 9, so eleven | Uses eleven |
+| `medicine/15` `03-populations-and-the-future/README.md` | A tenfold gap in child mortality between countries | Check against the numbers in `global-health-and-pandemics.md`, which suggest a wider gap | Leaves it out |
+| `decks` `Kubernetes` | IPVS mode is presented as the faster alternative to iptables | Probably dated: nftables is its successor | Leaves it out |
+| `decks` `Networking` | A BGP keepalive of 60 s with a hold time of 90 s | Unusual: keepalive is normally a third of the hold time | Uses only the 90 s |

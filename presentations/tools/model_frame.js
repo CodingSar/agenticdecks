@@ -27,7 +27,7 @@ async function build({ spec, L, D, tax, k, t, pres, add, section, content, S, nl
   (m.items || []).forEach((d, i) => [].concat(d.part || []).forEach((q) => { if (!P.some((p) => p.key === q)) k.issue(`model item ${i + 1} names unknown part "${q}"`); }));
   P.forEach((p) => { if (!(m.items || []).some((d) => tagged(d, p.key))) k.issue(`part "${p.key}" has no item in the model`); });
   const seen = new Set(); P.forEach((p) => (p.covers || []).forEach((c) => { if (!all.includes(c)) k.issue(`part "${p.key}" covers unknown topic "${c}"`); seen.add(c); }));
-  Object.keys(out).forEach((c) => { if (!all.includes(c)) k.issue(`leftOut names unknown topic "${c}"`); });
+  Object.keys(out).forEach((c) => { if (!all.includes(c) && !all.some((a) => c.startsWith(a + ": "))) k.issue(`leftOut names unknown topic "${c}"`); });
   all.forEach((c) => { if (!seen.has(c) && !out[c]) k.issue(`topic "${c}" is neither covered nor in leftOut`); });
 
   section(S.over); k.where = "title";
