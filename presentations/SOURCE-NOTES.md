@@ -50,3 +50,7 @@ Points in the knowledge bases that the slide writers questioned. The source file
 | `medicine/07` `tolerance-and-self-recognition.md` | Half to three-quarters of thymocytes bind self dangerously | Most thymocytes die because they bind too weakly | Shows weak binding as the larger loss |
 | `medicine/07` `barriers-and-pattern-recognition.md` | The adaptive system has ~10^11 receptors | `t-cells.md` gives 10^7 to 10^8 distinct receptors | Gives no number |
 | `medicine/07` `transmission-and-the-chain-of-infection.md` | Immune threshold for measles ~95% at R0 12 to 18 | 1 − 1/R0 gives 92 to 94% | Says over 90% |
+| `medicine/10` `systematic-reviews-and-meta-analysis.md` | Three trials pool to 0.85 (0.72–0.99) | Weighting them by precision gives 0.84 (0.69–1.03), which does not exclude chance | Uses its own illustrative trials |
+| `medicine/10` `systematic-reviews-and-meta-analysis.md` | Unpublished antidepressant trials "reversed" the effect | As far as known they made it smaller, not opposite | Leaves it out |
+| `medicine/10` `screening-principles-and-biases.md` | Five-year survival rises "from 100% of patients dying" to 100% surviving | Means from 0% to 100% | Shows it as a timeline |
+| `medicine/11` `clinical-chemistry-and-reference-ranges.md` | Clotting factors have a half-life of hours | True of factor VII; others last days | Leaves it out |
